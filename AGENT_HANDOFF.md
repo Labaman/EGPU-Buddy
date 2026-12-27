@@ -1,6 +1,6 @@
-# Labaman — 2026-12-27T20:53:09+03:00
+# Labaman — 2026-12-27T20:55:20+03:00
 
-LAB-012 installed | Bazzite AMD/Intel only, NVIDIA unchanged. 1439385 integrated at 2702b69. Hardware shutdown test pending. No power actions approved or scheduled. See LABAMAN.md. No active claims.
+LAB-012 one approved KDE detach and reconnect completed. One poweroff approved next. After boot inspect journal, egpu-shutdown.log and boot count. Do not repeat power actions. See LABAMAN.md.
 
 # EGPU Buddy — shared handoff
 
