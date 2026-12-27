@@ -1,3 +1,5 @@
+2026-12-27T20:49:57+03:00 LAB-012 | active | Codex shutdown guard | Bazzite AMD/Intel guard and fixtures. No live power actions.
+
 2026-12-27T20:48:53+03:00 LAB-014/015 baseline A | Stage 0 accepted by owner. BDM stable for approximately three hours. LAB-012 shutdown guard next. No active claims or live actions scheduled.
 
 2026-12-27T16:52:44+03:00 LAB-013 | verified on Bazzite AMD 1f931d9b | EAC readiness 10/10. Translated default, RX on Gamescope and KDE. No further live actions approved.
