@@ -94,6 +94,92 @@ class Panel(unittest.TestCase):
         for child in self.children:
             child.stdin.close.assert_called_once()
 
+    def shell(self, script, *args, **values):
+        # Commands that could operate on the system are replaced with stand-ins.
+        stub = """
+set -u
+sleep(){ :; }
+pgrep(){ echo "$PID"; }
+fuser(){ return 1; }
+log(){ echo "$*"; }
+systemd-run(){ echo "$*" > "$HOME/unit"; }
+modetest(){ return 0; }
+python3(){ exit 99; }
+panel(){ echo "$1" >> "$HOME/calls"; }
+"""
+        body = self.redirect(script.replace("/usr/local/sbin/egpu-panel ", "panel "))
+        env = dict(PATH="/usr/bin:/bin", HOME=str(self.root), PID="452", EGPU_PANEL_FORCE="1",
+                   DMODE=str(self.root / "detach"), PENDING=str(self.root / "pending"))
+        return subprocess.check_output(["bash", "-c", stub + body, "fixture", *args],
+                                       env=env | values, text=True, timeout=4)
+
+    def generic(self, target):
+        source = (SBIN / "egpu-generic").read_text()
+        functions = source[source.index("legion_pair(){"):source.index("game_mode(){")]
+        if target == "watch":
+            body = source.split("\npanel-watch)\n")[1].split("\n  ;;")[0]
+            return self.shell(functions + body, "panel-watch", "452", "card7", "DP-8", PID=self.pid)
+        if target == "detach":
+            return self.shell(functions + 'card=card7\n' + source.split('log "start: $bdf ($card)"\n')[1].split("  clear_boot_vga;")[0])
+        body = source[source.index('  if legion_pair "$card"; then'):].split("\n  ;;")[0]
+        result = self.shell(functions + "g=452; card=card7; oc=DP-8,eDP-2\n" + body)
+        unit = self.root / "unit"
+        return result + (unit.read_text() if unit.exists() else "")
+
+    def test_wake_guard(self):
+        self.pid = "452"
+        calls = self.root / "calls"
+        self.power(self.panel, False)
+        self.assertIn("already disabled", self.generic("resume"))
+        self.generic("watch")
+        self.power(self.panel, True)
+        self.assertIn("panel-watch 452 card7 DP-8", self.generic("resume"))
+        self.pid = "453"
+        self.generic("watch")
+        self.pid = "452"
+        for marker in ["detach", "pending", "run/egpu-touchpad-picture"]:
+            self.write(marker, "")
+            self.generic("watch")
+            (self.root / marker).unlink()
+        self.power(self.ext, False)
+        self.generic("watch")
+        self.assertFalse(calls.exists())
+        self.power(self.ext, True)
+        self.generic("watch")
+        self.assertEqual(calls.read_text().splitlines(), ["off"] * 10)
+
+    def test_watch_does_not_blank_another_apu_output(self):
+        self.write(self.apu + "-DP-2/enabled", "enabled")
+        brightness = "sys/class/backlight/amdgpu_bl1/brightness"
+        self.write(brightness, "86")
+        self.shell((SBIN / "egpu-panel").read_text(), "off", EGPU_LEGION_WATCH="1")
+        self.assertEqual((self.root / brightness).read_text().strip(), "86")
+
+    def test_preserve_brightness_and_restore_on_detach(self):
+        panel = (SBIN / "egpu-panel").read_text()
+        brightness = "sys/class/backlight/amdgpu_bl1/brightness"
+        saved = "run/nvegpu/panel-brightness.amdgpu_bl1"
+        self.write(brightness, "86")
+        self.power(self.panel, False)
+        self.assertIn("already disabled", self.shell(panel, "off"))
+        self.assertEqual((self.root / brightness).read_text().strip(), "86")
+        self.assertFalse((self.root / saved).exists())
+        self.generic("detach")
+        self.assertFalse((self.root / "calls").exists())
+        self.power(self.panel, True)
+        self.shell(panel, "off", EGPU_LEGION_WATCH="1")
+        self.assertEqual((self.root / saved).read_text().strip(), "86")
+        self.generic("detach")
+        self.assertEqual((self.root / "calls").read_text().strip(), "on")
+        self.shell(panel, "on")
+        self.assertEqual((self.root / brightness).read_text().strip(), "86")
+        self.assertFalse((self.root / saved).exists())
+
+    def test_other_hardware_keeps_original_resume(self):
+        self.write("sys/class/dmi/id/product_name", "other")
+        self.assertIn("panel-watch", self.generic("resume"))
+        self.assertEqual((self.root / "calls").read_text().strip(), "off")
+
     def test_suspend_resume_detach(self):
         self.simulate("sleep")
         self.assertEqual(len(self.children), 2)
