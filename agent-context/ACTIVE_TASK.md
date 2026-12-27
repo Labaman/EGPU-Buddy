@@ -1,3 +1,5 @@
+2026-12-27T09:20:00+03:00 LAB-004/005 approved locally. Codex lab-20261227-panel owns egpu-crtc-off.py, egpu-generic, egpu-panel, AMD session hook, panel tests and coordination. Next port verified resume patch onto LAB-003 and check simulated lifecycles. No live changes.
+
 2026-12-27T09:18:14+03:00 LAB-002/003 approved locally by Labaman, completed by Codex lab-20261227-bz23. No ownership or live changes. Checks in LABAMAN.md.
 - LAB-008 — Gamescope hardware verification | deferred | unclaimed | Bazzite AMD. With permission back up custom ogui-steam before replacing its selector, preserve the panel helper, verify GPU and connector in Gamescope logs, Safe Detach and reconnect.
 
@@ -8,8 +10,8 @@
 - LAB-007 — KWin hardware verification | deferred | unclaimed | Bazzite + AMD. After approval, back up and temporarily exclude 05-legion-egpu-env.conf, test the fork per LABAMAN.md and restore the local setup.
 - LAB-002 — drm-utils diagnostics | done | unclaimed | Bazzite. 567304e verified missing/present modetest hints and Arch default.
 - LAB-003 — Gamescope selection | done | unclaimed | Bazzite + AMD/Intel install. 2eed183 verified isolated selection and session file lifecycle. Live session pending LAB-008.
-- LAB-004 — eDP descriptor lifetime | deferred | unclaimed | confirmed on Legion Go S + Bazzite + AMD. Preserve touch display and detach.
-- LAB-005 — resume and panel-watch | deferred | unclaimed | same scope, depends on LAB-004. Verify brightness on exit.
+- LAB-004 — eDP descriptor lifetime | active | Codex lab-20261227-panel | confirmed on Legion Go S + Bazzite + AMD. Preserve touch display and detach.
+- LAB-005 — resume and panel-watch | active | Codex lab-20261227-panel | same scope, depends on LAB-004. Verify brightness on exit.
 - LAB-006 — fork release channel | deferred | unclaimed | integration only. Inspect updates and selfheal before any deployment.
 
 ## 2026-12-15 — 0.7.317 RELEASED; Intel handhelds on master (63f4085), NOT released | waiting-user (outline preview OK) | unclaimed | Intel hosts only
