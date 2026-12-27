@@ -1,6 +1,6 @@
-# Labaman — task ledger as of 2026-12-28T01:56:19+03:00
+# Labaman — task ledger as of 2026-12-28T01:58:51+03:00
 
-Each done state covers only the stated result. Owner approval covered local fixes and the listed completed tests. Earlier permissions are exhausted. Nothing has been published. See LABAMAN.md for measurements and limitations and HISTORY.md for the timeline. Unclaimed tasks have no reserved files.
+Each done state covers only the stated result. Owner approval covered local fixes and the listed completed tests. Earlier permissions are exhausted. See LAB-022 for the fork publication. No upstream submission or release. See LABAMAN.md for measurements and limitations and HISTORY.md for the timeline. Unclaimed tasks have no reserved files.
 
 ## LAB-001 — Recompute GPU routing on return to KDE | done | unclaimed | Bazzite AMD/Intel
 
@@ -85,6 +85,10 @@ Requested by the owner after the audit. Checked identifiers, states and preserva
 ## LAB-021 — Restore English repository documentation | done | unclaimed | Integration branch only
 
 Owner requested English throughout the fork. Codex lab-20261228-015449-msk updated the six coordination files. Verified the original 20 task states, upstream sections, revision references and eight draft branches. No code or host changes.
+
+## LAB-022 — Publish the fork branches | done | unclaimed | Labaman/EGPU-Buddy only
+
+2026-12-28T01:58:06+03:00. Owner requested publication of all fork work. Scope covers nine fix/bazzite-* branches and integration/legion-go-s. At 2026-12-28T01:58:51+03:00, Codex lab-20261228-015727-msk verified all ten pushed tips against origin, including integration at b267687. This follow-up updates the publication record only. Master remains at 4ae6d0d. No tag, release, workflow or upstream PR.
 
 ---
 
