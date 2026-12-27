@@ -1,6 +1,6 @@
-# Labaman — 2026-12-27T09:09:38+03:00
+# Labaman — 2026-12-27T09:18:14+03:00
 
-LAB-001 complete locally in 92bf19a. No active claim. Read agent-context/ACTIVE_TASK.md and agent-context/LABAMAN.md for deferred tasks and hardware limits. No live changes or publication authorized. Keep coordination on integration/legion-go-s only.
+LAB-001/002/003 complete locally. New commits 567304e and 2eed183 are unpushed. No outstanding claims, deployment or known test failures. See agent-context/LABAMAN.md for test limits. LAB-004/005 panel work and LAB-007/008 live checks deferred. No publication or installation authorized.
 
 # EGPU Buddy — shared handoff
 

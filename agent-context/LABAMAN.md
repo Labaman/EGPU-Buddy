@@ -21,3 +21,10 @@ Recompute KWin GPU selection after Safe Detach to avoid a stale internal render 
 Run python3 tests/test_bazzite_kwin.py. On 4ae6d0d four of ten failed. On 92bf19a all passed. Other OS checks only exercise the guard. The generator treats exact matches in the prior file as inherited, including a manual value identical to the last output. Different incoming values survive the cleanup. Verify this limitation in review.
 
 egpu-detect --selftest passed with EGPU_SYSFS_ROOT=/dev/null. Checked Bash syntax, Python AST and two renders of installer KWin templates in a temporary home. Inspected removal paths only. No full install, uninstall, plugin build or live graphics test. LAB-007 must record actual KWin rendering after reconnect, with the old workaround absent, before claiming hardware success.
+
+## LAB-002 and LAB-003 local release note drafts
+
+- Recommend drm-utils for missing modetest (Bazzite only, SteamOS and CachyOS unchanged). Local rpm -qf /usr/bin/modetest returned drm-utils-2.4.134-2.fc45.x86_64. [Arch file list](https://archlinux.org/packages/extra/x86_64/libdrm/files/) includes it in libdrm. No package installation.
+- Select a connected removable GPU for stock Gamescope through the session component (Bazzite AMD/Intel installs only, NVIDIA, SteamOS and CachyOS unchanged). Respect explicit session preferences except during Safe Detach. Later environment.d files can override the selection. Only a single connected eDP and one eligible dock are handled. Existing custom client files need manual integration. The live ogui-steam combines selection with the panel workaround. Avoid running two selectors.
+
+bash tests/test_modetest_hint.sh reproduced the old incorrect hint and passed after the fix. Seven Gamescope and ten KWin fixtures passed together, as did egpu-detect selftests. Installer and uninstaller fragments only, with simulated runuser. An isolated read-only probe on the actual device selected 1002:7590 and DP-1,eDP-1. No real Gamescope start, hotplug, full install, plugin build or Intel test on hardware. Check LAB-008 separately.

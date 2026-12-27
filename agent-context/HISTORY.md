@@ -1,5 +1,9 @@
 # Coordination history
 
+## 2026-12-27T09:18:14+03:00 — Labaman LAB-002/003, Codex lab-20261227-bz23
+
+Integrated 567304e and 2eed183 locally. Verified the package hint and stock Gamescope selector. Local device query only. No installation or release.
+
 ## 2026-12-27T09:09:38+03:00 — Labaman LAB-001, Codex lab-20261227-0904-msk
 
 Local integration of fix/bazzite-kwin-env (92bf19a). Reproduced stale generated KWin pins with synthetic sysfs. Four failures before and none after. No deployment, push or release. LAB-007 deferred.
