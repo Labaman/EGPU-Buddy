@@ -1,5 +1,9 @@
 # Coordination history
 
+## 2026-12-27T21:19:08+03:00 — Codex LAB-014
+
+LAB-014 C docked Game Mode resumed with the same Gamescope process after a 7.63 s s2idle cycle. Wake source unresolved. No further live actions approved.
+
 ## 2026-12-27T21:16:38+03:00 — Codex LAB-014
 
 LAB-014 C dock cycles passed functionally. User saw transient distortion then a blink and normal picture on Game Mode reconnect. HDR transition observed, cause unconfirmed. No live actions pending.
