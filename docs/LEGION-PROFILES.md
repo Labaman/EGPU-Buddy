@@ -27,8 +27,8 @@ amd_tuning=upstream
 The distribution setting stops Buddy requiring or appending the five PCIe
 and Thunderbolt tokens. It preserves any existing pci= tokens. It works even
 when undocked so Selfheal can check the intended policy. It leaves the
-separate IOMMU policy, NVIDIA options and runtime port guards alone. Use the
-integration branch with LAB-013 for explicit translated DMA.
+separate IOMMU policy, NVIDIA options and runtime port guards alone. Verify
+the effective DMA policy separately if translated DMA is required.
 
 Selecting this profile does not remove existing arguments. Compare
 `rpm-ostree kargs` with the pre-install snapshot. Only after verifying ownership
