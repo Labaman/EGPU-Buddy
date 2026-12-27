@@ -1,6 +1,6 @@
-# Labaman — 2026-12-27T21:09:02+03:00
+# Labaman — 2026-12-27T21:13:19+03:00
 
-LAB-014 C boot verified on 22eb36aa. EAC 10/10, RX in Game Mode and KDE. Waydroid stopped and still configured for renderD128 (now Z1). No further live actions approved. See LABAMAN.md. No active claims.
+LAB-014 C passed one idle Safe Detach and reconnect in each of KDE and Game Mode on 22eb36aa. RX renderD129, Waydroid previously set to Z1 renderD128. No live actions pending. See LABAMAN.md. No active claims.
 
 # EGPU Buddy — shared handoff
 
