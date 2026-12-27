@@ -1,5 +1,9 @@
 # Coordination history
 
+## 2026-12-27T16:09:08+03:00 — Codex lab-20261227-cold
+
+LAB-009 RX cold start verified on final boot. Buddy requested poweroff on an intermediate boot. Manual versus automatic first start remains unconfirmed.
+
 ## 2026-12-27T15:39:32+03:00 — Codex lab-20261227-horizon
 
 LAB-009 Horizon and Gamescope kept their PIDs across a short sleep. User confirmed Horizon resumed without lag or freezes and was closed manually. Controls and audio were not separately confirmed. No runtime edits.

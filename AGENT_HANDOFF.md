@@ -1,6 +1,6 @@
-# Labaman — 2026-12-27T15:39:32+03:00
+# Labaman — 2026-12-27T16:09:08+03:00
 
-LAB-009 Horizon short sleep observed on d9f51ee. User confirmed Horizon resumed without lag or freezes and was closed manually. Controls and audio were not separately confirmed. Check LABAMAN.md for timing, AMD warnings and sampling limits. Back in KDE. No further live actions approved. No open claims or publication.
+LAB-009 RX cold start verified on final boot. Buddy requested poweroff on an intermediate boot. Manual versus automatic first start remains unconfirmed. See LABAMAN.md. No live changes, open claims or pending commands.
 
 # EGPU Buddy — shared handoff
 
