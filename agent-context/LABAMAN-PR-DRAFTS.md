@@ -30,7 +30,7 @@ Branch `fix/bazzite-legion-panel` against `fix/bazzite-amd-gamescope`. Submit af
 
 On Legion Go S 83N6, brightness zero can leave a faint glow. Validate the actual Gamescope route, disable the unique eDP CRTC and release DRM master while keeping the descriptor open. Close on session loss, detach, touch picture or monitor loss. Scope wake retries to the active session and restore saved brightness on detach. Only Bazzite AMD installations with 1002:15bf and removable 1002:7590 qualify.
 
-Run `python3 tests/test_legion_panel.py`. Ten simulated checks passed. In a real Game Mode start on Bazzite 45, DP was enabled and On, eDP was disabled and Off, and the DRM master release succeeded. A physical Game Mode cycle restored the internal display on Safe Detach and disabled it again after USB4 reconnect. Cold boot and in-game sleep remain untested.
+Run `python3 tests/test_legion_panel.py`. Ten simulated checks passed. In a real Game Mode start on Bazzite 45, DP was enabled and On, eDP was disabled and Off, and the DRM master release succeeded. A physical Game Mode cycle restored the internal display on Safe Detach and disabled it again after USB4 reconnect. In a short suspend with Horizon Zero Dawn Remastered running, the helper reported eDP off 1.13 s after suspend exit. Cold boot remains untested.
 
 ## Avoid restarting a running Gamescope session on a redundant DRM attach
 
@@ -38,4 +38,4 @@ Branch `fix/bazzite-repeated-attach` against master.
 
 A dock can be present at login without a previous session move. On wake an automatic DRM attach then restarts Game Mode on the very display already in use. Skip that switch only for the verified active Bazzite AMD Legion Go S 83N6 + removable RX 9060 XT route. Preserve manual requests, forced switches and NVIDIA handling.
 
-Run `python3 tests/test_bazzite_attach.py`. Reproduced on the original code. The integrated build kept the same Gamescope process across one real suspend after removing the old empty move marker. A subsequent physical USB4 reconnect triggered the expected switch back from Z1 Extreme to RX 9060 XT in Game Mode. In-game sleep remains untested.
+Run `python3 tests/test_bazzite_attach.py`. Reproduced on the original code. The integrated build kept the same Gamescope process across one real suspend after removing the old empty move marker. A subsequent physical USB4 reconnect triggered the expected switch back from Z1 Extreme to RX 9060 XT in Game Mode. Gamescope and Horizon Zero Dawn Remastered retained their PIDs across a short sleep. This run did not independently verify the new attach guard, as the explicit skip log was absent.

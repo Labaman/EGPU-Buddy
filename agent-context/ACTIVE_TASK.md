@@ -1,3 +1,5 @@
+2026-12-27T15:39:32+03:00 LAB-009 Horizon process check complete. Gameplay, controls, audio and whether the user closed the game remain unconfirmed. No owner or pending commands.
+
 2026-12-27T15:18:03+03:00 LAB-008 completed by Codex lab-20261227-gm. One approved Game Mode cycle without a running game. No active ownership.
 
 2026-12-27T15:14:31+03:00 LAB-007 KDE cycle complete. User authorized one detach and reconnect with KDE restarts. No ownership or scheduled commands. Game Mode hotplug remains separate.
@@ -24,7 +26,7 @@ User approved local install, NVIDIA compatibility checks and one Game Mode trans
 - LAB-003 — Gamescope selection | done | unclaimed | Bazzite + AMD/Intel install. 2eed183 verified isolated selection and session file lifecycle. Initial Game Mode start passed.
 - LAB-004 — eDP descriptor lifetime | done | unclaimed | e522de1. Bazzite AMD 83N6 + removable RX 9060 XT. Initial hardware start passed.
 - LAB-005 — resume and panel-watch | done | unclaimed | bfaaff2. Same scope. Brightness preservation and restoration checked in fixtures. Live checks LAB-009.
-- LAB-009 — Legion wake tests | deferred | unclaimed | First sleep restarted Game Mode. LAB-011 fixed this in one repeat. Detach and reconnect verified separately. Long sleep, game, cold start and touch still pending.
+- LAB-009 — Legion wake tests | deferred | unclaimed | First sleep restarted Game Mode. LAB-011 fixed this in one repeat. Detach and reconnect verified separately. One suspend with Horizon preserved the processes. See LABAMAN.md. Long sleep, cold start and touch still pending.
 - LAB-006 — fork release channel | deferred | unclaimed | integration only. Inspect updates and selfheal before any deployment.
 
 ## 2026-12-15 — 0.7.317 RELEASED; Intel handhelds on master (63f4085), NOT released | waiting-user (outline preview OK) | unclaimed | Intel hosts only

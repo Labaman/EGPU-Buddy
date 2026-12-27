@@ -1,6 +1,6 @@
-# Labaman — 2026-12-27T15:18:03+03:00
+# Labaman — 2026-12-27T15:39:32+03:00
 
-LAB-008 complete on d9f51ee. One physical Game Mode cycle passed with Safe Detach. LAB-009 remaining tests need separate approval. No open claims, background probes, software changes or publication.
+LAB-009 Horizon short sleep observed on d9f51ee. Gameplay, controls, audio and whether the user closed the game remain unconfirmed. Check LABAMAN.md for timing, AMD warnings and sampling limits. Back in KDE. No further live actions approved. No open claims or publication.
 
 # EGPU Buddy — shared handoff
 

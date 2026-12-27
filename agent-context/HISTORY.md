@@ -1,5 +1,9 @@
 # Coordination history
 
+## 2026-12-27T15:39:32+03:00 — Codex lab-20261227-horizon
+
+LAB-009 Horizon and Gamescope kept their PIDs across a short sleep. Gameplay, controls, audio and whether the user closed the game remain unconfirmed. No runtime edits.
+
 ## 2026-12-27T15:18:03+03:00 — Codex lab-20261227-gm
 
 LAB-008 verified the Game Mode round trip. Updated local PR drafts with hardware results.
