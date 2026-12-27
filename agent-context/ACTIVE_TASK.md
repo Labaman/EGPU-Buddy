@@ -1,4 +1,4 @@
-2026-12-27T21:13:19+03:00 LAB-014 C passed one idle Safe Detach and reconnect in each of KDE and Game Mode on 22eb36aa. RX renderD129, Waydroid previously set to Z1 renderD128. No live actions pending.
+2026-12-27T21:16:38+03:00 LAB-014 C dock cycles passed functionally. User saw transient distortion then a blink and normal picture on Game Mode reconnect. HDR transition observed, cause unconfirmed. No live actions pending. RX renderD129, Waydroid previously set to Z1 renderD128. See LABAMAN.md. No active claims.
 
 2026-12-27T20:58:16+03:00 LAB-012 passed one docked power cycle on Bazzite AMD after KDE Safe Detach and reconnect. No repeat poweroff. No pending commands or live approvals.
 
