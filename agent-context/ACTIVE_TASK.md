@@ -1,4 +1,4 @@
-2026-12-27T20:49:57+03:00 LAB-012 | active | Codex shutdown guard | Bazzite AMD/Intel guard and fixtures. No live power actions.
+2026-12-27T20:53:09+03:00 LAB-012 installed | Bazzite AMD/Intel only, NVIDIA unchanged. 1439385 integrated at 2702b69. Hardware shutdown test pending. No power actions approved or scheduled.
 
 2026-12-27T20:48:53+03:00 LAB-014/015 baseline A | Stage 0 accepted by owner. BDM stable for approximately three hours. LAB-012 shutdown guard next. No active claims or live actions scheduled.
 
