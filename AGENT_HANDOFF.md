@@ -1,6 +1,6 @@
-# Labaman — 2026-12-27T15:14:31+03:00
+# Labaman — 2026-12-27T15:18:03+03:00
 
-LAB-007 KDE cycle passed on d9f51ee with real USB4 unplug and reconnect. RX restored on card0. Next LAB-008 requires separate authorization for Game Mode. No pending units from the test, no live edits, no push.
+LAB-008 complete on d9f51ee. One physical Game Mode cycle passed with Safe Detach. LAB-009 remaining tests need separate approval. No open claims, background probes, software changes or publication.
 
 # EGPU Buddy — shared handoff
 

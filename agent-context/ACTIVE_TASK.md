@@ -1,3 +1,5 @@
+2026-12-27T15:18:03+03:00 LAB-008 completed by Codex lab-20261227-gm. One approved Game Mode cycle without a running game. No active ownership.
+
 2026-12-27T15:14:31+03:00 LAB-007 KDE cycle complete. User authorized one detach and reconnect with KDE restarts. No ownership or scheduled commands. Game Mode hotplug remains separate.
 
 ## LAB-011 — repeated attach on resume | done | unclaimed | 2026-12-27T09:59:09+03:00
@@ -11,7 +13,7 @@ User approved local install, NVIDIA compatibility checks and one Game Mode trans
 2026-12-27T09:25:03+03:00 LAB-004/005 approved locally, completed by Codex lab-20261227-panel. No files owned. Evidence in LABAMAN.md.
 
 2026-12-27T09:18:14+03:00 LAB-002/003 approved locally by Labaman, completed by Codex lab-20261227-bz23. No ownership or live changes. Checks in LABAMAN.md.
-- LAB-008 — Gamescope hardware verification | deferred | unclaimed | Bazzite AMD. Initial start verified with fork. Remaining Safe Detach and reconnect need separate coordination.
+- LAB-008 — Gamescope hardware verification | done | unclaimed | Bazzite AMD d9f51ee. Real RX to Z1 and back via Safe Detach and USB4 reconnect verified. See LABAMAN.md.
 
 ## LAB-001 — Bazzite KWin reattach | done | unclaimed | Bazzite + AMD/Intel install
 
@@ -22,7 +24,7 @@ User approved local install, NVIDIA compatibility checks and one Game Mode trans
 - LAB-003 — Gamescope selection | done | unclaimed | Bazzite + AMD/Intel install. 2eed183 verified isolated selection and session file lifecycle. Initial Game Mode start passed.
 - LAB-004 — eDP descriptor lifetime | done | unclaimed | e522de1. Bazzite AMD 83N6 + removable RX 9060 XT. Initial hardware start passed.
 - LAB-005 — resume and panel-watch | done | unclaimed | bfaaff2. Same scope. Brightness preservation and restoration checked in fixtures. Live checks LAB-009.
-- LAB-009 — Legion wake tests | deferred | unclaimed | First sleep restarted Game Mode. LAB-011 fixed this in one repeat. Long sleep, game, detach, reconnect, cold start and touch still pending.
+- LAB-009 — Legion wake tests | deferred | unclaimed | First sleep restarted Game Mode. LAB-011 fixed this in one repeat. Detach and reconnect verified separately. Long sleep, game, cold start and touch still pending.
 - LAB-006 — fork release channel | deferred | unclaimed | integration only. Inspect updates and selfheal before any deployment.
 
 ## 2026-12-15 — 0.7.317 RELEASED; Intel handhelds on master (63f4085), NOT released | waiting-user (outline preview OK) | unclaimed | Intel hosts only

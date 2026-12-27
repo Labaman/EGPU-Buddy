@@ -1,5 +1,9 @@
 # Coordination history
 
+## 2026-12-27T15:18:03+03:00 — Codex lab-20261227-gm
+
+LAB-008 verified the Game Mode round trip. Updated local PR drafts with hardware results.
+
 ## 2026-12-27T15:14:31+03:00 — Codex lab-20261227-kde
 
 LAB-007 real KDE Safe Detach and USB4 reattach verified. Updated private KWin PR draft.

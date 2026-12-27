@@ -22,7 +22,7 @@ Branch `fix/bazzite-amd-gamescope` against master.
 
 AMD/Intel installs skip the NVIDIA GBM build. Install a session hook independently of that component for steam and ogui-steam. Use a connected output on a single eligible removable GPU and respect explicit preferences outside Safe Detach. Keep user-owned client scripts intact.
 
-Run `python3 tests/test_bazzite_gamescope.py`. On Bazzite Deck 45 the integrated build selected RX 9060 XT via RADV and DP-1. NVIDIA setup and switching back to NVIDIA used the original generated hook in isolated installer fragments. No physical NVIDIA or Intel tests.
+Run `python3 tests/test_bazzite_gamescope.py`. On Bazzite Deck 45 the integrated build selected RX 9060 XT via RADV and DP-1. NVIDIA setup and switching back to NVIDIA used the original generated hook in isolated installer fragments. One Game Mode Safe Detach and reconnect selected Z1 Extreme at 1920x1200 120 Hz, then RX 9060 XT at 1920x1080 144 Hz. No physical NVIDIA or Intel tests.
 
 ## Keep the Legion Go S panel off while Gamescope drives the RX 9060 XT
 
@@ -30,7 +30,7 @@ Branch `fix/bazzite-legion-panel` against `fix/bazzite-amd-gamescope`. Submit af
 
 On Legion Go S 83N6, brightness zero can leave a faint glow. Validate the actual Gamescope route, disable the unique eDP CRTC and release DRM master while keeping the descriptor open. Close on session loss, detach, touch picture or monitor loss. Scope wake retries to the active session and restore saved brightness on detach. Only Bazzite AMD installations with 1002:15bf and removable 1002:7590 qualify.
 
-Run `python3 tests/test_legion_panel.py`. Ten simulated checks passed. In a real Game Mode start on Bazzite 45, DP was enabled and On, eDP was disabled and Off, and the DRM master release succeeded. Resume, cold boot and detach on this build remain to be tested.
+Run `python3 tests/test_legion_panel.py`. Ten simulated checks passed. In a real Game Mode start on Bazzite 45, DP was enabled and On, eDP was disabled and Off, and the DRM master release succeeded. A physical Game Mode cycle restored the internal display on Safe Detach and disabled it again after USB4 reconnect. Cold boot and in-game sleep remain untested.
 
 ## Avoid restarting a running Gamescope session on a redundant DRM attach
 
@@ -38,4 +38,4 @@ Branch `fix/bazzite-repeated-attach` against master.
 
 A dock can be present at login without a previous session move. On wake an automatic DRM attach then restarts Game Mode on the very display already in use. Skip that switch only for the verified active Bazzite AMD Legion Go S 83N6 + removable RX 9060 XT route. Preserve manual requests, forced switches and NVIDIA handling.
 
-Run `python3 tests/test_bazzite_attach.py`. Reproduced on the original code. The integrated build kept the same Gamescope process across one real suspend after removing the old empty move marker. Physical reconnect and in-game sleep remain untested.
+Run `python3 tests/test_bazzite_attach.py`. Reproduced on the original code. The integrated build kept the same Gamescope process across one real suspend after removing the old empty move marker. A subsequent physical USB4 reconnect triggered the expected switch back from Z1 Extreme to RX 9060 XT in Game Mode. In-game sleep remains untested.
