@@ -1,3 +1,5 @@
+2026-12-27T16:46:00+03:00 LAB-013 | active | Codex lab-013 | Bazzite AMD install IOMMU policy, tests, local deployment. No reboot until confirmed.
+
 2026-12-27T16:09:08+03:00 LAB-009 RX cold start verified on final boot. Buddy requested poweroff on an intermediate boot. Manual versus automatic first start remains unconfirmed. No active owner.
 
 2026-12-27T15:39:32+03:00 LAB-009 Horizon process check complete. User confirmed Horizon resumed without lag or freezes and was closed manually. Controls and audio were not separately confirmed. No owner or pending commands.
