@@ -1,4 +1,6 @@
-## LAB-011 — repeated attach on resume | deferred | unclaimed | 2026-12-27T09:44:40+03:00
+## LAB-011 — repeated attach on resume | active | Codex lab-20261227-attach | 2026-12-27T09:50:52+03:00
+
+Approved local fix. Own egpu-generic, tests/test_bazzite_attach.py and integration records. First reproduce missing moved flag, test manual and real hotplug and untouched NVIDIA paths.
 
 LAB-009 sleep measurement completed by Codex lab-20261227-wake. Confirmed Gamescope restart via egpu-gamemode-switch. Investigate generic-session-moved at boot and repeated DRM events when already on the requested eGPU. Preserve true hotplug, manual attach and NVIDIA. No further live actions approved.
 
