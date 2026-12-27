@@ -1,5 +1,9 @@
 # Coordination history
 
+## 2026-12-28T02:07:40+03:00 — Codex lab-20261228-020704-msk
+
+LAB-024. Published fix/bazzite-modetest at 321a029 and integration/legion-go-s at 8aeed9a to Labaman/EGPU-Buddy. Both remote tips matched. This follow-up records the push. No upstream PR or release. Ownership released.
+
 ## 2026-12-28T02:06:14+03:00 — Codex lab-20261228-020347-msk
 
 LAB-023. Added optional Bazzite core installer guidance and updated the PR draft. Topic 321a029 integrated at e17f3ad. Tests passed. No installation or push. Ownership released.
