@@ -1,4 +1,4 @@
-2026-12-27T16:49:49+03:00 LAB-013 | staged | Bazzite AMD/Intel only, NVIDIA unchanged. 4d5ca40 integrated at 79ab50a. Waiting for new boot. No commands scheduled.
+2026-12-27T16:52:44+03:00 LAB-013 | verified on Bazzite AMD 1f931d9b | EAC readiness 10/10. Translated default, RX on Gamescope and KDE. No further live actions approved.
 
 2026-12-27T16:09:08+03:00 LAB-009 RX cold start verified on final boot. Buddy requested poweroff on an intermediate boot. Manual versus automatic first start remains unconfirmed. No active owner.
 
