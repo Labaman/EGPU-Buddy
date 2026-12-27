@@ -1,5 +1,9 @@
 # Coordination history
 
+## 2026-12-27T09:09:38+03:00 — Labaman LAB-001, Codex lab-20261227-0904-msk
+
+Local integration of fix/bazzite-kwin-env (92bf19a). Reproduced stale generated KWin pins with synthetic sysfs. Four failures before and none after. No deployment, push or release. LAB-007 deferred.
+
 ## 2026-11-10 — Codex
 
 - Established a shared handoff in the actual EGPU Buddy repo. The existing global `agent-handoff` helper targets the older, separate NV-EGPU-Buddy repo and was left unchanged.

@@ -13,3 +13,11 @@ Game Mode: RX selection and a real external connector were required on Bazzite. 
 ## Validation matrix
 
 Use isolated simulated sysfs for Bazzite AMD/AMD, no eGPU, disconnected monitor, Intel host with AMD eGPU, Bazzite NVIDIA, SteamOS AMD and CachyOS NVIDIA. Vary card, output and render node numbers. Distinguish the Bazzite generator test from a real session on another OS. Record baseline and fixed results in ACTIVE_TASK.md. No GPU, driver, Decky or boot changes in LAB-001.
+
+## LAB-001 local release note draft
+
+Recompute KWin GPU selection after Safe Detach to avoid a stale internal render node on reconnect (Bazzite + AMD/Intel install only, NVIDIA, SteamOS and CachyOS unchanged).
+
+Run python3 tests/test_bazzite_kwin.py. On 4ae6d0d four of ten failed. On 92bf19a all passed. Other OS checks only exercise the guard. The generator treats exact matches in the prior file as inherited, including a manual value identical to the last output. Different incoming values survive the cleanup. Verify this limitation in review.
+
+egpu-detect --selftest passed with EGPU_SYSFS_ROOT=/dev/null. Checked Bash syntax, Python AST and two renders of installer KWin templates in a temporary home. Inspected removal paths only. No full install, uninstall, plugin build or live graphics test. LAB-007 must record actual KWin rendering after reconnect, with the old workaround absent, before claiming hardware success.

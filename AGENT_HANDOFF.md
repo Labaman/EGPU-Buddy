@@ -1,6 +1,6 @@
-# Labaman — 2026-12-27T09:05:22+03:00
+# Labaman — 2026-12-27T09:09:38+03:00
 
-LAB-001 active, Codex lab-20261227-0904-msk. Read the LAB ledger and agent-context/LABAMAN.md before work. Coordination stays local on integration/legion-go-s. No upstream task ownership, no release authorization.
+LAB-001 complete locally in 92bf19a. No active claim. Read agent-context/ACTIVE_TASK.md and agent-context/LABAMAN.md for deferred tasks and hardware limits. No live changes or publication authorized. Keep coordination on integration/legion-go-s only.
 
 # EGPU Buddy — shared handoff
 
