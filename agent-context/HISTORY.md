@@ -1,5 +1,9 @@
 # Coordination history
 
+## 2026-12-27T09:25:03+03:00 — Labaman LAB-004/005, Codex lab-20261227-panel
+
+Ported the verified resume snapshot into source templates on top of LAB-003. e522de1 and bfaaff2 tested locally. Live files matched the saved hashes before work. No changes to the running installation.
+
 ## 2026-12-27T09:18:14+03:00 — Labaman LAB-002/003, Codex lab-20261227-bz23
 
 Integrated 567304e and 2eed183 locally. Verified the package hint and stock Gamescope selector. Local device query only. No installation or release.

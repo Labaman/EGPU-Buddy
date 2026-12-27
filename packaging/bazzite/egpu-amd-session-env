@@ -45,6 +45,14 @@ _egpu_bz_generic() {
   [[ -n $adapter ]] || return 0
   VULKAN_ADAPTER=$adapter
   OUTPUT_CONNECTOR="$out,$panel"
+  # Only the tested Legion Go S + RX 9060 XT pair. A session-only install
+  # may have no core helper or one from a previous version.
+  local helper=/usr/local/sbin/egpu-crtc-off.py
+  if [[ $adapter == 1002:7590 && ${INVOCATION_ID:-} =~ ^[a-f0-9]{32}$ ]] &&
+     grep -qsx 83N6 /sys/class/dmi/id/product_name &&
+     grep -qs -- '--legion-session' "$helper"; then
+    /usr/bin/python3 -I -u "$helper" --legion-session </dev/null &
+  fi
 }
 _egpu_bz_generic
 unset -f _egpu_bz_generic

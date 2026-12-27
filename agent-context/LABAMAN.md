@@ -28,3 +28,14 @@ egpu-detect --selftest passed with EGPU_SYSFS_ROOT=/dev/null. Checked Bash synta
 - Select a connected removable GPU for stock Gamescope through the session component (Bazzite AMD/Intel installs only, NVIDIA, SteamOS and CachyOS unchanged). Respect explicit session preferences except during Safe Detach. Later environment.d files can override the selection. Only a single connected eDP and one eligible dock are handled. Existing custom client files need manual integration. The live ogui-steam combines selection with the panel workaround. Avoid running two selectors.
 
 bash tests/test_modetest_hint.sh reproduced the old incorrect hint and passed after the fix. Seven Gamescope and ten KWin fixtures passed together, as did egpu-detect selftests. Installer and uninstaller fragments only, with simulated runuser. An isolated read-only probe on the actual device selected 1002:7590 and DP-1,eDP-1. No real Gamescope start, hotplug, full install, plugin build or Intel test on hardware. Check LAB-008 separately.
+
+## LAB-004/005 local release note drafts
+
+- Hold the internal panel off in Game Mode after releasing DRM master. Close on session loss, touch picture, Safe Detach or loss of the active monitor (Bazzite AMD, Legion Go S 83N6 with 1002:15bf and removable 1002:7590 only, other setups unchanged).
+- Scope panel-watch to the original Gamescope PID and active output. Preserve brightness for disabled eDP and restore a saved fallback level on Safe Detach (same Bazzite AMD hardware only).
+
+Branch fix/bazzite-legion-panel starts at 2eed183. Review against fix/bazzite-amd-gamescope. Requires core and session components plus modetest. Keep only one selector and one session helper when migrating the custom ogui-steam file. Do not copy installed egpu-generic into the template.
+
+Installed hashes matched resume/after.sha256. Current boot logs showed opening card1 and selecting DP-1 then holding card2-eDP-1 and dropping DRM master on the installed patch. This is not hardware evidence for the fork. The fork additionally verifies DMI, actual GPU vendor, both eDP states and journal ordering. Its fallback retries every three seconds up to ten times, skips a busy card and avoids blanking another enabled APU output. Safe Detach now requests panel-on if a saved brightness exists. Test these differences on hardware in LAB-009.
+
+27 Python tests passed, including 10 panel simulations also run on install.sh Bazzite template output. Bash syntax, AST, package hint and egpu-detect selftests passed. No live DRM calls, real sleep, full installer, plugin build or publication.

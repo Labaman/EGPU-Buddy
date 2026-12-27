@@ -1,6 +1,6 @@
-# Labaman — 2026-12-27T09:18:14+03:00
+# Labaman — 2026-12-27T09:25:03+03:00
 
-LAB-001/002/003 complete locally. New commits 567304e and 2eed183 are unpushed. No outstanding claims, deployment or known test failures. See agent-context/LABAMAN.md for test limits. LAB-004/005 panel work and LAB-007/008 live checks deferred. No publication or installation authorized.
+LAB-001 through LAB-005 complete locally. Panel topic depends on LAB-003, not master. Integration and topic commits unpushed. No open claims or known failed checks. See agent-context/LABAMAN.md before LAB-006 or LAB-007/008/009. No deployment, publication or live tests authorized.
 
 # EGPU Buddy — shared handoff
 

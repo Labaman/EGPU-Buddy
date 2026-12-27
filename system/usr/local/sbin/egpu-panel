@@ -41,6 +41,34 @@ case "$want" in
     # AMD / Intel install: "-M amdgpu" opens the FIRST amdgpu card, which is the AMD eGPU, so the panel's CRTC was never
     # switched off and the panel stayed lit (amdgpu ignores bl_power and keeps a minimum backlight at 0; Legion Go S +
     # RX 9070 XT report). Address the panel's own card by its PCI id there. NVIDIA installs: unchanged.
+    # A nonzero brightness is intentional while the Gamescope helper holds
+    # eDP off. Do not overwrite it or leave a second CRTC job behind.
+    legion_watch=0
+    if grep -qsiE '^(ID|NAME)="?bazzite' /etc/os-release &&
+       [ "$(cat /etc/nv-egpu-buddy/gpu-vendor 2>/dev/null)" = amd ] &&
+       grep -qsx 83N6 /sys/class/dmi/id/product_name &&
+       grep -qsx 0x1002 "/sys/class/drm/$PC/device/vendor" &&
+       grep -qsx 0x15bf "/sys/class/drm/$PC/device/device"; then
+      for gpu in /sys/class/drm/card[0-9]*/device; do
+        grep -qsx 0x1002 "$gpu/vendor" && grep -qsx 0x7590 "$gpu/device" &&
+          grep -qsx removable "$gpu/removable" || continue
+        if grep -qsx Off "$c/dpms" && grep -qsx disabled "$c/enabled"; then
+          echo "${c##*/} already disabled"
+          exit 0
+        fi
+        legion_watch=${EGPU_LEGION_WATCH:-0}
+        if [ "$legion_watch" = 1 ]; then
+          # The legacy fallback disables every active CRTC on this GPU.
+          # Never run it with another active output or a pending detach.
+          [ ! -e /run/nvegpu/gm-detach-pending ] || exit 0
+          for output in /sys/class/drm/"$PC"-*; do
+            [ "$output" = "$c" ] && continue
+            grep -qsx enabled "$output/enabled" && exit 0
+          done
+        fi
+        break
+      done
+    fi
     MT="-M amdgpu"
     [ "$(cat /sys/class/drm/$PC/device/vendor 2>/dev/null)" = 0x8086 ] && MT="-D pci:$(basename "$(readlink -f /sys/class/drm/$PC/device)")"   # Intel host
     [ "$(cat /etc/nv-egpu-buddy/gpu-vendor 2>/dev/null)" = amd ] && MT="-D pci:$(basename "$(readlink -f /sys/class/drm/$PC/device)")"
@@ -54,11 +82,15 @@ case "$want" in
       [ -n "$id" ] && modetest $MT -w "$id":DPMS:3 >/dev/null 2>&1
     }
     if [ "$OWNED" = 0 ]; then crtc_off
+    elif [ "$legion_watch" = 1 ]; then exit 0
     else
       # Owned right now (e.g. for a moment after waking from sleep): the backlight below darkens it, but the console
       # stays on the panel underneath and lights up as soon as anything restores the brightness (Steam does after its
       # idle dim). Keep trying in the background until the card is free, then switch the panel itself off.
       ( for _i in $(seq 40); do sleep 3; fuser /dev/dri/$PC >/dev/null 2>&1 || { crtc_off; exit 0; }; done ) >/dev/null 2>&1 &
+    fi
+    if [ "$legion_watch" = 1 ]; then
+      [ ! -e /run/nvegpu/gm-detach-pending ] && grep -qsx On "$c/dpms" || exit 0
     fi
     # "off" must mean DARK, not merely "no picture": if anything leaves the CRTC on (a stale mode from the previous
     # session, the console) the panel sits lit and black. So the backlight is powered down AND driven to zero, with the
