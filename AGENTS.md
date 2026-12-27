@@ -7,6 +7,13 @@ On integration/legion-go-s this section overrides upstream coordination and publ
 - Work locally unless Labaman explicitly requests a push, PR, workflow or release. No live install, logout, display, detach, sleep or reboot test without specific permission. Use the user's language for coordination and English in upstream code and tests.
 - See agent-context/LABAMAN.md for evidence and pending checks. Keep upstream records below intact.
 
+## Порядок работы в форке
+
+- Для локальных задач сохранять формат реестра автора и префикс LAB. Один актуальный заголовок на задачу. Перед правкой записать сессию, затронутые пути и ближайшую проверку. При остановке освободить владение и указать точку продолжения.
+- Вести новые локальные записи по-русски. Исторические записи сохранять. Технические тексты и черновики для автора писать по-английски. Не переносить LAB-номера в предлагаемый автору код.
+- Работая в отдельном рабочем дереве, сверять принадлежность задач по integration/legion-go-s. Правила из CLAUDE.md сохраняют силу. Разрешение на локальный код не включает установку, публикацию или физические испытания.
+- Указывать фактическую ревизию, объём проверок и их ограничения. Различать локальный коммит, установку, аппаратную проверку и публикацию. Источники автора ниже и в реестре оставлять без изменений.
+
 # Shared agent contract
 
 Read `AGENT_HANDOFF.md` FIRST, then `agent-context/ACTIVE_TASK.md`, then `CLAUDE.md` before substantive work. These files apply to Codex, Claude, local sessions, and remote sessions alike.
