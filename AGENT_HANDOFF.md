@@ -1,14 +1,15 @@
-# Labaman — передача на 2026-12-28T01:51:44+03:00
+# Labaman — handoff as of 2026-12-28T01:56:19+03:00
 
-Свободных изменений в отслеживаемых файлах на контрольной точке нет. Владение снято. Последний коммит с кодом и тестами в integration/legion-go-s — a637e56. Локальные тематические ветки и документы не отправлены. База master и upstream/master — 4ae6d0d. Проверить git status -sb, git worktree list и удалённые ссылки перед продолжением. Не добавлять .codegraph/.
+No outstanding claims. The last code and test commit on integration/legion-go-s is a637e56. The subsequent changes are documentation only. Local branches and notes remain unpublished. The last verified master and upstream/master were 4ae6d0d. Check git status -sb, git worktree list and remote refs before resuming. Leave .codegraph/ untracked.
 
-- LAB-019, LAB-020 и локальная часть LAB-016 завершены. Восемь черновиков находятся в agent-context/LABAMAN-PR-DRAFTS.md. Первый — fix/bazzite-modetest. Для новых работ взять задачу до изменений. Не отправлять интеграционную ветку автору.
-- Локальные исправления после 1d51760 не устанавливались. Аппаратные результаты относятся к прежним ревизиям. Новых разрешений на изменение системы, PR, push, workflow и выпуск нет. Состояние сторонних сессий автора не проверялось.
-- Профили остаются экспериментом. Открытые проверки в LAB-009, LAB-014…015, LAB-017…018. Текущий приоритет владельца — соответствие правилам форка. Нагрузочный тест отдельно, без автоматического продолжения.
+- LAB-019, LAB-020, LAB-021 and the local portion of LAB-016 are complete. Eight drafts are in agent-context/LABAMAN-PR-DRAFTS.md. Start with fix/bazzite-modetest. Claim new tasks before editing. Never submit the integration branch upstream.
+- The changes after 1d51760 have not been installed. Hardware evidence covers earlier revisions. No outstanding authorization for host changes, PRs, pushes, workflows or releases. Upstream agent sessions were not inspected.
+- Profiles remain experimental. See LAB-009, LAB-014, LAB-015, LAB-017 and LAB-018 for pending checks. Keep the load test separate and do not resume it automatically.
+- The owner requested English for all repository material. Use the user's language in chat. The tracked tree was clean at the previous checkpoint, 0257dbf.
 
 ---
 
-## Исходные записи автора, только для справки
+## Upstream records for reference only
 
 # EGPU Buddy — shared handoff
 

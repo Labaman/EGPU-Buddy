@@ -1,90 +1,94 @@
-# Labaman — реестр на 2026-12-28T01:51:44+03:00
+# Labaman — task ledger as of 2026-12-28T01:56:19+03:00
 
-Область done ограничена названным результатом. Владелец согласовал локальные исправления и указанные завершённые проверки. Прошлые разрешения исчерпаны. Публикаций нет. Подробные замеры и ограничения в LABAMAN.md, хронология в HISTORY.md. У unclaimed нет занятых файлов.
+Each done state covers only the stated result. Owner approval covered local fixes and the listed completed tests. Earlier permissions are exhausted. Nothing has been published. See LABAMAN.md for measurements and limitations and HISTORY.md for the timeline. Unclaimed tasks have no reserved files.
 
-## LAB-001 — Перевыбор GPU при возврате в KDE | done | unclaimed | Bazzite AMD/Intel
+## LAB-001 — Recompute GPU routing on return to KDE | done | unclaimed | Bazzite AMD/Intel
 
-92bf19a. На базе четыре сбоя из десяти, после исправления 10/10. Проверка на устройстве LAB-007. Ограничение при совпадении ручного значения с прежним файлом описано в черновике.
+92bf19a. Four of ten tests failed on the base, then 10/10 passed. See LAB-007 for hardware results. The draft documents the ambiguity when a manual override matches the last generated value.
 
-## LAB-002 — Подсказка для modetest | done | unclaimed | установщик Bazzite
+## LAB-002 — Missing modetest hint | done | unclaimed | Bazzite installer
 
-567304e. При отсутствии утилиты указать drm-utils. Ветка Arch сохраняет libdrm. Тест с заглушкой и без неё. Первый кандидат LAB-020.
+567304e. Recommend drm-utils when the tool is missing. Keep libdrm on Arch. Tested with and without a stub. First candidate in LAB-020.
 
-## LAB-003 — Выбор внешнего выхода Gamescope | done | unclaimed | Bazzite AMD/Intel
+## LAB-003 — Select the external Gamescope output | done | unclaimed | Bazzite AMD/Intel
 
-2eed183. Семь тестов и LAB-008. Сохранить пользовательские файлы при установке и удалении. Полное удаление на устройстве не проверено.
+2eed183. Seven tests and LAB-008. Preserve user files on installation and removal. Full hardware uninstall remains untested.
 
-## LAB-004 — Отключение внутренней панели | done | unclaimed | 83N6 и RX 9060 XT
+## LAB-004 — Disable the internal panel | done | unclaimed | 83N6 and RX 9060 XT
 
-e522de1 поверх LAB-003. Удержание CRTC после DROP_MASTER. Владелец подтвердил отсутствие свечения. В f94ff1a изолировано закрытие дескриптора. Последняя версия проверена на стенде.
+e522de1 builds on LAB-003. Hold the CRTC descriptor after DROP_MASTER. The owner confirmed no residual glow. f94ff1a isolated descriptor cleanup. The latest revision was tested with fixtures only.
 
-## LAB-005 — Восстановление панели и яркости | done | unclaimed | 83N6 и RX 9060 XT
+## LAB-005 — Restore the panel and brightness | done | unclaimed | 83N6 and RX 9060 XT
 
-bfaaff2 поверх LAB-004. Модели состояний и проверки LAB-008/009. Отдельно проверить сенсорное управление при следующем согласованном тесте.
+bfaaff2 builds on LAB-004. State simulations and LAB-008/009. Verify touch input separately at the next authorized test.
 
-## LAB-006 — Источник обновлений форка | deferred | unclaimed | только локальная установка
+## LAB-006 — Fork update source | deferred | unclaimed | Local installation only
 
-Решение при LAB-010 — сохранить источник автора с отключённым автообновлением. Selfheal проверен. Ручное обновление может затереть изменения. Вернуться только при решении выпускать форк.
+At LAB-010 the owner retained the upstream source with automatic updates disabled. Selfheal verified. A manual update can overwrite local changes. Revisit only if the owner decides to release the fork.
 
-## LAB-007 — Safe Detach в KDE | done | unclaimed | Bazzite AMD, 83N6
+## LAB-007 — KDE Safe Detach | done | unclaimed | Bazzite AMD, 83N6
 
-Владелец разрешил цикл. На d9f51ee KWin подтвердил RX → Z1 → RX со сменой card. Повторено в профиле C. Новых действий нет.
+Owner approved the cycle. On d9f51ee KWin confirmed RX → Z1 → RX with card renumbering. Repeated on profile C. No further actions authorized.
 
-## LAB-008 — Safe Detach в Game Mode | done | unclaimed | Bazzite AMD, 83N6
+## LAB-008 — Game Mode Safe Detach | done | unclaimed | Bazzite AMD, 83N6
 
-Согласованный цикл d9f51ee без игры, затем профиль C. Gamescope перешёл на Z1 и вернулся на RX. Артефакт отслеживается в LAB-018.
+Approved idle cycle on d9f51ee, then profile C. Gamescope switched to Z1 and back to RX. Track the visual artifact separately in LAB-018.
 
-## LAB-009 — Сон и холодный старт | deferred | unclaimed | 83N6 с доком
+## LAB-009 — Suspend and cold start | deferred | unclaimed | Docked 83N6
 
-Короткие согласованные циклы с Horizon и без игры и старт подтверждены. LAB-011 и LAB-012 устранили отдельные сбои. Остались длительный сон и сенсорное управление, только после нового разрешения.
+Approved short sleeps with Horizon and without a game, plus startup, were verified. LAB-011 and LAB-012 addressed separate failures. Long sleep and touch checks require fresh approval.
 
-## LAB-010 — Локальная установка и Selfheal | done | unclaimed | Bazzite AMD core и session
+## LAB-010 — Local installation and Selfheal | done | unclaimed | Bazzite AMD core and session
 
-По разрешению владельца установлена сборка 97aaf51. Позднее обновлялись отдельные файлы. Сверять рабочие копии и шаблоны заново перед установкой.
+Installed 97aaf51 with owner approval. Individual files were updated later. Recheck installed copies and templates before any new installation.
 
-## LAB-011 — Повторное событие подключения | done | unclaimed | 83N6 и RX 9060 XT
+## LAB-011 — Repeated attach event | done | unclaimed | 83N6 and RX 9060 XT
 
-6302a07. На d9f51ee подтверждён пропуск лишнего рестарта при пробуждении. Пять тестов. При реальном переподключении переключение сохраняется.
+6302a07. Verified that d9f51ee skipped the redundant restart on wake. Five tests. A physical reconnect still triggers a switch.
 
-## LAB-012 — Защита от повторного выключения | done | unclaimed | Bazzite AMD/Intel
+## LAB-012 — Prevent repeated poweroff | done | unclaimed | Bazzite AMD/Intel
 
-1439385. Восемь тестов, один согласованный цикл после Safe Detach без повторного выключения. Реальную панику ядра не вызывали.
+1439385. Eight tests and one authorized power cycle after Safe Detach without a second poweroff. No real kernel panic was induced.
 
-## LAB-013 — Явная политика IOMMU | done | unclaimed | Bazzite AMD/Intel
+## LAB-013 — Explicit IOMMU policy | done | unclaimed | Bazzite AMD/Intel
 
-4d5ca40 установлен по согласованию. После удаления iommu=pt и перезагрузки EAC readiness 10/10. Это проверка готовности. Изоляция общей функции проверена в 021f711 на стенде.
+Installed 4d5ca40 with approval. After removing iommu=pt and rebooting, EAC readiness was 10/10. This measures readiness only. Shared function isolation was tested with fixtures at 021f711.
 
-## LAB-014 — Параметры PCIe и Thunderbolt | waiting-tester | unclaimed | профиль C, 83N6 AMD
+## LAB-014 — PCIe and Thunderbolt parameters | waiting-tester | unclaimed | Profile C, 83N6 AMD
 
-1b9381f в 4529734. Согласованы установка и уже выполненные циклы. Подтверждено 76 минут исходного PID. На 01:48 МСК PID сменился. Непрерывность до конца прогона не подтверждена. Итог отложен до отдельного разбора. Новых действий на хосте нет.
+1b9381f integrated in 4529734. Approval covered installation and completed cycles. The original PID was confirmed for 76 minutes. By 01:48 MSK the PID had changed. Continuity to the end of the run remains unverified. Defer conclusions to a separate review. No new host actions.
 
-## LAB-015 — Управление питанием RX | deferred | unclaimed | профиль D, 83N6 AMD
+## LAB-015 — RX power management | deferred | unclaimed | Profile D, 83N6 AMD
 
-Переключатель в 1b9381f проверен в симуляции. После решения по C согласовать отдельный тест D с автоматическим DPM. На железе D не проверен.
+The switch in 1b9381f passed simulation. After a decision on C, obtain approval for a separate D test with automatic DPM. No hardware run on D yet.
 
-## LAB-016 — Пустой PID Gamescope в регистраторе | done | unclaimed | Bazzite KDE AMD
+## LAB-016 — Missing Gamescope PID in the recorder | done | unclaimed | Bazzite KDE AMD
 
-2026-12-28T01:51:44+03:00. Локальная правка c06e5d7 и изоляция тестов 5bdd601. Для KDE Wayland Bazzite AMD/Intel исключено чтение /proc//environ и использование данных завершившейся игры. До исправления два сбоя из четырёх, после 4/4. На устройстве не установлено. Проверку на реальном KDE согласовать отдельно.
+2026-12-28T01:51:44+03:00. Local fix c06e5d7 and test isolation 5bdd601. Avoid reading /proc//environ or reusing an exited game's data on Bazzite KDE Wayland AMD/Intel installs. Two of four fixtures failed before the fix, then 4/4 passed. Not installed. Obtain separate approval for a live KDE check.
 
-## LAB-017 — Самопробуждение в простое | deferred | unclaimed | профиль C, s2idle
+## LAB-017 — Spontaneous wake while idle | deferred | unclaimed | Profile C, s2idle
 
-Один случай через systemctl, IRQ 9. Два ручных пробуждения кнопкой, IRQ 7. Причина неизвестна. При повторении с разрешения сравнить источники пробуждения.
+One occurrence via systemctl, IRQ 9. Two manual button wakes, IRQ 7. Cause unknown. If it recurs, compare wake sources with approval.
 
-## LAB-018 — Искажение после подключения | deferred | unclaimed | Game Mode, DP-7
+## LAB-018 — Transient distortion on reconnect | deferred | unclaimed | Game Mode, DP-7
 
-Сообщение владельца и cce78fe. HDR включился примерно через шесть секунд, как при обычном входе. При повторении сопоставить время артефакта с журналом. Причина неизвестна.
+Owner report and cce78fe. HDR enabled after about six seconds, as on ordinary entry. If it recurs, compare the visual timestamp with the logs. Cause unknown.
 
-## LAB-019 — Восстановление реестра | done | unclaimed | локальная координация
+## LAB-019 — Restore the task ledger | done | unclaimed | Local coordination
 
-По поручению владельца после аудита. Сверены идентификаторы, статусы и сохранность исходных разделов. Предыдущий реестр доступен в 1d51760.
+Requested by the owner after the audit. Checked identifiers, states and preservation of upstream records. Previous ledger available at 1d51760.
 
-## LAB-020 — Проверка изоляции и подготовка PR | done | unclaimed | локальные ветки Bazzite
+## LAB-020 — Review isolation and prepare PRs | done | unclaimed | Local Bazzite branches
 
-2026-12-28T01:51:44+03:00. Владелец поручил локальное исправление замечаний аудита. Исходная база 4ae6d0d. Изоляция IOMMU 021f711, панель f94ff1a, профили ff239b1. В a637e56 прошли 56 Python-тестов и shell-тест. Восемь текстов в LABAMAN-PR-DRAFTS.md. Ограничения в LABAMAN.md. Следующий кандидат — modetest, перед отправкой нужны решение владельца и свежая сверка базы. Публикаций нет.
+2026-12-28T01:51:44+03:00. Owner requested local audit corrections. Base 4ae6d0d. IOMMU isolation 021f711, panel f94ff1a, profiles ff239b1. At a637e56, 56 Python tests and the shell test passed. Eight drafts in LABAMAN-PR-DRAFTS.md. Limitations in LABAMAN.md. Start with modetest after owner approval and a fresh base check. Nothing published.
+
+## LAB-021 — Restore English repository documentation | done | unclaimed | Integration branch only
+
+Owner requested English throughout the fork. Codex lab-20261228-015449-msk updated the six coordination files. Verified the original 20 task states, upstream sections, revision references and eight draft branches. No code or host changes.
 
 ---
 
-## Исходные записи автора, только для справки
+## Upstream records for reference only
 
 ## 2026-12-15 — 0.7.317 RELEASED; Intel handhelds on master (63f4085), NOT released | waiting-user (outline preview OK) | unclaimed | Intel hosts only
 - MSI Claw 8 EX AI+ (board_name MS-1T91) + Acer Predator Atlas 8 (board_name F900_PTG): built-in Intel GPU (xe/i915, 0x8086) handled where only amdgpu/0x1002 was looked for (9 spots in system/ + user/), board_name added to the handheld match, one-time "Intel still being tested" welcome at the first eGPU on an Intel host (main.py pop_notice, _INTEL_HOST). Stand-in tested only; no Intel unit. Risks: xe needs kernel >= 6.17; eGPU ReBAR on Panther Lake TB4 unknown; TB root-port IDs unknown.

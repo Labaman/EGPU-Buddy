@@ -4,15 +4,15 @@ On integration/legion-go-s this section overrides upstream coordination and publ
 
 - Keep master aligned with upstream/master. origin is Labaman/EGPU-Buddy. Start each fix branch from the verified base. Bring fixes into integration/legion-go-s for combined testing. Open upstream PRs only from reviewed topic branches.
 - Store fork handoffs, history and the test matrix on the integration branch only. From a topic branch read them via git show integration/legion-go-s:<path>. Check the diff against upstream/master before any PR. Never include fork coordination, private logs, machine IDs or fork release URLs in a fix.
-- Work locally unless Labaman explicitly requests a push, PR, workflow or release. No live install, logout, display, detach, sleep or reboot test without specific permission. Use the user's language for coordination and English in upstream code and tests.
+- Work locally unless Labaman explicitly requests a push, PR, workflow or release. No live install, logout, display, detach, sleep or reboot test without specific permission. Use the user's language in chat. Write all repository content in English, including local notes, handoffs, task records, commit messages and PR drafts.
 - See agent-context/LABAMAN.md for evidence and pending checks. Keep upstream records below intact.
 
-## Порядок работы в форке
+## Fork workflow
 
-- Для локальных задач сохранять формат реестра автора и префикс LAB. Один актуальный заголовок на задачу. Перед правкой записать сессию, затронутые пути и ближайшую проверку. При остановке освободить владение и указать точку продолжения.
-- Вести новые локальные записи по-русски. Исторические записи сохранять. Технические тексты и черновики для автора писать по-английски. Не переносить LAB-номера в предлагаемый автору код.
-- Работая в отдельном рабочем дереве, сверять принадлежность задач по integration/legion-go-s. Правила из CLAUDE.md сохраняют силу. Разрешение на локальный код не включает установку, публикацию или физические испытания.
-- Указывать фактическую ревизию, объём проверок и их ограничения. Различать локальный коммит, установку, аппаратную проверку и публикацию. Источники автора ниже и в реестре оставлять без изменений.
+- Use the upstream ledger format with stable LAB IDs. Keep one current heading per task. Before editing, record the session, files and next checkpoint. Release ownership and document how to resume when stopping.
+- Preserve historical evidence. Keep local task IDs out of code proposed upstream.
+- In a separate worktree, check task ownership on integration/legion-go-s. CLAUDE.md still applies. Permission to edit local code does not authorize installation, publication or hardware tests.
+- Record the actual revision, validation scope and limitations. Distinguish local commits, installation, hardware testing and publication. Preserve the upstream sections below and in the task ledger.
 
 # Shared agent contract
 

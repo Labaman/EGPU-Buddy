@@ -1,18 +1,22 @@
 # Coordination history
 
+## 2026-12-28T01:56:19+03:00 — Codex lab-20261228-015449-msk
+
+LAB-021. Restored English throughout the local documentation at the owner's request. Kept the original task states, historical evidence and upstream sections. No deployment or publication. Ownership released.
+
 ## 2026-12-28T01:51:44+03:00 — Codex lab-20261227-233823-msk
 
-LAB-016 и LAB-020 завершены локально. Проверены девять веток, восемь черновиков, 56 Python-тестов и shell-тест в a637e56. Отдельно проверены шаблоны. Ничего не установлено и не опубликовано. Владение снято.
+LAB-016 and LAB-020 completed locally. Reviewed nine branches and eight drafts. At a637e56, 56 Python tests and the shell test passed. Templates were checked separately. No installation or publication. Ownership released.
 
 
 ## 2026-12-28T01:46:45+03:00 — Codex lab-20261227-233823-msk
 
-LAB-020. Объединены 021f711, f94ff1a и ff239b1. Конфликт в egpu-kernel-cmdline разрешён с сохранением пользовательских pci= в C/D. Пройдены 52 теста и проверка подсказки. LAB-016 занята для исправления регистратора без установки.
+LAB-020. Integrated 021f711, f94ff1a and ff239b1. Resolved the egpu-kernel-cmdline conflict while preserving user pci= arguments on C/D. Passed 52 tests and the package hint check. Claimed LAB-016 for a local recorder fix without installation.
 
 
 ## 2026-12-27T23:39:45+03:00 — Codex lab-20261227-233823-msk
 
-LAB-019 выполнена. Исходные разделы сохранены, прошлые свободные записи доступны в 1d51760. LAB-020 в работе. Новых действий на устройстве нет.
+LAB-019 completed. Upstream sections preserved. Earlier free-form entries are available at 1d51760. LAB-020 in progress. No new device actions.
 
 
 ## 2026-12-27T23:06:21+03:00 — Codex LAB-014

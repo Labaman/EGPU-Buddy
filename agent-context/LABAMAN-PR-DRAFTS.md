@@ -1,10 +1,10 @@
-# Локальные черновики для EGPU Buddy
+# Local EGPU Buddy PR drafts
 
-На 28 декабря 2026 года база автора — `master` на `4ae6d0d` (0.7.322). Все тексты ниже остаются в интеграционной ветке. Перед отправкой заново проверить базу, diff и согласие владельца. Отправлять только отдельную тематическую ветку. Служебные строки с веткой и ревизией не входят в текст PR. Версии для публикации не собирались.
+As of 28 December 2026, upstream master was at `4ae6d0d` (0.7.322). Keep these drafts on the integration branch. Recheck the base, diff and owner approval before submission. Submit each change from its topic branch. Omit the branch and revision metadata from the PR body. No releases have been built.
 
 ## Report drm-utils for missing modetest on Bazzite
 
-`fix/bazzite-modetest` · `567304e` · первый кандидат
+`fix/bazzite-modetest` · `567304e` · first candidate
 
 ### Why
 
@@ -74,7 +74,7 @@ Run `python3 tests/test_bazzite_gamescope.py`. On Bazzite Deck 45 the integrated
 
 ## Keep the Legion Go S panel off while Gamescope drives the RX 9060 XT
 
-`fix/bazzite-legion-panel` · `f94ff1a` · после интеграции `fix/bazzite-amd-gamescope`
+`fix/bazzite-legion-panel` · `f94ff1a` · depends on `fix/bazzite-amd-gamescope`
 
 On Legion Go S 83N6, brightness zero can leave a faint glow. Validate the actual Gamescope route, disable the unique eDP CRTC and release DRM master while keeping the descriptor open. Close on session loss, detach, touch picture or monitor loss. Scope wake retries to the active session and restore saved brightness on detach. Only Bazzite AMD installations with 1002:15bf and removable 1002:7590 qualify.
 
