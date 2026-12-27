@@ -1,4 +1,4 @@
-2026-12-27T21:26:39+03:00 LAB-014 C idle power-button suspend restored RX and Gamescope. Owner confirmed manual button wake after 25.64 s of suspend. Earlier systemctl idle wake unexplained. No further live actions approved. Prior reconnect distortion logged. Waydroid on Z1, verify RX mapping before BDM. See LABAMAN.md. No active claims.
+2026-12-27T21:55:41+03:00 LAB-014 C BDM load started. Owner switched Waydroid to RX renderD129 and manually relaunched BDM at 21:49:36 MSK. Early samples only. Long run pending. Prior reconnect distortion and idle systemctl wake logged. No live changes approved. See LABAMAN.md. No active claims.
 
 2026-12-27T20:58:16+03:00 LAB-012 passed one docked power cycle on Bazzite AMD after KDE Safe Detach and reconnect. No repeat poweroff. No pending commands or live approvals.
 

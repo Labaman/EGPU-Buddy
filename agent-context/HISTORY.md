@@ -1,5 +1,9 @@
 # Coordination history
 
+## 2026-12-27T21:55:41+03:00 — Codex LAB-014
+
+LAB-014 C BDM load started. Owner switched Waydroid to RX renderD129 and manually relaunched BDM at 21:49:36 MSK. Early samples only. Long run pending.
+
 ## 2026-12-27T21:26:39+03:00 — Codex LAB-014
 
 LAB-014 C idle power-button suspend restored RX and Gamescope. Owner confirmed manual button wake after 25.64 s of suspend. Earlier systemctl idle wake unexplained. No further live actions approved.
