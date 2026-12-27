@@ -1,5 +1,9 @@
 # Coordination history
 
+## 2026-12-27T21:23:41+03:00 — Codex LAB-014
+
+LAB-014 C Horizon resumed normally after button wake and owner closed it manually. Earlier idle suspend woke spontaneously. Trigger unknown. No further live actions approved.
+
 ## 2026-12-27T21:19:08+03:00 — Codex LAB-014
 
 LAB-014 C docked Game Mode resumed with the same Gamescope process after a 7.63 s s2idle cycle. Wake source unresolved. No further live actions approved.
