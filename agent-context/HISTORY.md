@@ -1,5 +1,9 @@
 # Coordination history
 
+## 2026-12-27T20:48:53+03:00 — Codex baseline A
+
+LAB-014/015 baseline A | Stage 0 accepted by owner. BDM stable for approximately three hours. LAB-012 shutdown guard next. No active claims or live actions scheduled.
+
 ## 2026-12-27T16:54:26+03:00 — Codex lab-013
 
 Recorded user confirmation of full panel darkness, boot output, Game Mode and KDE video, and monitor speaker playback on 1f931d9b.

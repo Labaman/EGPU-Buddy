@@ -1,6 +1,6 @@
-# Labaman — 2026-12-27T16:52:44+03:00
+# Labaman — 2026-12-27T20:48:53+03:00
 
-LAB-013 | verified on Bazzite AMD 1f931d9b | EAC readiness 10/10. Translated default, RX on Gamescope and KDE. No further live actions approved. See LABAMAN.md. No open claims or scheduled commands.
+LAB-014/015 baseline A | Stage 0 accepted by owner. BDM stable for approximately three hours. LAB-012 shutdown guard next. No active claims or live actions scheduled. See LABAMAN.md.
 
 # EGPU Buddy — shared handoff
 
