@@ -210,9 +210,29 @@ panel(){ echo "$1" >> "$HOME/calls"; }
             self.write(path, old.strip())
         self.assertFalse(self.children)
 
+    def test_hold_rejects_other_installs_before_open(self):
+        code = self.redirect(HELPER.read_text())
+        argv = ["test", "/dev/dri/card13", "94", "--hold-pipe"]
+        for path, value in [("etc/os-release", "ID=steamos"), ("etc/os-release", "ID=cachyos"),
+                            ("etc/nv-egpu-buddy/gpu-vendor", "nvidia"),
+                            ("etc/nv-egpu-buddy/track", "nv-gpu-buddy"),
+                            ("sys/class/dmi/id/product_name", "other"),
+                            (self.apu + "/device/device", "0x7590")]:
+            target = self.root / path
+            original = target.read_text() if target.exists() else ""
+            self.write(path, value)
+            with (self.subTest(path=path, value=value), patch.object(sys, "argv", argv),
+                  patch("os.geteuid", return_value=1000),
+                  patch("os.fstat", return_value=Mock(st_mode=stat.S_IFIFO)),
+                  patch("os.open") as opened, self.assertRaises(SystemExit) as stopped):
+                exec(code, {})
+            opened.assert_not_called()
+            self.assertEqual(stopped.exception.code, 1)
+            target.write_text(original)
+
     def test_drop_before_wait_and_cleanup_on_error(self):
-        code = HELPER.read_text()
-        for hold, fail in [(False, 0), (True, 0), (True, 2), (True, 3)]:
+        code = self.redirect(HELPER.read_text())
+        for hold, fail in [(False, 0), (False, 2), (False, 3), (True, 0), (True, 2), (True, 3)]:
             events = []
 
             def ioctl(fd, op, *args):
@@ -220,14 +240,14 @@ panel(){ echo "$1" >> "$HOME/calls"; }
                 if len(events) == fail:
                     raise OSError("fake failure")
 
-            argv = ["test", "fake", "94"] + (["--hold-pipe"] if hold else [])
+            argv = ["test", "/dev/dri/card13", "94"] + (["--hold-pipe"] if hold else [])
             with (patch.object(sys, "argv", argv), patch("os.geteuid", return_value=1000),
                   patch("os.fstat", return_value=Mock(st_mode=stat.S_IFIFO)),
                   patch("os.open", return_value=99), patch("fcntl.ioctl", side_effect=ioctl),
                   patch("os.read", side_effect=lambda *_: events.append("wait")),
                   patch("os.close", side_effect=lambda *_: events.append("close")),
                   contextlib.redirect_stdout(io.StringIO()),
-                  self.assertRaises(OSError) if fail else contextlib.nullcontext()):
+                  self.assertRaises(OSError) if fail and (hold or fail != 3) else contextlib.nullcontext()):
                 exec(code, {})
             self.assertEqual(events[0], 0x641e)
             self.assertEqual(events[2:], [0x641f] + (["wait"] if hold and not fail else []) + ["close"])
