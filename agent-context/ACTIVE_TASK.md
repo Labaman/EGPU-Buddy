@@ -90,6 +90,10 @@ Owner requested English throughout the fork. Codex lab-20261228-015449-msk updat
 
 2026-12-28T01:58:06+03:00. Owner requested publication of all fork work. Scope covers nine fix/bazzite-* branches and integration/legion-go-s. At 2026-12-28T01:58:51+03:00, Codex lab-20261228-015727-msk verified all ten pushed tips against origin, including integration at b267687. This follow-up updates the publication record only. Master remains at 4ae6d0d. No tag, release, workflow or upstream PR.
 
+## LAB-023 — Explain missing modetest at installation | active | Codex lab-20261228-020347-msk | Bazzite core installer
+
+2026-12-28T02:04:24+03:00. Owner approved extending LAB-002 with a visible warning, package command and reboot guidance. Own installer/steamos-egpu-buddy, install.sh, tests/test_modetest_hint.sh and docs/TECHNICAL.md on fix/bazzite-modetest, plus the integration handoff, ledger, history, evidence and PR draft. Next checkpoint: test the interactive and terminal paths with stubs. No installation, reboot or publication.
+
 ---
 
 ## Upstream records for reference only
