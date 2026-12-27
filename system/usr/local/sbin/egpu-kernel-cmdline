@@ -14,7 +14,7 @@ set -u
 # tunnel link up, and hand back every downstream port at once.
 WANT="nvidia-drm.modeset=1 pci=realloc=on,hpmemsize=512M,hpmemprefsize=16G,noaer pcie_aspm=off thunderbolt.host_reset=0 thunderbolt.clx=0 iommu=pt pcie_ports=native"
 
-# LAB-014: boot policy must also work when the dock is absent at Selfheal.
+# Boot policy must also work when the dock is absent at Selfheal.
 # Read data only. Never source the experimental profile or delete existing
 # PCI arguments here. Migration of known Buddy tokens is a separate step.
 legion_distribution=no

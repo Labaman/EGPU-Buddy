@@ -1,4 +1,4 @@
-"""LAB-014/015. No host configuration, DPM writes or systemd jobs."""
+"""Legion profiles. No host configuration, DPM writes or systemd jobs."""
 from pathlib import Path
 import subprocess
 import tempfile
@@ -34,7 +34,7 @@ class Profiles(unittest.TestCase):
         self.base = ("nvidia-drm.modeset=1 rd.driver.blacklist=nouveau modprobe.blacklist=nouveau"
                      " iommu.passthrough=0 intel_iommu=on pci=custom")
         if "respect_dma()" not in self.kc:
-            self.base += " iommu=pt"  # topic branch before integration with LAB-013
+            self.base += " iommu=pt"  # Original policy requires passthrough.
         for file in ("running", "saved"):
             (self.root / file).write_text(self.base)
 

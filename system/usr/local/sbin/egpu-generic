@@ -122,7 +122,7 @@ tb3_navi22(){ local d=$SYSPCI/${1:-none} p
     case "$(cat "$p/vendor"):$(cat "$p/device" 2>/dev/null)" in 0x8086:0x15e7|0x8086:0x15ea|0x8086:0x15ef) return 0 ;; esac
   done
   rm -f $TB3N22; return 1; }
-# LAB-015: opt in only for the tested removable RX. On a fresh boot the
+# Opt in only for the tested removable RX. On a fresh boot the
 # driver owns DPM from probe onwards. Keep runtime PM and port guards intact.
 legion_auto_dpm(){
   local dev=/sys/bus/pci/devices/$1
