@@ -1,3 +1,5 @@
+2026-12-27T20:59:23+03:00 LAB-014/015 | active | Codex profiles | Bazzite 83N6 AMD opt-in switches and fixtures. No reboot approved.
+
 2026-12-27T20:58:16+03:00 LAB-012 passed one docked power cycle on Bazzite AMD after KDE Safe Detach and reconnect. No repeat poweroff. No pending commands or live approvals.
 
 2026-12-27T20:48:53+03:00 LAB-014/015 baseline A | Stage 0 accepted by owner. BDM stable for approximately three hours. LAB-012 shutdown guard next. No active claims or live actions scheduled.
