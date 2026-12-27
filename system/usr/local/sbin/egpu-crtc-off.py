@@ -4,6 +4,19 @@
 import ctypes, fcntl, os, sys, struct
 
 # Legion Go S: invoked as the Gamescope user, never by the normal root path.
+def legion_install():
+    import re
+    from pathlib import Path
+    try:
+        config = Path("/etc/nv-egpu-buddy")
+        return (Path("/sys/class/dmi/id/product_name").read_text().strip() == "83N6"
+                and (config / "gpu-vendor").read_text().strip() == "amd"
+                and (not (config / "track").exists()
+                     or (config / "track").read_text().strip() != "nv-gpu-buddy")
+                and re.search(r'^(ID|NAME)="?bazzite', Path("/etc/os-release").read_text(), re.I | re.M))
+    except OSError:
+        return False
+
 def legion_panel_session():
     import re, subprocess, time
     from pathlib import Path
@@ -30,9 +43,7 @@ def legion_panel_session():
     def active(ext):
         return (running() and read(ext/"status") == "connected"
                 and read(ext/"enabled") == "enabled" and read(ext/"dpms") == "On")
-    if (read(Path("/sys/class/dmi/id/product_name")) != "83N6" or
-            read(Path("/etc/nv-egpu-buddy/gpu-vendor")) != "amd" or
-            not re.search(r'^(ID|NAME)="?bazzite', read(Path("/etc/os-release")), re.I | re.M)):
+    if not legion_install():
         return
     panels = list(drm.glob("card*-eDP-*"))
     if len(panels) != 1:
@@ -121,8 +132,16 @@ if sys.argv[1:] == ["--legion-session"]:
 dev, crtc = sys.argv[1], sys.argv[2]
 hold = sys.argv[3:] == ["--hold-pipe"]
 if hold:
-    import stat
-    if os.geteuid() == 0 or not crtc.isdigit() or not stat.S_ISFIFO(os.fstat(0).st_mode):
+    import re, stat
+    from pathlib import Path
+    if (os.geteuid() == 0 or not crtc.isdigit() or not stat.S_ISFIFO(os.fstat(0).st_mode)
+            or not legion_install() or not re.fullmatch(r"/dev/dri/card[0-9]+", dev)):
+        sys.exit(1)
+    apu = Path("/sys/class/drm") / Path(dev).name / "device"
+    try:
+        if ((apu / "vendor").read_text().strip(), (apu / "device").read_text().strip()) != ("0x1002", "0x15bf"):
+            sys.exit(1)
+    except OSError:
         sys.exit(1)
 class drm_mode_modeinfo(ctypes.Structure):
     _fields_=[("clock",ctypes.c_uint32),("hdisplay",ctypes.c_uint16),("hsync_start",ctypes.c_uint16),("hsync_end",ctypes.c_uint16),("htotal",ctypes.c_uint16),("hskew",ctypes.c_uint16),
@@ -150,14 +169,15 @@ try:
         fcntl.ioctl(fd, DRM_IOCTL_MODE_SETCRTC, c)
         print("crtc", cid, "disabled")
 finally:
-    try: fcntl.ioctl(fd, DRM_IOCTL_DROP_MASTER)
-    except Exception:
-        if hold:
+    if hold:
+        try:
+            fcntl.ioctl(fd, DRM_IOCTL_DROP_MASTER)
+            if sys.exc_info()[0] is None:
+                print("Buddy panel: DROP_MASTER succeeded, waiting for pipe EOF", flush=True)
+                os.read(0, 1)
+        finally:
             os.close(fd)
-            raise
-    try:
-        if hold and sys.exc_info()[0] is None:
-            print("Buddy panel: DROP_MASTER succeeded, waiting for pipe EOF", flush=True)
-            os.read(0, 1)
-    finally:
+    else:
+        try: fcntl.ioctl(fd, DRM_IOCTL_DROP_MASTER)
+        except Exception: pass
         os.close(fd)
