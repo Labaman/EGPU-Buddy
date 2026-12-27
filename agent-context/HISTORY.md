@@ -1,5 +1,9 @@
 # Coordination history
 
+## 2026-12-27T16:54:26+03:00 — Codex lab-013
+
+Recorded user confirmation of full panel darkness, boot output, Game Mode and KDE video, and monitor speaker playback on 1f931d9b.
+
 ## 2026-12-27T16:52:44+03:00 — Codex lab-013
 
 LAB-013 | verified on Bazzite AMD 1f931d9b | EAC readiness 10/10. Translated default, RX on Gamescope and KDE. No further live actions approved.
