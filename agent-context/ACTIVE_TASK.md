@@ -1,4 +1,4 @@
-2026-12-27T16:46:00+03:00 LAB-013 | active | Codex lab-013 | Bazzite AMD install IOMMU policy, tests, local deployment. No reboot until confirmed.
+2026-12-27T16:49:49+03:00 LAB-013 | staged | Bazzite AMD/Intel only, NVIDIA unchanged. 4d5ca40 integrated at 79ab50a. Waiting for new boot. No commands scheduled.
 
 2026-12-27T16:09:08+03:00 LAB-009 RX cold start verified on final boot. Buddy requested poweroff on an intermediate boot. Manual versus automatic first start remains unconfirmed. No active owner.
 
