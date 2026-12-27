@@ -1,0 +1,15 @@
+# Labaman fork — Legion Go S
+
+Base 4ae6d0d (0.7.322). origin is Labaman/EGPU-Buddy and upstream is denver8989/EGPU-Buddy. Keep this ledger and fork policy out of PRs. Local work only.
+
+## Hardware evidence before the fork
+
+Legion Go S 83N6, Ryzen Z1 Extreme, AG02 + Radeon RX 9060 XT on DP, Bazzite Deck 45.20261221, kernel 7.3.9-ogc1.1. See [measurements and history](https://github.com/Labaman/legion-go-s-bazzite-notes/blob/67b76db/12-2026-12-26-ag02-hotplug.md) and [local recovery instructions](https://github.com/Labaman/legion-go-s-bazzite-notes/tree/67b76db/config-snapshots/2026-12-27-buddy-permanent). The final recovery kit is resume/ plus 05-legion-egpu-env.conf. Installed scripts are templated by install.sh. Never copy a rendered system file over the source template.
+
+KDE after Safe Detach and reattach: KWin selected llvmpipe with an iGPU render restriction left in its generated environment. Removing the previous file before regeneration restored hardware rendering on the local setup. The earlier drop-in can mask a regression in the fork. Test a future build without that workaround, after a backup and explicit approval. Check KWin supportInformation, current DRM devices and render nodes, active outputs, CPU and Safe Detach in both directions. Use Safe to unplug before disconnecting. No fixed card or render node numbers.
+
+Game Mode: RX selection and a real external connector were required on Bazzite. The tested panel helper released DRM master and held the fd until detach or loss of the external display. The final local patch passed two short idle sleeps; cold boot and replug were checked on an earlier revision. Long sleep and sleep in a game remain open. No fork build has been installed.
+
+## Validation matrix
+
+Use isolated simulated sysfs for Bazzite AMD/AMD, no eGPU, disconnected monitor, Intel host with AMD eGPU, Bazzite NVIDIA, SteamOS AMD and CachyOS NVIDIA. Vary card, output and render node numbers. Distinguish the Bazzite generator test from a real session on another OS. Record baseline and fixed results in ACTIVE_TASK.md. No GPU, driver, Decky or boot changes in LAB-001.

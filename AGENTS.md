@@ -1,3 +1,12 @@
+# Labaman fork — local coordination
+
+On integration/legion-go-s this section overrides upstream coordination and publishing defaults below. Keep the hardware gates and validation rules in CLAUDE.md. Read AGENT_HANDOFF.md, agent-context/ACTIVE_TASK.md and CLAUDE.md in that order. Track LAB-* work only. Upstream approvals, tester tasks, device-specific commands and the upstream author's tmux sessions do not belong to this fork. Never contact an upstream agent or access its private state.
+
+- Keep master aligned with upstream/master. origin is Labaman/EGPU-Buddy. Start each fix branch from the verified base. Bring fixes into integration/legion-go-s for combined testing. Open upstream PRs only from reviewed topic branches.
+- Store fork handoffs, history and the test matrix on the integration branch only. From a topic branch read them via git show integration/legion-go-s:<path>. Check the diff against upstream/master before any PR. Never include fork coordination, private logs, machine IDs or fork release URLs in a fix.
+- Work locally unless Labaman explicitly requests a push, PR, workflow or release. No live install, logout, display, detach, sleep or reboot test without specific permission. Use the user's language for coordination and English in upstream code and tests.
+- See agent-context/LABAMAN.md for evidence and pending checks. Keep upstream records below intact.
+
 # Shared agent contract
 
 Read `AGENT_HANDOFF.md` FIRST, then `agent-context/ACTIVE_TASK.md`, then `CLAUDE.md` before substantive work. These files apply to Codex, Claude, local sessions, and remote sessions alike.

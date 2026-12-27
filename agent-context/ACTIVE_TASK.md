@@ -1,3 +1,13 @@
+## LAB-001 — Bazzite KWin reattach | active | Codex lab-20261227-0904-msk | Bazzite + AMD/Intel install
+
+2026-12-27T09:05:00+03:00. Labaman approved local fork setup, isolated fixture tests and the KWin fix. Base 4ae6d0d (0.7.322). Files owned: fork coordination docs on integration/legion-go-s, tests/test_bazzite_kwin.py and packaging/bazzite/egpu-kwin-env on fix/bazzite-kwin-env. Next: reproduce stale KWIN_RENDER_NODES before edits, check other platforms, merge locally. No publication, installation, service changes or hardware tests. Upstream device and Claude session unavailable. Previous tasks below are upstream history.
+
+- LAB-002 — drm-utils diagnostics | deferred | unclaimed | Bazzite. Check distro package naming in installer and diagnostics.
+- LAB-003 — Gamescope selection | deferred | unclaimed | Bazzite + AMD/Intel install. Review session hooks, user overrides and uninstall.
+- LAB-004 — eDP descriptor lifetime | deferred | unclaimed | confirmed on Legion Go S + Bazzite + AMD. Preserve touch display and detach.
+- LAB-005 — resume and panel-watch | deferred | unclaimed | same scope, depends on LAB-004. Verify brightness on exit.
+- LAB-006 — fork release channel | deferred | unclaimed | integration only. Inspect updates and selfheal before any deployment.
+
 ## 2026-12-15 — 0.7.317 RELEASED; Intel handhelds on master (63f4085), NOT released | waiting-user (outline preview OK) | unclaimed | Intel hosts only
 - MSI Claw 8 EX AI+ (board_name MS-1T91) + Acer Predator Atlas 8 (board_name F900_PTG): built-in Intel GPU (xe/i915, 0x8086) handled where only amdgpu/0x1002 was looked for (9 spots in system/ + user/), board_name added to the handheld match, one-time "Intel still being tested" welcome at the first eGPU on an Intel host (main.py pop_notice, _INTEL_HOST). Stand-in tested only; no Intel unit. Risks: xe needs kernel >= 6.17; eGPU ReBAR on Panther Lake TB4 unknown; TB root-port IDs unknown.
 - c6b251a (0.7.318 on master, NOT released): ClawDeck (IHulkSmashI, no licence -> never bundled) offered once on Intel Claw/Atlas from its latest GitHub release via Decky's install_plugin + GitHub sha256 digest (verified matches); CLAWDECK_XMX=0 exported in both eGPU-render branches of nv-egpu-gamescope-session (Intel host only); nv-egpu-buddy-mount skips set-cpu-performance on Intel+ClawDeck. No TDP overlap: EGPU Buddy never writes RAPL/PPT/fans on Intel. Atlas 8 antifreeze udev+template unit (0502:f901, stands down if InputPlumber active and knows Atlas). Intel session ICD line now pipefail-safe.
