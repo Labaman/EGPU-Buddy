@@ -16,7 +16,9 @@ The graphical progress window can hide missing-tool warnings. After a successful
 
 ### Verification
 
-Run `bash -n install.sh`, `bash -n installer/steamos-egpu-buddy` and `bash tests/test_modetest_hint.sh`. The test exercises the real preflight and final dialog fragments with stub tools. Eight preflight combinations and 32 final dialog cases passed, including failure, closing the warning, skipping core and having modetest available. Only package ownership was verified on hardware. The new dialog was tested with a Zenity stub.
+Run `bash -n install.sh`, `bash -n installer/steamos-egpu-buddy` and `bash tests/test_modetest_hint.sh`. The test exercises the real preflight and final dialog fragments with stub tools. Eight preflight combinations and 32 final dialog cases passed, including failure, closing the warning, skipping core and having modetest available. Package ownership was verified on Bazzite 45. The screenshot shows the real Zenity 4.2.2 warning invoked in isolation on Xvfb with the arguments from the installer. The full graphical installation was not run.
+
+<!-- Attach the verified modetest-bazzite.png here before submission. -->
 
 ### Release note
 

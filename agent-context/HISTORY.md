@@ -1,5 +1,9 @@
 # Coordination history
 
+## 2026-12-28T02:10:36+03:00 — Codex lab-20261228-020905-msk
+
+LAB-025. Captured the English Zenity warning from 321a029 on Xvfb. Verified the screenshot and updated the local draft. No installer run or publication. Ownership released.
+
 ## 2026-12-28T02:07:40+03:00 — Codex lab-20261228-020704-msk
 
 LAB-024. Published fix/bazzite-modetest at 321a029 and integration/legion-go-s at 8aeed9a to Labaman/EGPU-Buddy. Both remote tips matched. This follow-up records the push. No upstream PR or release. Ownership released.

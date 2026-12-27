@@ -167,3 +167,7 @@ Codex session lab-20261227-233823-msk. The owner requested alignment with upstre
 ## LAB-023 — Missing modetest on Bazzite, 2026-12-28T02:06:14+03:00
 
 The previous hint at 567304e failed the new guidance check. Topic 321a029 passed all eight terminal checks and 32 final-dialog cases with simulated tool availability, platform, component set, GUI mode and result. A Zenity stub returns failure to simulate closing the warning. No package or reboot commands run. The integration at e17f3ad passed the same shell matrix, Bash syntax checks and 56 Python tests. No real Zenity, Decky or OS installation was run. Decky uses the existing install.sh log path and has no new popup. No release or remote changes.
+
+## LAB-025 — Real Zenity warning, 2026-12-28T02:10:36+03:00
+
+Captured the warning from installer/steamos-egpu-buddy at 321a029 using Zenity 4.2.2 in English on a private Xvfb display. Verified title, complete instructions, command, reboot reminder and OK button. Native KDE window decorations may differ. The installer and package command were never executed. The PNG is outside Git in the owner's Pictures directory under EGPU-Buddy-4oy4_ehw/modetest-bazzite.png.

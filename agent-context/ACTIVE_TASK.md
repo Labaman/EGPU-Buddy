@@ -1,4 +1,4 @@
-# Labaman — task ledger as of 2026-12-28T02:07:40+03:00
+# Labaman — task ledger as of 2026-12-28T02:10:36+03:00
 
 Each done state covers only the stated result. Owner approval covered local fixes and the listed completed tests. Earlier permissions are exhausted. See LAB-022 for the fork publication. No upstream submission or release. See LABAMAN.md for measurements and limitations and HISTORY.md for the timeline. Unclaimed tasks have no reserved files.
 
@@ -98,6 +98,10 @@ Owner requested English throughout the fork. Codex lab-20261228-015449-msk updat
 ## LAB-024 — Publish the modetest installer update | done | unclaimed | Labaman/EGPU-Buddy
 
 2026-12-28T02:07:04+03:00. Owner approved pushing the modetest and integration branches. 2026-12-28T02:07:40+03:00. Verified by Codex lab-20261228-020704-msk. LAB-024. Published fix/bazzite-modetest at 321a029 and integration/legion-go-s at 8aeed9a to Labaman/EGPU-Buddy. Both remote tips matched. This follow-up records the push. No upstream PR or release.
+
+## LAB-025 — Capture the real modetest warning | done | unclaimed | Bazzite KDE
+
+2026-12-28T02:09:05+03:00. Owner approved an isolated dialog and window capture for the PR preview. 2026-12-28T02:10:36+03:00. Codex lab-20261228-020905-msk verified the English PNG and updated the PR draft. See LABAMAN.md for the local file. No installation or publication.
 
 ---
 
