@@ -8,7 +8,7 @@ Branch `fix/bazzite-kwin-env` against master.
 
 The pre-start generator can inherit its previous EnvironmentFile. On AMD reattach this pairs an external-first DRM list with an internal render pin. Clear only matching previous pins before recomputing routing on Bazzite AMD/Intel installs. A manual override identical to the last output cannot be distinguished from inherited state.
 
-Four of ten tests failed on 0.7.322. All ten pass with the fix, including a simulated NVIDIA cycle. Run `python3 tests/test_bazzite_kwin.py`. Hardware reattach with this revision still needs verification.
+Four of ten tests failed on 0.7.322. All ten pass with the fix, including a simulated NVIDIA cycle. Run `python3 tests/test_bazzite_kwin.py`. Verified one KDE cycle on Bazzite Deck 45 with Legion Go S and RX 9060 XT. KWin reported RX on card1, Z1 Extreme after Safe Detach, then RX on card0 after physical USB4 reconnect. The internal KWIN_RENDER_NODES pin cleared and external 1080p144 returned. The previous workaround was absent.
 
 ## Report drm-utils for missing modetest on Bazzite
 

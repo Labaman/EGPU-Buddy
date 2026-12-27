@@ -1,5 +1,9 @@
 # Coordination history
 
+## 2026-12-27T15:14:31+03:00 — Codex lab-20261227-kde
+
+LAB-007 real KDE Safe Detach and USB4 reattach verified. Updated private KWin PR draft.
+
 ## 2026-12-27T09:59:09+03:00 — Codex lab-20261227-attach
 
 LAB-011 installed and verified on a real wake, no automatic Gamescope restart. Local only.

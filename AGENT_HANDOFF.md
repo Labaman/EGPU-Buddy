@@ -1,6 +1,6 @@
-# Labaman — 2026-12-27T09:59:09+03:00
+# Labaman — 2026-12-27T15:14:31+03:00
 
-LAB-011 complete. Installed d9f51ee egpu-generic and Selfheal template over 97aaf51. One 133.62 s sleep preserved Gamescope. KDE later resumed. No pending commands or ownership. LAB-007/008/009 still need separate hotplug, cold boot and in-game validation. No publication or further live changes authorized.
+LAB-007 KDE cycle passed on d9f51ee with real USB4 unplug and reconnect. RX restored on card0. Next LAB-008 requires separate authorization for Game Mode. No pending units from the test, no live edits, no push.
 
 # EGPU Buddy — shared handoff
 

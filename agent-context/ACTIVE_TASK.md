@@ -1,3 +1,5 @@
+2026-12-27T15:14:31+03:00 LAB-007 KDE cycle complete. User authorized one detach and reconnect with KDE restarts. No ownership or scheduled commands. Game Mode hotplug remains separate.
+
 ## LAB-011 — repeated attach on resume | done | unclaimed | 2026-12-27T09:59:09+03:00
 
 User authorized scoped local install and one Game Mode sleep. Topic 6302a07, integration d9f51ee. 32 tests and real resume passed. See LABAMAN.md. No active ownership. Additional tests require approval.
@@ -15,7 +17,7 @@ User approved local install, NVIDIA compatibility checks and one Game Mode trans
 
 2026-12-27T09:09:38+03:00. Labaman approved local setup, fixtures and KWin fix only. Codex lab-20261227-0904-msk completed 92bf19a on 4ae6d0d (0.7.322). No files owned. Four failures on base (AMD and Intel host reattach, dock gone, renumbering), 10/10 pass after fix. See LABAMAN.md for checks and limitations. No publication or installation. Upstream device and Claude state unverified. Older upstream tasks are historical.
 
-- LAB-007 — KWin hardware verification | deferred | unclaimed | Bazzite + AMD. 05 workaround archived. Fresh KDE on RX verified. Safe Detach and reattach still pending.
+- LAB-007 — KWin hardware verification | done | unclaimed | Bazzite AMD d9f51ee. KDE RX to Z1 and back to renumbered RX confirmed without 05 workaround. See LABAMAN.md.
 - LAB-002 — drm-utils diagnostics | done | unclaimed | Bazzite. 567304e verified missing/present modetest hints and Arch default.
 - LAB-003 — Gamescope selection | done | unclaimed | Bazzite + AMD/Intel install. 2eed183 verified isolated selection and session file lifecycle. Initial Game Mode start passed.
 - LAB-004 — eDP descriptor lifetime | done | unclaimed | e522de1. Bazzite AMD 83N6 + removable RX 9060 XT. Initial hardware start passed.
