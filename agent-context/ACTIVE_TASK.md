@@ -1,10 +1,12 @@
+2026-12-27T09:14:17+03:00 LAB-002/003 approved locally by Labaman. Codex lab-20261227-bz23 owns install.sh, docs/TECHNICAL.md, packaging/bazzite AMD session hook, related tests and integration notes. Next verify package warnings and AMD session routing with fixtures. No live changes.
+
 ## LAB-001 — Bazzite KWin reattach | done | unclaimed | Bazzite + AMD/Intel install
 
 2026-12-27T09:09:38+03:00. Labaman approved local setup, fixtures and KWin fix only. Codex lab-20261227-0904-msk completed 92bf19a on 4ae6d0d (0.7.322). No files owned. Four failures on base (AMD and Intel host reattach, dock gone, renumbering), 10/10 pass after fix. See LABAMAN.md for checks and limitations. No publication or installation. Upstream device and Claude state unverified. Older upstream tasks are historical.
 
 - LAB-007 — KWin hardware verification | deferred | unclaimed | Bazzite + AMD. After approval, back up and temporarily exclude 05-legion-egpu-env.conf, test the fork per LABAMAN.md and restore the local setup.
-- LAB-002 — drm-utils diagnostics | deferred | unclaimed | Bazzite. Check distro package naming in installer and diagnostics.
-- LAB-003 — Gamescope selection | deferred | unclaimed | Bazzite + AMD/Intel install. Review session hooks, user overrides and uninstall.
+- LAB-002 — drm-utils diagnostics | active | Codex lab-20261227-bz23 | Bazzite. Check distro package naming in installer and diagnostics.
+- LAB-003 — Gamescope selection | active | Codex lab-20261227-bz23 | Bazzite + AMD/Intel install. Review session hooks, user overrides and uninstall.
 - LAB-004 — eDP descriptor lifetime | deferred | unclaimed | confirmed on Legion Go S + Bazzite + AMD. Preserve touch display and detach.
 - LAB-005 — resume and panel-watch | deferred | unclaimed | same scope, depends on LAB-004. Verify brightness on exit.
 - LAB-006 — fork release channel | deferred | unclaimed | integration only. Inspect updates and selfheal before any deployment.
