@@ -1,6 +1,6 @@
-# Labaman — 2026-12-27T20:58:16+03:00
+# Labaman — 2026-12-27T21:04:46+03:00
 
-LAB-012 passed one docked power cycle on Bazzite AMD after KDE Safe Detach and reconnect. No repeat poweroff. No pending commands or live approvals. See LABAMAN.md.
+LAB-014/015 profiles installed, C staged only. Still booted on A (d87a3b05). No reboot authorized or scheduled. See LABAMAN.md and docs/LEGION-PROFILES.md. No active claims.
 
 # EGPU Buddy — shared handoff
 
