@@ -1,5 +1,9 @@
 # Coordination history
 
+## 2026-12-27T09:59:09+03:00 — Codex lab-20261227-attach
+
+LAB-011 installed and verified on a real wake, no automatic Gamescope restart. Local only.
+
 ## 2026-12-27T09:44:40+03:00 — Codex lab-20261227-wake
 
 LAB-009 measured one sleep. Opened LAB-011 for redundant attach. No runtime changes.

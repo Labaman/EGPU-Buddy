@@ -1,6 +1,6 @@
-# Labaman — 2026-12-27T09:44:40+03:00
+# Labaman — 2026-12-27T09:59:09+03:00
 
-One sleep on 97aaf51 completed. LAB-011 open, do not claim session continuity. Check LABAMAN.md. No active claims, pending commands or permission for another transition. No runtime edits.
+LAB-011 complete. Installed d9f51ee egpu-generic and Selfheal template over 97aaf51. One 133.62 s sleep preserved Gamescope. KDE later resumed. No pending commands or ownership. LAB-007/008/009 still need separate hotplug, cold boot and in-game validation. No publication or further live changes authorized.
 
 # EGPU Buddy — shared handoff
 

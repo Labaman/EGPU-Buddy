@@ -1,8 +1,6 @@
-## LAB-011 — repeated attach on resume | active | Codex lab-20261227-attach | 2026-12-27T09:50:52+03:00
+## LAB-011 — repeated attach on resume | done | unclaimed | 2026-12-27T09:59:09+03:00
 
-Approved local fix. Own egpu-generic, tests/test_bazzite_attach.py and integration records. First reproduce missing moved flag, test manual and real hotplug and untouched NVIDIA paths.
-
-LAB-009 sleep measurement completed by Codex lab-20261227-wake. Confirmed Gamescope restart via egpu-gamemode-switch. Investigate generic-session-moved at boot and repeated DRM events when already on the requested eGPU. Preserve true hotplug, manual attach and NVIDIA. No further live actions approved.
+User authorized scoped local install and one Game Mode sleep. Topic 6302a07, integration d9f51ee. 32 tests and real resume passed. See LABAMAN.md. No active ownership. Additional tests require approval.
 
 ## LAB-010 — local deployment | done | unclaimed | 2026-12-27T09:33:00+03:00
 
@@ -22,7 +20,7 @@ User approved local install, NVIDIA compatibility checks and one Game Mode trans
 - LAB-003 — Gamescope selection | done | unclaimed | Bazzite + AMD/Intel install. 2eed183 verified isolated selection and session file lifecycle. Initial Game Mode start passed.
 - LAB-004 — eDP descriptor lifetime | done | unclaimed | e522de1. Bazzite AMD 83N6 + removable RX 9060 XT. Initial hardware start passed.
 - LAB-005 — resume and panel-watch | done | unclaimed | bfaaff2. Same scope. Brightness preservation and restoration checked in fixtures. Live checks LAB-009.
-- LAB-009 — Legion wake tests | deferred | unclaimed | One approved sleep completed. Panel recovered but session restarted. See LAB-011 before further tests. Long sleep, game, detach, reconnect, cold start and touch still pending.
+- LAB-009 — Legion wake tests | deferred | unclaimed | First sleep restarted Game Mode. LAB-011 fixed this in one repeat. Long sleep, game, detach, reconnect, cold start and touch still pending.
 - LAB-006 — fork release channel | deferred | unclaimed | integration only. Inspect updates and selfheal before any deployment.
 
 ## 2026-12-15 — 0.7.317 RELEASED; Intel handhelds on master (63f4085), NOT released | waiting-user (outline preview OK) | unclaimed | Intel hosts only

@@ -31,3 +31,11 @@ Branch `fix/bazzite-legion-panel` against `fix/bazzite-amd-gamescope`. Submit af
 On Legion Go S 83N6, brightness zero can leave a faint glow. Validate the actual Gamescope route, disable the unique eDP CRTC and release DRM master while keeping the descriptor open. Close on session loss, detach, touch picture or monitor loss. Scope wake retries to the active session and restore saved brightness on detach. Only Bazzite AMD installations with 1002:15bf and removable 1002:7590 qualify.
 
 Run `python3 tests/test_legion_panel.py`. Ten simulated checks passed. In a real Game Mode start on Bazzite 45, DP was enabled and On, eDP was disabled and Off, and the DRM master release succeeded. Resume, cold boot and detach on this build remain to be tested.
+
+## Avoid restarting a running Gamescope session on a redundant DRM attach
+
+Branch `fix/bazzite-repeated-attach` against master.
+
+A dock can be present at login without a previous session move. On wake an automatic DRM attach then restarts Game Mode on the very display already in use. Skip that switch only for the verified active Bazzite AMD Legion Go S 83N6 + removable RX 9060 XT route. Preserve manual requests, forced switches and NVIDIA handling.
+
+Run `python3 tests/test_bazzite_attach.py`. Reproduced on the original code. The integrated build kept the same Gamescope process across one real suspend after removing the old empty move marker. Physical reconnect and in-game sleep remain untested.
