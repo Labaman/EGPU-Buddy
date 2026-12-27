@@ -1,3 +1,9 @@
+## LAB-019 — восстановление реестра | active | Codex lab-20261227-233823-msk | integration/legion-go-s
+2026-12-27T23:38:38+03:00. Владелец поручил исправить замечания аудита и сохранить состояние. В работе AGENTS.md, AGENT_HANDOFF.md, agent-context/ACTIVE_TASK.md, HISTORY.md, LABAMAN-PR-DRAFTS.md. Следующая точка — проверка записей LAB-001…020 и неизменности исходных разделов.
+
+## LAB-020 — подготовка локальных PR и проверка изоляции | active | Codex lab-20261227-233823-msk | тематические ветки Bazzite
+После реестра проверить отдельные ветки, тесты, инструкции и описания. Резервирую связанные файлы из diff fix/* и локальные черновики. Без публикации, установки и управления сеансом. BDM не прерывать.
+
 # Labaman — 2026-12-27T23:06:21+03:00
 
 LAB-014 C BDM PID 505468 still running after 76 min at 23:05 MSK. No logged PCIe loss or GPU reset. Variable load. Check end of run before D. Prior reconnect distortion and idle systemctl wake logged. No live changes approved. See LABAMAN.md. No active claims.
