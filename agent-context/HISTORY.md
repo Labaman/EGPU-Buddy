@@ -1,5 +1,9 @@
 # Coordination history
 
+## 2026-12-28T02:13:38+03:00 — Codex lab-20261228-021305-msk
+
+LAB-026. Condensed the Bazzite modetest draft, retaining the release scope, package evidence and test limits. No push or submission. Ownership released.
+
 ## 2026-12-28T02:10:36+03:00 — Codex lab-20261228-020905-msk
 
 LAB-025. Captured the English Zenity warning from 321a029 on Xvfb. Verified the screenshot and updated the local draft. No installer run or publication. Ownership released.

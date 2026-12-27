@@ -2,27 +2,17 @@
 
 As of 28 December 2026, upstream master was at `4ae6d0d` (0.7.322). Keep these drafts on the integration branch. Recheck the base, diff and owner approval before submission. Submit each change from its topic branch. Omit the branch and revision metadata from the PR body. No releases have been built.
 
-## Explain how to install missing modetest on Bazzite
+## Fix the modetest package hint on Bazzite
 
 `fix/bazzite-modetest` · `321a029` · first candidate
 
-### Why
+On Bazzite 45, `rpm -qf /usr/bin/modetest` confirmed that `drm-utils` ships the tool. The installer suggests `libdrm`, and the progress window can hide the warning.
 
-On Bazzite 45, the installer suggests libdrm when modetest is missing. The file is shipped in a separate package. On the test system, `rpm -qf /usr/bin/modetest` returned `drm-utils-2.4.134-2.fc45.x86_64`.
+**Release note** — Show how to install `drm-utils` and when to reboot if `modetest` is missing (Bazzite only, SteamOS and CachyOS unchanged).
 
-### Change
+**Tests** — `bash tests/test_modetest_hint.sh` passed 40 simulated cases. Verified the Zenity dialog separately on Xvfb. No full installation run.
 
-The graphical progress window can hide missing-tool warnings. After a successful Bazzite core installation, show a dismissible warning if modetest is unavailable. Explain how the internal backlight can stay on, show `sudo rpm-ostree install drm-utils` and remind users to reboot. The terminal preflight and installation log include the same guidance. The documentation includes a verification step. No automatic package installation, reboot or new Decky dialog.
-
-### Verification
-
-Run `bash -n install.sh`, `bash -n installer/steamos-egpu-buddy` and `bash tests/test_modetest_hint.sh`. The test exercises the real preflight and final dialog fragments with stub tools. Eight preflight combinations and 32 final dialog cases passed, including failure, closing the warning, skipping core and having modetest available. Package ownership was verified on Bazzite 45. The screenshot shows the real Zenity 4.2.2 warning invoked in isolation on Xvfb with the arguments from the installer. The full graphical installation was not run.
-
-<!-- Attach the verified modetest-bazzite.png here before submission. -->
-
-### Release note
-
-Explain how to install drm-utils when modetest is missing and the internal display may stay lit (Bazzite only, SteamOS and CachyOS unchanged).
+<!-- Attach modetest-bazzite.png here. -->
 
 ## Respect explicit translated DMA on Bazzite AMD and Intel installs
 

@@ -1,4 +1,4 @@
-# Labaman — task ledger as of 2026-12-28T02:10:36+03:00
+# Labaman — task ledger as of 2026-12-28T02:13:38+03:00
 
 Each done state covers only the stated result. Owner approval covered local fixes and the listed completed tests. Earlier permissions are exhausted. See LAB-022 for the fork publication. No upstream submission or release. See LABAMAN.md for measurements and limitations and HISTORY.md for the timeline. Unclaimed tasks have no reserved files.
 
@@ -102,6 +102,10 @@ Owner requested English throughout the fork. Codex lab-20261228-015449-msk updat
 ## LAB-025 — Capture the real modetest warning | done | unclaimed | Bazzite KDE
 
 2026-12-28T02:09:05+03:00. Owner approved an isolated dialog and window capture for the PR preview. 2026-12-28T02:10:36+03:00. Codex lab-20261228-020905-msk verified the English PNG and updated the PR draft. See LABAMAN.md for the local file. No installation or publication.
+
+## LAB-026 — Shorten the modetest PR draft | done | unclaimed | integration only
+
+2026-12-28T02:13:38+03:00. Owner requested a concise upstream-style draft. Codex lab-20261228-021305-msk checked scope and evidence against 321a029 and upstream 4ae6d0d. Only the first draft changed. No submission.
 
 ---
 
