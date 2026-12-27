@@ -1,4 +1,4 @@
-2026-12-27T21:04:46+03:00 LAB-014/015 profiles installed, C staged only. Still booted on A (d87a3b05). No reboot authorized or scheduled.
+2026-12-27T21:09:02+03:00 LAB-014 C boot verified on 22eb36aa. EAC 10/10, RX in Game Mode and KDE. Waydroid stopped and still configured for renderD128 (now Z1). No further live actions approved.
 
 2026-12-27T20:58:16+03:00 LAB-012 passed one docked power cycle on Bazzite AMD after KDE Safe Detach and reconnect. No repeat poweroff. No pending commands or live approvals.
 

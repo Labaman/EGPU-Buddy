@@ -1,6 +1,6 @@
-# Labaman — 2026-12-27T21:04:46+03:00
+# Labaman — 2026-12-27T21:09:02+03:00
 
-LAB-014/015 profiles installed, C staged only. Still booted on A (d87a3b05). No reboot authorized or scheduled. See LABAMAN.md and docs/LEGION-PROFILES.md. No active claims.
+LAB-014 C boot verified on 22eb36aa. EAC 10/10, RX in Game Mode and KDE. Waydroid stopped and still configured for renderD128 (now Z1). No further live actions approved. See LABAMAN.md. No active claims.
 
 # EGPU Buddy — shared handoff
 
