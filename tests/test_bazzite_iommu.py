@@ -55,6 +55,20 @@ class KernelArgs(unittest.TestCase):
         (self.root / "rpm-ostree").write_text("#!/bin/sh\nexit 1\n")
         self.assertEqual(self.invoke("--apply").returncode, 1)
 
+    def test_running_and_staged_policies_do_not_leak(self):
+        self.assertEqual(self.invoke("--written", running=DMA, config="").returncode, 1)
+        self.assertEqual(self.invoke("--pending", running=DMA, config=PT).returncode, 1)
+        self.assertEqual(self.invoke("--pending", running="", config=DMA).returncode, 0)
+        self.assertEqual(self.invoke("--written", config="x" + PT).returncode, 1)
+        self.assertIn("--append-if-missing=" + PT, self.invoke("--apply", config="").stdout)
+
+    def test_partial_read_failure_must_not_write(self):
+        (self.root / "rpm-ostree").write_text("#!/bin/sh\ncat config\nexit 1\n")
+        for mode in ("--apply", "--written"):
+            result = self.invoke(mode)
+            self.assertEqual(result.returncode, 1)
+            self.assertNotIn("would run", result.stdout)
+
     def test_other_paths(self):
         for case in (dict(vendor="nvidia"), dict(vendor=""), dict(os_id="steamos"),
                      dict(os_id="cachyos"), dict(track="nv-gpu-buddy"),
