@@ -1,6 +1,6 @@
-# Labaman — 2026-12-27T21:23:41+03:00
+# Labaman — 2026-12-27T21:26:39+03:00
 
-LAB-014 C Horizon resumed normally after button wake and owner closed it manually. Earlier idle suspend woke spontaneously. Trigger unknown. No further live actions approved. Prior reconnect distortion logged. Check RX mapping before BDM. See LABAMAN.md. No active claims.
+LAB-014 C idle power-button suspend restored RX and Gamescope. Wake action unconfirmed, IRQ alone inconclusive. Earlier systemctl idle wake unexplained. No further live actions approved. Prior reconnect distortion logged. Waydroid on Z1, verify RX mapping before BDM. See LABAMAN.md. No active claims.
 
 # EGPU Buddy — shared handoff
 
