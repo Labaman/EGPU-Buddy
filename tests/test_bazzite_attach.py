@@ -48,7 +48,7 @@ log(){ :; }
 pgrep(){ echo "$fake_pid"; }
 game_mode(){ [[ $gm = 1 ]]; }
 """
-        return subprocess.check_output(["bash", "-c", stub + body], env=env | overrides,
+        return subprocess.check_output(["bash", "--noprofile", "--norc", "-c", stub + body], env=env | overrides,
                                        text=True, timeout=5).strip()
 
     def test_running_on_dock_without_moved_marker(self):
