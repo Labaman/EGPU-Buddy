@@ -1,5 +1,9 @@
 # Coordination history
 
+## 2026-12-27T09:44:40+03:00 — Codex lab-20261227-wake
+
+LAB-009 measured one sleep. Opened LAB-011 for redundant attach. No runtime changes.
+
 ## 2026-12-27T09:33:00+03:00 — Labaman LAB-010, Codex lab-20261227-local
 
 Archived live overrides, installed core and session from 97aaf51 with stock installer, validated Selfheal and one Game Mode start. Added local PR drafts. No upstream changes.

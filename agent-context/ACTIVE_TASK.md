@@ -1,3 +1,7 @@
+## LAB-011 — repeated attach on resume | deferred | unclaimed | 2026-12-27T09:44:40+03:00
+
+LAB-009 sleep measurement completed by Codex lab-20261227-wake. Confirmed Gamescope restart via egpu-gamemode-switch. Investigate generic-session-moved at boot and repeated DRM events when already on the requested eGPU. Preserve true hotplug, manual attach and NVIDIA. No further live actions approved.
+
 ## LAB-010 — local deployment | done | unclaimed | 2026-12-27T09:33:00+03:00
 
 User approved local install, NVIDIA compatibility checks and one Game Mode transition. Installed 97aaf51 AMD core + session. Selfheal verified. See LABAMAN.md and LABAMAN-PR-DRAFTS.md. No active ownership. Remaining tests LAB-007/008/009 require coordination. No push or channel change.
@@ -11,12 +15,12 @@ User approved local install, NVIDIA compatibility checks and one Game Mode trans
 
 2026-12-27T09:09:38+03:00. Labaman approved local setup, fixtures and KWin fix only. Codex lab-20261227-0904-msk completed 92bf19a on 4ae6d0d (0.7.322). No files owned. Four failures on base (AMD and Intel host reattach, dock gone, renumbering), 10/10 pass after fix. See LABAMAN.md for checks and limitations. No publication or installation. Upstream device and Claude state unverified. Older upstream tasks are historical.
 
-- LAB-007 — KWin hardware verification | deferred | unclaimed | Bazzite + AMD. 05 workaround archived. Check a fresh KDE session and Safe Detach/reattach on the fork.
+- LAB-007 — KWin hardware verification | deferred | unclaimed | Bazzite + AMD. 05 workaround archived. Fresh KDE on RX verified. Safe Detach and reattach still pending.
 - LAB-002 — drm-utils diagnostics | done | unclaimed | Bazzite. 567304e verified missing/present modetest hints and Arch default.
 - LAB-003 — Gamescope selection | done | unclaimed | Bazzite + AMD/Intel install. 2eed183 verified isolated selection and session file lifecycle. Initial Game Mode start passed.
 - LAB-004 — eDP descriptor lifetime | done | unclaimed | e522de1. Bazzite AMD 83N6 + removable RX 9060 XT. Initial hardware start passed.
 - LAB-005 — resume and panel-watch | done | unclaimed | bfaaff2. Same scope. Brightness preservation and restoration checked in fixtures. Live checks LAB-009.
-- LAB-009 — Legion wake tests | deferred | unclaimed | After approval and LAB-008 integration test actual eDP Off/disabled, external output and saved brightness through short and long sleep, game, Safe Detach, reconnect, cold start and touch picture. No live authorization.
+- LAB-009 — Legion wake tests | deferred | unclaimed | One approved sleep completed. Panel recovered but session restarted. See LAB-011 before further tests. Long sleep, game, detach, reconnect, cold start and touch still pending.
 - LAB-006 — fork release channel | deferred | unclaimed | integration only. Inspect updates and selfheal before any deployment.
 
 ## 2026-12-15 — 0.7.317 RELEASED; Intel handhelds on master (63f4085), NOT released | waiting-user (outline preview OK) | unclaimed | Intel hosts only

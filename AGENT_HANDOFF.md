@@ -1,6 +1,6 @@
-# Labaman — 2026-12-27T09:33:00+03:00
+# Labaman — 2026-12-27T09:44:40+03:00
 
-97aaf51 installed locally. Initial Game Mode start confirmed. Read LAB-010 and agent-context/LABAMAN.md before further tests. No active claims, unfinished commands or publication. Earlier pre-install status below is historical. Check fresh KDE and hotplug separately. No permission for sleep, shutdown, detach or further session changes.
+One sleep on 97aaf51 completed. LAB-011 open, do not claim session continuity. Check LABAMAN.md. No active claims, pending commands or permission for another transition. No runtime edits.
 
 # EGPU Buddy — shared handoff
 

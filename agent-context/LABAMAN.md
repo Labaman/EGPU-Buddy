@@ -49,3 +49,9 @@ Private archive and rollback data in ~/.local/state/egpu-lab-97aaf51.pBEyrL. Che
 27 Python tests plus package hint and detector selftests passed. NVIDIA clean and AMD-to-NVIDIA hook generation matched stock in temporary homes. NVIDIA panel off/on simulation matched original. No physical NVIDIA test. Existing NVT files match backup. No changes to NVIDIA driver or boot arguments.
 
 At 09:31 MSK Gamescope journal confirmed RADV RX 9060 XT, card1 DP-1. Probe game-mode.log showed 0x7590 DP enabled On, 0x15bf eDP disabled Off, successful DROP_MASTER. Reading process environment denied, confirmed options in journal instead. Old KDE session predates install. No new KDE, detach, cold boot, sleep or visual check yet. No second selector needed.
+
+## LAB-009 sleep and LAB-011 finding, 2026-12-27 MSK
+
+User visually confirmed darkness at initial launch. New KDE 09:32:59 ran RX 9060 XT without 05 workaround. With explicit approval returned to Game Mode and suspended once. Kernel and powerbuttond confirmed 302.104 s asleep. See wake.log in LAB-010 private directory. At 09:42:33 first sample eDP On, DP Off. DP On at +0.25, eDP Off at +1.26, then DP Off/eDP On at +1.76, DP On at +2.26 and eDP disabled Off from +2.76 through +38.19. Brightness and actual returned to 49151, bl_power 0.
+
+System journal showed four automatic egpu-generic attach jobs on wake. Three skipped on lock. egpu-generic.log identified AMD card1 DP-1. egpu-gamemode.log explicitly restarted Game Mode at 09:42:35 with force=0, success at 09:42:42. Its absent label checks only NVIDIA. Gamescope PID 526916 changed to 534632 and reselected RX and DP-1. Resume skipped panel-watch at 09:42:39. A restart is confirmed, a crash or PCIe loss is not established. No game tested. Investigate before repeating with games.
