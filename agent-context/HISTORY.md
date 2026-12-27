@@ -1,5 +1,9 @@
 # Coordination history
 
+## 2026-12-27T20:58:16+03:00 — Codex LAB-012
+
+LAB-012 passed one docked power cycle on Bazzite AMD after KDE Safe Detach and reconnect. No repeat poweroff. No pending commands or live approvals.
+
 ## 2026-12-27T20:53:09+03:00 — Codex LAB-012
 
 LAB-012 installed | Bazzite AMD/Intel only, NVIDIA unchanged. 1439385 integrated at 2702b69. Hardware shutdown test pending. No power actions approved or scheduled.

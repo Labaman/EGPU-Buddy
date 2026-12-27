@@ -1,6 +1,6 @@
-# Labaman — 2026-12-27T20:55:20+03:00
+# Labaman — 2026-12-27T20:58:16+03:00
 
-LAB-012 one approved KDE detach and reconnect completed. One poweroff approved next. After boot inspect journal, egpu-shutdown.log and boot count. Do not repeat power actions. See LABAMAN.md.
+LAB-012 passed one docked power cycle on Bazzite AMD after KDE Safe Detach and reconnect. No repeat poweroff. No pending commands or live approvals. See LABAMAN.md.
 
 # EGPU Buddy — shared handoff
 
