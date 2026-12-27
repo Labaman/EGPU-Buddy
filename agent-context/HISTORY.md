@@ -2,7 +2,7 @@
 
 ## 2026-12-27T15:39:32+03:00 — Codex lab-20261227-horizon
 
-LAB-009 Horizon and Gamescope kept their PIDs across a short sleep. Gameplay, controls, audio and whether the user closed the game remain unconfirmed. No runtime edits.
+LAB-009 Horizon and Gamescope kept their PIDs across a short sleep. User confirmed Horizon resumed without lag or freezes and was closed manually. Controls and audio were not separately confirmed. No runtime edits.
 
 ## 2026-12-27T15:18:03+03:00 — Codex lab-20261227-gm
 

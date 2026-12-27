@@ -1,6 +1,6 @@
 # Labaman — 2026-12-27T15:39:32+03:00
 
-LAB-009 Horizon short sleep observed on d9f51ee. Gameplay, controls, audio and whether the user closed the game remain unconfirmed. Check LABAMAN.md for timing, AMD warnings and sampling limits. Back in KDE. No further live actions approved. No open claims or publication.
+LAB-009 Horizon short sleep observed on d9f51ee. User confirmed Horizon resumed without lag or freezes and was closed manually. Controls and audio were not separately confirmed. Check LABAMAN.md for timing, AMD warnings and sampling limits. Back in KDE. No further live actions approved. No open claims or publication.
 
 # EGPU Buddy — shared handoff
 
