@@ -14,6 +14,28 @@ set -u
 # tunnel link up, and hand back every downstream port at once.
 WANT="nvidia-drm.modeset=1 pci=realloc=on,hpmemsize=512M,hpmemprefsize=16G,noaer pcie_aspm=off thunderbolt.host_reset=0 thunderbolt.clx=0 iommu=pt pcie_ports=native"
 
+# LAB-014: boot policy must also work when the dock is absent at Selfheal.
+# Read data only. Never source the experimental profile or delete existing
+# PCI arguments here. Migration of known Buddy tokens is a separate step.
+legion_distribution=no
+if [ -f /etc/nv-egpu-buddy/legion-go-s.conf ] &&
+   grep -qsiE '^(ID|NAME)="?bazzite' /etc/os-release &&
+   [ "$(cat /etc/nv-egpu-buddy/gpu-vendor 2>/dev/null)" = amd ] &&
+   [ "$(cat /etc/nv-egpu-buddy/track 2>/dev/null)" != nv-gpu-buddy ] &&
+   grep -qsx 83N6 /sys/class/dmi/id/product_name &&
+   command -v rpm-ostree >/dev/null 2>&1 &&
+   [ "$(grep -s '^kernel_profile=' /etc/nv-egpu-buddy/legion-go-s.conf)" = kernel_profile=distribution ]; then
+  legion_distribution=yes
+  kept=""
+  for arg in $WANT; do
+    case "$arg" in
+      pci=*|pcie_aspm=*|pcie_ports=*|thunderbolt.host_reset=*|thunderbolt.clx=*) continue ;;
+    esac
+    kept="$kept $arg"
+  done
+  WANT=${kept# }
+fi
+
 # Intel Arc in an enclosure: the xe driver asks its SR-IOV mailbox at probe, and over a Thunderbolt
 # tunnel that mailbox does not answer - the driver then waits out a three-minute fallback and gives up
 # with -ETIMEDOUT, which looks exactly like "the eGPU does not work". Disabling virtual functions skips
@@ -112,7 +134,8 @@ edit(){ # $1 file, $2 sed script
   echo "edited $1 (backup $1.bak-egpu-buddy-$TS)"; }
 if command -v rpm-ostree >/dev/null 2>&1; then                       # Bazzite / rpm-ostree images
   args=(); for p in $WANT; do args+=(--append-if-missing="$p"); done
-  cur=$(rpm-ostree kargs 2>/dev/null); case "$cur" in *pci=*) args+=(--delete-if-present="$(echo "$cur" | tr ' ' '\n' | grep '^pci=' | head -1)");; esac
+  cur=$(rpm-ostree kargs 2>/dev/null)
+  case "$legion_distribution:$cur" in no:*pci=*) args+=(--delete-if-present="$(echo "$cur" | tr ' ' '\n' | grep '^pci=' | head -1)");; esac
   if [ $DRY = 1 ]; then echo "would run: rpm-ostree kargs ${args[*]}"; else rpm-ostree kargs "${args[@]}" && did=1; fi
 elif [ -f /etc/default/limine ]; then                                 # CachyOS Limine (limine-entry-tool regenerates limine.conf)
   # CachyOS writes its line as KERNEL_CMDLINE[default]+="..." (an append), which a plain = match never sees.

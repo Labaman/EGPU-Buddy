@@ -100,6 +100,19 @@ tb3_navi22(){ local d=$SYSPCI/${1:-none} p
     case "$(cat "$p/vendor"):$(cat "$p/device" 2>/dev/null)" in 0x8086:0x15e7|0x8086:0x15ea|0x8086:0x15ef) return 0 ;; esac
   done
   rm -f $TB3N22; return 1; }
+# LAB-015: opt in only for the tested removable RX. On a fresh boot the
+# driver owns DPM from probe onwards. Keep runtime PM and port guards intact.
+legion_auto_dpm(){
+  local dev=/sys/bus/pci/devices/$1
+  [ -f /etc/nv-egpu-buddy/legion-go-s.conf ] &&
+    [ "$(grep -s '^amd_tuning=' /etc/nv-egpu-buddy/legion-go-s.conf)" = amd_tuning=automatic ] &&
+    grep -qsiE '^(ID|NAME)="?bazzite' /etc/os-release &&
+    [ "$(cat /etc/nv-egpu-buddy/gpu-vendor 2>/dev/null)" = amd ] &&
+    [ "$(cat /etc/nv-egpu-buddy/track 2>/dev/null)" != nv-gpu-buddy ] &&
+    grep -qsx 83N6 /sys/class/dmi/id/product_name &&
+    grep -qsx 0x1002 "$dev/vendor" && grep -qsx 0x7590 "$dev/device" &&
+    grep -qsx removable "$dev/removable"
+}
 amd_tune(){ local D=/sys/bus/pci/devices/$1 top idx
   # never an RX 9070 / 9070 XT / 9070 GRE (1002:7550), by its id: the "*" test below is not reliable on it - its
   # pp_dpm_pcie came up with a marked level on some boots and the card was switched to manual all the same (PowerColor
@@ -131,6 +144,13 @@ amd_tune(){ local D=/sys/bus/pci/devices/$1 top idx
 # frame rate swinging between 60 and 20). A small keeper puts it back whenever it was reset, for as long as the eGPU is
 # attached; it ends by itself on unplug, Safe Detach or a cable pull.
 start_keeper(){ systemd-run --no-block --collect --quiet --unit=egpu-amd-tune-keeper /usr/local/sbin/egpu-generic keep-tuned >/dev/null 2>&1 || true; }
+tune_on_attach(){
+  if legion_auto_dpm "$1"; then
+    log "amdgpu: $1 driver-managed DPM, skipping tuning and keeper"
+    return 0
+  fi
+  amd_tune "$1"; start_keeper
+}
 # RX 9070 / 9070 XT (Navi 48, 1002:7550) only: the full memory window (BAR0). amdgpu asks for it at probe (16 GiB + its
 # 2 MiB doorbell), but behind a USB4 dock the three EMPTY downstream ports beside the card each hold a hot-plug reserve
 # (pci=hpmemprefsize=16G), the 64 GiB above the dock is gone, and the card is left at 256 MiB ("bridge window [mem size
@@ -214,7 +234,7 @@ bringup|attach)
     bring_up
     if [ "$boot" = 1 ]; then   # before the login screen: protect + tune the card; Game Mode starts on it by itself (the wrapper)
       read -r bdf vendor card < <(egpu_find) || exit 0; [ "$vendor" != nvidia ] || exit 0
-      platform_guards; echo on > "/sys/bus/pci/devices/$bdf/power/control" 2>/dev/null; [ "$vendor" = amd ] && { amd_tune "$bdf"; start_keeper; }
+      platform_guards; echo on > "/sys/bus/pci/devices/$bdf/power/control" 2>/dev/null; [ "$vendor" = amd ] && tune_on_attach "$bdf"
       echo "$bdf" > $MARK; mkdir -p /var/lib/nvegpu; : > $SEEN; log "boot: $vendor eGPU $bdf ready"; exit 0
     fi
   fi
@@ -259,7 +279,7 @@ bringup|attach)
   navi48_cmdline "$bdf"
   [ -e $MOVED ] && { log "session already moved to $bdf"; exit 0; }   # display hotplug events re-enter here: never relogin twice
   echo on > "/sys/bus/pci/devices/$bdf/power/control" 2>/dev/null     # no runtime suspend across the tunnel
-  [ "$vendor" = amd ] && { amd_tune "$bdf"; start_keeper; }
+  [ "$vendor" = amd ] && tune_on_attach "$bdf"
   out=""; for _ in $(seq 1 15); do out=$(egpu_connected_outputs "$card" | head -1); [ -n "$out" ] && break; sleep 2; done
   log "$vendor eGPU $bdf ($card) link x$(cat /sys/bus/pci/devices/$bdf/current_link_width 2>/dev/null) output=${out:-none}"
   echo "$bdf" > $MARK; mkdir -p /var/lib/nvegpu; : > $SEEN
@@ -311,7 +331,7 @@ resume)
     fi
   fi
   read -r bdf vendor card < <(egpu_find) || exit 0; [ "$vendor" != nvidia ] || exit 0
-  platform_guards; echo on > "/sys/bus/pci/devices/$bdf/power/control" 2>/dev/null; [ "$vendor" = amd ] && { amd_tune "$bdf"; start_keeper; }
+  platform_guards; echo on > "/sys/bus/pci/devices/$bdf/power/control" 2>/dev/null; [ "$vendor" = amd ] && tune_on_attach "$bdf"
   [ -n "$card" ] && session_on_card "$card" || exit 0
   # (no DDC/CI "wake" of the monitor here: the AMD driver brings the display back itself, and asking the monitor to power
   # on and select its input made it re-sync - seconds more of black after every wake (Legion Go 1 + RX 6800 XT, MSI MP275).
@@ -338,6 +358,7 @@ presleep)
   # The resume step puts the tuning and the keeper back.
   systemctl stop egpu-amd-tune-keeper.service >/dev/null 2>&1 || true
   read -r bdf vendor card < <(egpu_find) || exit 0; [ "$vendor" = amd ] || exit 0
+  legion_auto_dpm "$bdf" && exit 0
   D=/sys/bus/pci/devices/$bdf
   echo auto > "$D/power_dpm_force_performance_level" 2>/dev/null
   idx=$(awk '/BOOTUP_DEFAULT/{gsub(/[^0-9]/,"",$1); print $1; exit}' "$D/pp_power_profile_mode" 2>/dev/null)
@@ -368,6 +389,7 @@ keep-tuned)
   for _ in $(seq 1 12); do [ -e $MARK ] && break; sleep 5; done
   while [ -e $MARK ] && [ ! -e $PENDING ]; do
     read -r bdf vendor card < <(egpu_find) || exit 0; [ "$vendor" = amd ] || exit 0
+    legion_auto_dpm "$bdf" && exit 0
     lvl=$(cat "/sys/bus/pci/devices/$bdf/power_dpm_force_performance_level" 2>/dev/null) || exit 0
     [ "$lvl" = manual ] || { log "the power level was set back to '$lvl' (Game Mode start?): tuning again"; amd_tune "$bdf" || exit 0; }
     sleep 5
