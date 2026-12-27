@@ -1,5 +1,9 @@
 # Coordination history
 
+## 2026-12-27T23:06:21+03:00 — Codex LAB-014
+
+LAB-014 C BDM PID 505468 still running after 76 min at 23:05 MSK. No logged PCIe loss or GPU reset. Variable load. Check end of run before D.
+
 ## 2026-12-27T21:55:41+03:00 — Codex LAB-014
 
 LAB-014 C BDM load started. Owner switched Waydroid to RX renderD129 and manually relaunched BDM at 21:49:36 MSK. Early samples only. Long run pending.
