@@ -1,6 +1,6 @@
-# Labaman — handoff as of 2026-12-28T01:58:51+03:00
+# Labaman — handoff as of 2026-12-28T02:06:14+03:00
 
-No outstanding claims. The last code and test commit on integration/legion-go-s is a637e56. The subsequent changes are documentation only. LAB-022 published all nine fix branches and integration/legion-go-s to Labaman/EGPU-Buddy. Remote tips verified before this documentation checkpoint. No upstream PR or release. The last verified master and upstream/master were 4ae6d0d. Check git status -sb, git worktree list and remote refs before resuming. Leave .codegraph/ untracked.
+No outstanding claims. LAB-023 is complete locally. The latest modetest warning on fix/bazzite-modetest (321a029) and integration/legion-go-s (e17f3ad plus this handoff) remains unpushed. The PR draft reflects the local version. Recheck remote tips and obtain approval before publishing. LAB-022 published all nine fix branches and integration/legion-go-s to Labaman/EGPU-Buddy. Remote tips verified before this documentation checkpoint. No upstream PR or release. The last verified master and upstream/master were 4ae6d0d. Check git status -sb, git worktree list and remote refs before resuming. Leave .codegraph/ untracked.
 
 - LAB-019, LAB-020, LAB-021 and the local portion of LAB-016 are complete. Eight drafts are in agent-context/LABAMAN-PR-DRAFTS.md. Start with fix/bazzite-modetest. Claim new tasks before editing. Never submit the integration branch upstream.
 - The changes after 1d51760 have not been installed. Hardware evidence covers earlier revisions. No outstanding authorization for host changes, PRs, pushes, workflows or releases. Upstream agent sessions were not inspected.

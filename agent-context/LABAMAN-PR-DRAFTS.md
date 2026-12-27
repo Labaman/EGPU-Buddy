@@ -2,9 +2,9 @@
 
 As of 28 December 2026, upstream master was at `4ae6d0d` (0.7.322). Keep these drafts on the integration branch. Recheck the base, diff and owner approval before submission. Submit each change from its topic branch. Omit the branch and revision metadata from the PR body. No releases have been built.
 
-## Report drm-utils for missing modetest on Bazzite
+## Explain how to install missing modetest on Bazzite
 
-`fix/bazzite-modetest` · `567304e` · first candidate
+`fix/bazzite-modetest` · `321a029` · first candidate
 
 ### Why
 
@@ -12,15 +12,15 @@ On Bazzite 45, the installer suggests libdrm when modetest is missing. The file 
 
 ### Change
 
-Use the existing Bazzite flag to change only the missing-tool hint and document the package name. The installer does not install packages. The existing libdrm hint stays in place on SteamOS and CachyOS.
+The graphical progress window can hide missing-tool warnings. After a successful Bazzite core installation, show a dismissible warning if modetest is unavailable. Explain how the internal backlight can stay on, show `sudo rpm-ostree install drm-utils` and remind users to reboot. The terminal preflight and installation log include the same guidance. The documentation includes a verification step. No automatic package installation, reboot or new Decky dialog.
 
 ### Verification
 
-Run `bash -n install.sh` and `bash tests/test_modetest_hint.sh`. The latter runs only the installer’s tool check with an empty PATH and a stub modetest. With the tool absent, expect `modetest(drm-utils)` on Bazzite and `modetest(libdrm)` otherwise. With the stub present, neither warning should appear. All four cases passed. Physical package ownership was checked on Bazzite only.
+Run `bash -n install.sh`, `bash -n installer/steamos-egpu-buddy` and `bash tests/test_modetest_hint.sh`. The test exercises the real preflight and final dialog fragments with stub tools. Eight preflight combinations and 32 final dialog cases passed, including failure, closing the warning, skipping core and having modetest available. Only package ownership was verified on hardware. The new dialog was tested with a Zenity stub.
 
 ### Release note
 
-Suggest drm-utils when modetest is missing (Bazzite only, SteamOS and CachyOS unchanged).
+Explain how to install drm-utils when modetest is missing and the internal display may stay lit (Bazzite only, SteamOS and CachyOS unchanged).
 
 ## Respect explicit translated DMA on Bazzite AMD and Intel installs
 

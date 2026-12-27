@@ -1,5 +1,9 @@
 # Coordination history
 
+## 2026-12-28T02:06:14+03:00 — Codex lab-20261228-020347-msk
+
+LAB-023. Added optional Bazzite core installer guidance and updated the PR draft. Topic 321a029 integrated at e17f3ad. Tests passed. No installation or push. Ownership released.
+
 ## 2026-12-28T01:58:51+03:00 — Codex lab-20261228-015727-msk
 
 LAB-022. Owner authorized publication to Labaman/EGPU-Buddy. Verified nine topic branches and integration/legion-go-s at b267687 against origin. Master matches upstream at 4ae6d0d. No host changes, release or upstream submission. Ownership released.

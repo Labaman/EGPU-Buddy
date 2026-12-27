@@ -1,4 +1,4 @@
-# Labaman — task ledger as of 2026-12-28T01:58:51+03:00
+# Labaman — task ledger as of 2026-12-28T02:06:14+03:00
 
 Each done state covers only the stated result. Owner approval covered local fixes and the listed completed tests. Earlier permissions are exhausted. See LAB-022 for the fork publication. No upstream submission or release. See LABAMAN.md for measurements and limitations and HISTORY.md for the timeline. Unclaimed tasks have no reserved files.
 
@@ -90,9 +90,91 @@ Owner requested English throughout the fork. Codex lab-20261228-015449-msk updat
 
 2026-12-28T01:58:06+03:00. Owner requested publication of all fork work. Scope covers nine fix/bazzite-* branches and integration/legion-go-s. At 2026-12-28T01:58:51+03:00, Codex lab-20261228-015727-msk verified all ten pushed tips against origin, including integration at b267687. This follow-up updates the publication record only. Master remains at 4ae6d0d. No tag, release, workflow or upstream PR.
 
-## LAB-023 — Explain missing modetest at installation | active | Codex lab-20261228-020347-msk | Bazzite core installer
+## LAB-023 — Explain missing modetest at installation | done | unclaimed | Bazzite core installer
 
 2026-12-28T02:04:24+03:00. Owner approved extending LAB-002 with a visible warning, package command and reboot guidance. Own installer/steamos-egpu-buddy, install.sh, tests/test_modetest_hint.sh and docs/TECHNICAL.md on fix/bazzite-modetest, plus the integration handoff, ledger, history, evidence and PR draft. Next checkpoint: test the interactive and terminal paths with stubs. No installation, reboot or publication.
+
+---
+
+## Upstream records for reference only
+
+## 2026-12-15 — 0.7.317 RELEASED; Intel handhelds on master (63f4085), NOT released | waiting-user (outline preview OK) | unclaimed | Intel hosts only
+- MSI Claw 8 EX AI+ (board_name MS-1T91) + Acer Predator Atlas 8 (board_name F900_PTG): built-in Intel GPU (xe/i915, 0x8086) handled where only amdgpu/0x1002 was looked for (9 spots in system/ + user/), board_name added to the handheld match, one-time "Intel still being tested" welcome at the first eGPU on an Intel host (main.py pop_notice, _INTEL_HOST). Stand-in tested only; no Intel unit. Risks: xe needs kernel >= 6.17; eGPU ReBAR on Panther Lake TB4 unknown; TB root-port IDs unknown.
+- c6b251a (0.7.318 on master, NOT released): ClawDeck (IHulkSmashI, no licence -> never bundled) offered once on Intel Claw/Atlas from its latest GitHub release via Decky's install_plugin + GitHub sha256 digest (verified matches); CLAWDECK_XMX=0 exported in both eGPU-render branches of nv-egpu-gamescope-session (Intel host only); nv-egpu-buddy-mount skips set-cpu-performance on Intel+ClawDeck. No TDP overlap: EGPU Buddy never writes RAPL/PPT/fans on Intel. Atlas 8 antifreeze udev+template unit (0502:f901, stands down if InputPlumber active and knows Atlas). Intel session ICD line now pipefail-safe.
+- Outlines handhelds/msi-claw-8-ex.svg + acer-predator-atlas-8.svg drawn by us from review photos (upstream glyph repo has neither): UNCOMMITTED, waiting for the owner's OK on the preview. Then add a CREDITS line and release.
+- Disk cleanup on owner's LG2: 0.2 -> 87 GB free; orphan game prefixes + Desktop voice/motion folders moved to /mnt/7c84.../Moved-from-CachyOS-20261215.
+
+## 2026-12-26 — 0.7.322: CachyOS session switch for every eGPU (owner: "needs to be fixed for all users affected")
+- egpu-buddy-return-to-game.sh: any vendor, plasmalogin or sddm, when CachyOS's steam-set-session exists; pin released only when zz-steamos-autologin.conf asks gamescope and is NEWER than our pin (CachyOS writes gamescope there at every desktop login by default, so "asks gamescope" alone would break attach relogins).
+- egpu-dm-session drop_stale_main (pin/unpin/migrate): removes only Session= from a leftover /etc/plasmalogin.conf, keeps User=/Relogin=; restores the file 0.7.321 moved aside.
+- Stand-in tested only; no AMD/Intel or sddm CachyOS machine has confirmed it.
+- Open: leaving Game Mode with the eGPU attached starts egpu-hotplug-mount + egpu-gamemode-switch (gamescope-session.target restart while the desktop starts, waits ~2 min; seen 09:16:35, desktop came up fine).
+
+## 2026-12-26 — 0.7.321 (owner OK: "yes we need to release an update so long as you already resolved the issues")
+- CachyOS gamescope-session-cachyos 1.1.6-3 moved the session switch from /etc/plasmalogin.conf to /etc/plasmalogin.conf.d/zz-steamos-autologin.conf: our zzz- pin and the stale main file outranked it. Fixed in egpu-buddy-return-to-game.sh + egpu-dm-session unpin. Owner's live switch to Game Mode worked and the hook fired, but the pin had been removed by hand before it: the switch WITH the pin in place is stand-in tested only.
+- Wake guard: DisplayPort only (its replug scrambled the LG TV on native HDMI until a reboot; cause in the driver's HDMI re-link unknown); dp-replug announces the change itself (12 s -> 2 s gap). Owner: monitor wakes worked; a long sleep (30+ min) is not confirmed.
+- egpu-screen / tray find KWin's socket when started before the login environment (egpu-screen proven at the 09:02 boot; reference path only). Launcher no longer starts a second server while the unit is in its restart pause (stand-in tested).
+- TV: LG on the AORUS box's native HDMI runs 4K120 HDR; the CH7218 adapter garbles above 4K60 (HDMI side), not solved.
+- Open: long monitor sleep; why an HDMI re-link scrambles; handheld outline SVGs (untracked, owner OK pending).
+
+## 2026-12-14 — 0.7.317 on master (180e591), NOT released (waiting-user OK) | unclaimed | owner's LG2 + RTX 5060 Ti, CachyOS
+- RESTART LOOP with eGPU connected (regression since 2026-11-10): two causes. (1) nvidia autoloaded via the card's nvidia_drm modalias (install /bin/false lines never consulted) -> boot-enumerate unbind -> reset; fixed with blacklist lines (777e6dd), proven: boots arrive driverless, 16 GB BAR1. (2) Even with driver unloaded + GPU removed + stock BAR, restart looped before userspace (no logs, "..." screen); shutdown teardown now also de-authorizes the TB device (180e591). PROVEN 2026-12-14 16:23 + 16:27: de-authorize logged, both restarts booted, BAR1 16384 MiB. /etc/nv-egpu-buddy/skip-shutdown-teardown removed on the owner's machine.
+- Also in 0.7.317: hotplug-mount skips PCIe bring-up when the eGPU already drives a display (black ultrawide from link retrain on drm change events; tested once); panel off on the already-NVIDIA-only path (touchpad); safe-detach resets BAR1 request to stock + marks deliberate removal; surprise-recover no longer skips during detach handoff (15:24 panic, untested).
+- Owner rule: session must never be 256 MiB (full ReBAR always).
+- Pending: release 0.7.317 (owner OK), issue #12 reply (owner OK), EGPU-DESKDETACH.
+
+## 2026-12-13 — 0.7.316 on master, NOT released (waiting-user OK) | unclaimed
+- EGPU-TOUCHPAD (60e8eba, live on owner's LG2): touchscreen-as-touchpad switched off 1 s after the panel went dark, every time. amdgpu keeps a minimum backlight (actual_brightness 996/472000 while brightness=0, bl_power=4), so screen_state saw "lit". Dark now = requested OR actual brightness 0 (bl_power still ignored, 2026-11-11 fix holds). Also guardian() children were never reaped: 288 zombies -> now reaped (Tasks 5). Verified live: touchpad on and holding, selftest OK.
+- EGPU-BZEAC: Bazzite easyanticheat_eos sysext carries usr/local and hides /var/usrlocal. Fix = egpu-usrlocal-keep.service/.path + usrlocal-keep.sh (overlay lower=/usr/local upper=/var/usrlocal, fresh workdir) + selfheal + plugin _usrlocal_keep(). Stand-in tested only; 1khanfusion to confirm after release.
+- EGPU-EACWARN: plugin detects EAC Linux v2 (sysext / eac kernel) -> non-removable conflict + one-time toast + report line. EAC support is NOT a target (owner): needs SB/lockdown/no iommu=pt/no MOK, conflicts with patched driver.
+- EGPU-DESKDETACH (NOT built): desktop Safe Detach crashed the desktop — KWin 6.8 GpuManager opens all render nodes (KDE bug 521914) so relogin KWin held card0+renderD129; helper waited 40 s then forced logout. Proposed: hide NVIDIA nodes from new KWin during handoff, mask (not stop) portal/helpers, fallback ~8 s. Needs owner + eGPU for live test.
+- After release: post issue #12 reply (owner OK).
+
+## 2026-12-03 — EGPU-QAMTABDUP: Quick Access sidebar fills with copies of Decky's and EGPU Buddy's tab icons | on master as 0.7.316 (NOT released; waiting-user) | unclaimed | opt-in QAM tab only (every NVIDIA install with "EGPU Buddy tab in Quick Access" on)
+- Czeladnik (Discord, photo, 0.7.315): sidebar shows plug + GPU-card icons repeated ~6 times. Cause (Decky frontend/src/hooks/tabs.tsx, main): TabsHook.render() appends ALL its tabs to Steam's tab array whenever the number of decky tabs there differs from its list, without removing the old ones; Steam keeps that array between renders, so every add/remove after the first render (our toggle, the eGPU-only 5 s show/hide, plugin reload: onDismount removeById + add) stacks another copy of every Decky tab (Decky's own = plug icon, ours = BsGpuCard).
+- Fix (befee63): fixTabsRender wraps the TabsHook instance render once (__egpuDedup), only where our tab is used (qamTab, tabPrefs when the option is on); onDismount touches Decky's tabs only if we had a tab. Stand-in with Decky's own render logic: reproduces his column; one set with the fix; old copies cleared at the next redraw. NOT tested in Steam. Owner confirmed the user had the optional tab on.
+
+## 2026-12-03 — EGPU-BZ45: 1khanfusion, Bazzite 45 auto-update broke the setup (report mb7b6mb) | waiting-tester; 0.7.316 diagnostics on master (not released) | unclaimed | Bazzite
+- Report: plugin 0.7.315, system 0.7.243, Bazzite 45 (F45.20261112), kernel 7.3.3-ogc1.1, NVIDIA 615.78.08.
+- Findings: the OS image did NOT change (still 45.20261112, same kernel). Since the 12-02 12:10 boot every /usr/local/sbin/egpu-* is missing (units fail 203/EXEC) and selfheal's reinstall fails "mkdir /usr/local/share: Read-only file system": /usr/local no longer leads to the writable /var/usrlocal (our gamescope from /var/usrlocal still in older snapshots). sysext list now has a new "easyanticheat_eos" next to egpu-nvidia. Timeline: 12:05 an Epic Games AppImage ran (2 WebKit crashes), 12:09 reboot, 12:10 broken. UNPROVEN that easyanticheat_eos carries usr/local (report cannot show it). The report's "did NOT reach the login screen" label for boot -1 is wrong (it shut down normally).
+- 0.7.316 on master (NOT released): Bazzite-only selfheal log line + report section naming extensions with their own usr/local (stand-in tested: hidden / ok / not Bazzite). Next: tester runs the check commands (owner was given them), removes that extension, restarts; then the self-repair reinstalls 0.7.315.
+
+## 2026-12-02 — 0.7.315 RELEASED (follow-up to 0.7.314) | waiting-tester | unclaimed
+- The owner meant "610/615 don't need to be held" = no 615/610 return options in the app any more. The Return button now shows only for an earlier 620 build an in-place update replaced, and revert_driver_trial refuses anything else. 610/615 machines are still offered the switch to main; the trial's own automatic return on failure is unchanged.
+- The beta did not show: the lab watch had run before NVIDIA tagged 620.85.02, and the timer was 12 h away. The plugin now starts the watch once per EGPU Buddy version, at load.
+  - On the owner's LG2 the lab was started by hand: 620.85.02 grade A, built, recipe in place (including the 190 file); "Try beta driver 620.85.02" is offered.
+- The owner's update ran install.sh with the driver component (setup unit) and rebuilt 620.73.04 in place on CachyOS: NVML "Driver/library version mismatch" until restart/replug.
+  - SteamOS: install.sh now passes EGPU_DEFER_SWAP=1, so an image built while the driver is loaded is swapped in at the next boot.
+
+## 2026-12-02 — EGPU-DRV62073 + EGPU-VRAMPATCH + EGPU-DESKRES | waiting-tester | RELEASED as 0.7.314 2026-12-02 (owner: "release it"); untested on hardware
+- Main driver 620.70.06 -> 620.73.04 (Driver Lab recipe, grade A; ran on the owner's LG2 2026-11-21..22). The owner chose to move 620.70.06 machines too: install.sh marks them once (driver-update-<ver>-offered) and the plugin's switch offer runs egpu-driver-trial start.
+  - The trial now handles an in-place update: OPV comes from modver / the recorded "from".
+  - SteamOS keeps the old image as egpu-nvidia.raw.prev, which is the automatic way back.
+  - A rebuild is refused while the installed version differs from the folder's (it would change the version under a loaded module).
+- Beta 620.85.02: the Driver Lab grades it A against 620.73.04 (all 10 patches exact, audit empty; run in a scratch HOME, not built). Users' watch offers it by itself.
+- Extras "Test patch for vram" (opt-in): patch 190 = NVIDIA PR #1542 @ 4e49e2a byte for byte (sha256 8867b63f...).
+  - Applied by the 620 PKGBUILD only when /etc/nv-egpu-buddy/vram-test-patch exists (SteamOS: copied into the build root), with -F0 after a dry run; already in the source = skipped; mismatch = build goes on without it.
+  - The path is held in $_vp so the Driver Lab does not port it as an always-on patch.
+  - The package records /usr/lib/nvidia-egpu/vram-test-patch. The plugin shows pending / built / active; active = loaded build-id found in the installed module file.
+  - Validated:
+    - the upstream reproducer: stock 620.70.06 / 620.73.04 / 620.85.02 HANG, patched PASS (mapping_list.c is identical in all three);
+    - real makepkg builds of 620.73.04 with and without the patch: intermapRegisterDmaMapping 0x208 -> 0x24f bytes, same in the final nvidia.ko; the patched build has 3 btreeInsert, 2 failure prints and 1 unlink (the unlink only on the inserted path).
+  - Not loaded on hardware, no game tests.
+- Desktop app (subagent): per-screen resolution dropdown (new privileged set-screen-mode) + the plugin's best-resolution toggle text. NVIDIA reference path only; offscreen-rendered with a stub backend, not clicked live.
+
+## 2026-12-01 — EGPU-GPUKEEP update: 0.7.313 RELEASED | waiting-tester | unclaimed | opt-in toggles only
+- Quick Access tab icon is now BsGpuCard (was FaPlug, the same as Decky's). New toggle qam_tab_egpu_only: the frontend polls get_keep_awake().egpu every 5 s and only shows the tab while an eGPU is on the bus.
+- Taken from avishai0258/steamos-egpu-manager (MIT, AMD-only):
+  - egpu-mode-keep now saves and restores Steam's whole ShaderCacheManager block per GPU, including ProcessingQueue (the owner's config had 14 games queued);
+  - with shader_keep on, it deletes /dev/shm/u$UID-Shm_* while Steam is not running (74 files, 499 MB were found on the owner's machine).
+- Not taken: the bigger cache-size limit (Steam already sets 5G / 10G), swapping the whole folder per GPU, and their vulkaninfo owner check (RADV only).
+- Not tested on hardware. The self-test passes, and vdf_block was checked read-only against the real config.vdf (braces balanced).
+
+## 2026-11-30 — EGPU-GPUKEEP: per-GPU shader keeping, per-GPU game settings, Quick Access tab (all opt-in, off by default) | waiting-tester: 0.7.312 RELEASED 2026-11-30 (owner: "it needs to be released", owner will not test) | unclaimed | every NVIDIA install (toggle-gated; off = old code paths)
+- 2026-11-30 checkpoint: ON MASTER 78b042c, NOT released. Preview PNG sent to owner (Setup section, shader list with real LG2 sizes, QAM tab). Tested: egpu-mode-keep --selftest (swap both ways, Steam record restore, settings files, release, off = untouched); backend stand-in (list, delete per kind, refuse while a game runs, bad appid, preset paths inside/outside); npm build. NOT tested: real Game Mode switch with shader_keep on (does Steam stop pruning/requeueing with the restored record?), QAM tab in real Game Mode, Decky file picker. Next after OK: version bump + release notes + ./release-local.sh, then owner turns shader_keep on and switches eGPU<->handheld twice; check ~/.local/state/nv-egpu-buddy/mode-keep.log and Steam logs/shader_log.txt for "Pruning old".
+- Owner 2026-11-30 relayed 3 user feature requests (own QAM tab; shader manager + keep shaders per GPU; eGPU/iGPU game settings presets) and said: "fix this and add features gated behind optional toggle to prevent messing with what currently works and allow more testing".
+- Evidence (owner LG2 Steam logs/shader_log.txt): Steam keeps ONE current GPU record (config.vdf ShaderCacheManager CurrentBucketGPU/Driver); on a GPU change it logs "Current buckets changed! Pruning old entries", deletes the other GPU's per-game folder (Mesa SF 21x, NVIDIA 6x) and requeues every game; replay often killed (-10) so it repeats. DeckyHub proves a plugin can add its own QAM tab via window.__TABS_HOOK_INSTANCE (Decky-internal).
+- Completed locally at 2026-12-28T02:06:14+03:00 by Codex lab-20261228-020347-msk. Topic 321a029, integration e17f3ad. Stub matrix and 56 Python tests passed. See LABAMAN.md. No live installation or publication.
 
 ---
 
