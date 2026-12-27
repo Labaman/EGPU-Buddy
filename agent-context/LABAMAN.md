@@ -39,3 +39,13 @@ Branch fix/bazzite-legion-panel starts at 2eed183. Review against fix/bazzite-am
 Installed hashes matched resume/after.sha256. Current boot logs showed opening card1 and selecting DP-1 then holding card2-eDP-1 and dropping DRM master on the installed patch. This is not hardware evidence for the fork. The fork additionally verifies DMI, actual GPU vendor, both eDP states and journal ordering. Its fallback retries every three seconds up to ten times, skips a busy card and avoids blanking another enabled APU output. Safe Detach now requests panel-on if a saved brightness exists. Test these differences on hardware in LAB-009.
 
 27 Python tests passed, including 10 panel simulations also run on install.sh Bazzite template output. Bash syntax, AST, package hint and egpu-detect selftests passed. No live DRM calls, real sleep, full installer, plugin build or publication.
+
+## LAB-010 installed 2026-12-27 09:30 MSK
+
+Supersedes earlier pre-install notes. Bazzite Deck 45.20261221, kernel 7.3.9-ogc1.1. Installed 97aaf51 via stock install.sh --amd with EGPU_COMPONENTS=core,session and EGPU_AUTO_YES=0. Kept stock version 0.7.322, prebuilt assets from existing 0.7.322, Decky and upstream update source. Auto-update off. Do not select upstream Update expecting local changes to survive. No LAB-006 release channel planned now.
+
+Private archive and rollback data in ~/.local/state/egpu-lab-97aaf51.pBEyrL. Check before.sha256 and package.sha256 there. original/ contains the former ogui-steam and 05-legion-egpu-env.conf. before/ contains live patched sbin files, user overrides and old Selfheal tree. Stock root --check reported zero differences. Selfheal tree matched stage recursively, no forced repair performed. For rollback after approval preserve current changes first, restore those three sbin files, KWin generator, drop-in and original client script, remove only newly generated steam and bazzite-session-env after ownership checks, restore previous Selfheal tree and reload user manager. Do not apply across versions.
+
+27 Python tests plus package hint and detector selftests passed. NVIDIA clean and AMD-to-NVIDIA hook generation matched stock in temporary homes. NVIDIA panel off/on simulation matched original. No physical NVIDIA test. Existing NVT files match backup. No changes to NVIDIA driver or boot arguments.
+
+At 09:31 MSK Gamescope journal confirmed RADV RX 9060 XT, card1 DP-1. Probe game-mode.log showed 0x7590 DP enabled On, 0x15bf eDP disabled Off, successful DROP_MASTER. Reading process environment denied, confirmed options in journal instead. Old KDE session predates install. No new KDE, detach, cold boot, sleep or visual check yet. No second selector needed.

@@ -1,6 +1,6 @@
-# Labaman — 2026-12-27T09:25:03+03:00
+# Labaman — 2026-12-27T09:33:00+03:00
 
-LAB-001 through LAB-005 complete locally. Panel topic depends on LAB-003, not master. Integration and topic commits unpushed. No open claims or known failed checks. See agent-context/LABAMAN.md before LAB-006 or LAB-007/008/009. No deployment, publication or live tests authorized.
+97aaf51 installed locally. Initial Game Mode start confirmed. Read LAB-010 and agent-context/LABAMAN.md before further tests. No active claims, unfinished commands or publication. Earlier pre-install status below is historical. Check fresh KDE and hotplug separately. No permission for sleep, shutdown, detach or further session changes.
 
 # EGPU Buddy — shared handoff
 

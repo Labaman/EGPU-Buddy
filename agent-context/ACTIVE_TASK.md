@@ -1,16 +1,20 @@
+## LAB-010 — local deployment | done | unclaimed | 2026-12-27T09:33:00+03:00
+
+User approved local install, NVIDIA compatibility checks and one Game Mode transition. Installed 97aaf51 AMD core + session. Selfheal verified. See LABAMAN.md and LABAMAN-PR-DRAFTS.md. No active ownership. Remaining tests LAB-007/008/009 require coordination. No push or channel change.
+
 2026-12-27T09:25:03+03:00 LAB-004/005 approved locally, completed by Codex lab-20261227-panel. No files owned. Evidence in LABAMAN.md.
 
 2026-12-27T09:18:14+03:00 LAB-002/003 approved locally by Labaman, completed by Codex lab-20261227-bz23. No ownership or live changes. Checks in LABAMAN.md.
-- LAB-008 — Gamescope hardware verification | deferred | unclaimed | Bazzite AMD. With permission back up custom ogui-steam before replacing its selector, preserve the panel helper, verify GPU and connector in Gamescope logs, Safe Detach and reconnect.
+- LAB-008 — Gamescope hardware verification | deferred | unclaimed | Bazzite AMD. Initial start verified with fork. Remaining Safe Detach and reconnect need separate coordination.
 
 ## LAB-001 — Bazzite KWin reattach | done | unclaimed | Bazzite + AMD/Intel install
 
 2026-12-27T09:09:38+03:00. Labaman approved local setup, fixtures and KWin fix only. Codex lab-20261227-0904-msk completed 92bf19a on 4ae6d0d (0.7.322). No files owned. Four failures on base (AMD and Intel host reattach, dock gone, renumbering), 10/10 pass after fix. See LABAMAN.md for checks and limitations. No publication or installation. Upstream device and Claude state unverified. Older upstream tasks are historical.
 
-- LAB-007 — KWin hardware verification | deferred | unclaimed | Bazzite + AMD. After approval, back up and temporarily exclude 05-legion-egpu-env.conf, test the fork per LABAMAN.md and restore the local setup.
+- LAB-007 — KWin hardware verification | deferred | unclaimed | Bazzite + AMD. 05 workaround archived. Check a fresh KDE session and Safe Detach/reattach on the fork.
 - LAB-002 — drm-utils diagnostics | done | unclaimed | Bazzite. 567304e verified missing/present modetest hints and Arch default.
-- LAB-003 — Gamescope selection | done | unclaimed | Bazzite + AMD/Intel install. 2eed183 verified isolated selection and session file lifecycle. Live session pending LAB-008.
-- LAB-004 — eDP descriptor lifetime | done | unclaimed | e522de1. Bazzite AMD 83N6 + removable RX 9060 XT. Simulated only in fork.
+- LAB-003 — Gamescope selection | done | unclaimed | Bazzite + AMD/Intel install. 2eed183 verified isolated selection and session file lifecycle. Initial Game Mode start passed.
+- LAB-004 — eDP descriptor lifetime | done | unclaimed | e522de1. Bazzite AMD 83N6 + removable RX 9060 XT. Initial hardware start passed.
 - LAB-005 — resume and panel-watch | done | unclaimed | bfaaff2. Same scope. Brightness preservation and restoration checked in fixtures. Live checks LAB-009.
 - LAB-009 — Legion wake tests | deferred | unclaimed | After approval and LAB-008 integration test actual eDP Off/disabled, external output and saved brightness through short and long sleep, game, Safe Detach, reconnect, cold start and touch picture. No live authorization.
 - LAB-006 — fork release channel | deferred | unclaimed | integration only. Inspect updates and selfheal before any deployment.

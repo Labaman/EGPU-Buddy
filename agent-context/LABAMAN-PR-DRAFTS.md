@@ -1,0 +1,33 @@
+# Local PR drafts
+
+These drafts are private to integration. Submit each from its topic branch after review. The fourth depends on the third. Recheck upstream before submission.
+
+## Recompute KWin routing after Safe Detach on Bazzite
+
+Branch `fix/bazzite-kwin-env` against master.
+
+The pre-start generator can inherit its previous EnvironmentFile. On AMD reattach this pairs an external-first DRM list with an internal render pin. Clear only matching previous pins before recomputing routing on Bazzite AMD/Intel installs. A manual override identical to the last output cannot be distinguished from inherited state.
+
+Four of ten tests failed on 0.7.322. All ten pass with the fix, including a simulated NVIDIA cycle. Run `python3 tests/test_bazzite_kwin.py`. Hardware reattach with this revision still needs verification.
+
+## Report drm-utils for missing modetest on Bazzite
+
+Branch `fix/bazzite-modetest` against master.
+
+On Bazzite 45, rpm reports drm-utils as the owner of /usr/bin/modetest. Retain the libdrm hint elsewhere, including Arch-based systems. No dependency installation. Run `bash tests/test_modetest_hint.sh` to check both hints with the tool present and missing.
+
+## Select a removable GPU for stock Gamescope on Bazzite
+
+Branch `fix/bazzite-amd-gamescope` against master.
+
+AMD/Intel installs skip the NVIDIA GBM build. Install a session hook independently of that component for steam and ogui-steam. Use a connected output on a single eligible removable GPU and respect explicit preferences outside Safe Detach. Keep user-owned client scripts intact.
+
+Run `python3 tests/test_bazzite_gamescope.py`. On Bazzite Deck 45 the integrated build selected RX 9060 XT via RADV and DP-1. NVIDIA setup and switching back to NVIDIA used the original generated hook in isolated installer fragments. No physical NVIDIA or Intel tests.
+
+## Keep the Legion Go S panel off while Gamescope drives the RX 9060 XT
+
+Branch `fix/bazzite-legion-panel` against `fix/bazzite-amd-gamescope`. Submit after the session hook lands.
+
+On Legion Go S 83N6, brightness zero can leave a faint glow. Validate the actual Gamescope route, disable the unique eDP CRTC and release DRM master while keeping the descriptor open. Close on session loss, detach, touch picture or monitor loss. Scope wake retries to the active session and restore saved brightness on detach. Only Bazzite AMD installations with 1002:15bf and removable 1002:7590 qualify.
+
+Run `python3 tests/test_legion_panel.py`. Ten simulated checks passed. In a real Game Mode start on Bazzite 45, DP was enabled and On, eDP was disabled and Off, and the DRM master release succeeded. Resume, cold boot and detach on this build remain to be tested.

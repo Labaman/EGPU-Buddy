@@ -1,5 +1,9 @@
 # Coordination history
 
+## 2026-12-27T09:33:00+03:00 — Labaman LAB-010, Codex lab-20261227-local
+
+Archived live overrides, installed core and session from 97aaf51 with stock installer, validated Selfheal and one Game Mode start. Added local PR drafts. No upstream changes.
+
 ## 2026-12-27T09:25:03+03:00 — Labaman LAB-004/005, Codex lab-20261227-panel
 
 Ported the verified resume snapshot into source templates on top of LAB-003. e522de1 and bfaaff2 tested locally. Live files matched the saved hashes before work. No changes to the running installation.
