@@ -1,6 +1,6 @@
-# Labaman — handoff as of 2026-12-28T13:04:54+03:00
+# Labaman — handoff as of 2026-12-28T13:06:27+03:00
 
-LAB-029 complete locally. Session hook protection, NV dialog exclusions and scoped DMA, recorder and panel checks passed on review/eight 6170121 and integration 51c711b. Next compare installed files and Selfheal with the candidate before approved device tests. Ownership released.
+LAB-031. Published integration through 3e531aa and seven updated topics to Labaman/EGPU-Buddy. Verified all nine topic tips. Ownership released. LAB-029 complete. Session hook protection, NV dialog exclusions and scoped DMA, recorder and panel checks passed on review/eight 6170121 and integration 51c711b. Next compare installed files and Selfheal with the candidate before approved device tests. Ownership released.
 
 The modetest screenshot is local. Check remote tips before publication. Leave .codegraph/ untracked.
 
