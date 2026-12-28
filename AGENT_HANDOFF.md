@@ -1,4 +1,6 @@
-# Labaman — handoff as of 2026-12-28T16:24:05+03:00
+# Labaman — handoff as of 2026-12-28T16:44:01+03:00
+
+2026-12-28T16:44:01+03:00 LAB-015 D passed initial 22 min of BDM. Same main PID through 16:43:33 MSK. All 382 RX readings auto. If play continues, compare 76 minutes at 17:37:11 MSK. Detach and sleep still pending separate approval. Ownership released.
 
 2026-12-28T16:24:05+03:00 LAB-015 D early BDM load. Owner launched the game, main PID 45889 observed through 16:23:47 MSK. RX stayed auto. Recheck PID, recorder and kernel after sustained play. No power actions approved. Ownership released.
 

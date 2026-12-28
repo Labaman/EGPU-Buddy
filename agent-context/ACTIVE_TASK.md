@@ -1,4 +1,4 @@
-# Labaman — task ledger as of 2026-12-28T16:24:05+03:00
+# Labaman — task ledger as of 2026-12-28T16:44:01+03:00
 
 Each done state covers only the stated result. Owner approval covered local fixes and the listed completed tests. Earlier permissions are exhausted. See LAB-022 for the fork publication. No upstream submission or release. See LABAMAN.md for measurements and limitations and HISTORY.md for the timeline. Unclaimed tasks have no reserved files.
 
@@ -66,6 +66,7 @@ Installed 4d5ca40 with approval. After removing iommu=pt and rebooting, EAC read
 1b9381f integrated in 4529734. Approval covered installation and completed cycles. The original PID was confirmed for 76 minutes. By 01:48 MSK the PID had changed. Continuity to the end of the run remains unverified. Review completed above.
 
 ## LAB-015 — RX power management | waiting-tester | unclaimed | Profile D, 83N6 AMD
+2026-12-28T16:44:01+03:00 Codex lab-164333. Own ledger, history, LABAMAN and handoff. LAB-015 D passed initial 22 min of BDM. Same main PID through 16:43:33 MSK. All 382 RX readings auto. If play continues, compare 76 minutes at 17:37:11 MSK. Detach and sleep still pending separate approval. Ownership released.
 2026-12-28T16:23:19+03:00 Codex lab-162319. Own ledger, history, LABAMAN and handoff. 2026-12-28T16:24:05+03:00 LAB-015 D early BDM load. Owner launched the game, main PID 45889 observed through 16:23:47 MSK. RX stayed auto. Recheck PID, recorder and kernel after sustained play. No power actions approved. Ownership released.
 2026-12-28T16:19:34+03:00 Codex lab-161934. Own ledger, history, LABAMAN and handoff. 2026-12-28T16:20:04+03:00 LAB-015 D boot verified on 83N6. RX auto in Gamescope and KDE, keeper inactive, EAC readiness 10/10. Reboot approval consumed. Next compare owner-run BDM load with C. Detach and sleep on D pending separate approval. Ownership released.
 2026-12-28T16:15:46+03:00 Codex lab-161546. Own ledger, history, LABAMAN and handoff. 2026-12-28T16:17:22+03:00 LAB-015 D staged with owner approval. Only amd_tuning changed to automatic, root:root 0644. Saved C and boot baseline in private egpu-lab015 state. rpm-ostree kargs unchanged. One approved docked reboot follows this checkpoint. Treat permission as consumed. Compare boot ID before proceeding. Check DPM, keeper, RX BAR, nodes, screens, Selfheal and EAC on return. No further power actions. Ownership released.

@@ -1,5 +1,9 @@
 # Labaman fork — Legion Go S
 
+2026-12-28T16:44:01+03:00 LAB-015 D passed initial 22 min of BDM. Same main PID through 16:43:33 MSK. All 382 RX readings auto. If play continues, compare 76 minutes at 17:37:11 MSK. Detach and sleep still pending separate approval. Ownership released.
+
+Bazzite AMD 51c711b. First 1320 seconds after BDM process start on C (Dec 27 21:49:36) and D (Dec 28 16:21:11). Recorder C/D sample counts 332/382, maximum gap 4 s each. All samples RX manual/auto respectively. Mean busy 21.7/30.3%, peak 100% both, mean clock 1647.7/1726.1 MHz, mean power 29.4/37.1 W, peak power 78/75 W, edge peak 49/50 C. No matching kernel link loss, AER, GPU reset, ring timeout or AMD fault during D. Keeper inactive and BOOTUP_DEFAULT observed. Card-wide sample averages, unmatched scenes and no FPS measurement. No efficiency conclusion.
+
 2026-12-28T16:24:05+03:00 LAB-015 D early BDM load. Owner launched the game, main PID 45889 observed through 16:23:47 MSK. RX stayed auto. Recheck PID, recorder and kernel after sustained play. No power actions approved. Ownership released.
 
 Bazzite AMD 51c711b, D. Live Waydroid gralloc and configured DRM bind point to RX renderD129, Mesa EGL, Radeon Vulkan, no_presentation true. First 120 s from approximate process start (16:21:11) versus C (Dec 27 21:49:36), recorder averages D/C from 35/30 samples: 22.8/15.5 percent busy, 27.7/22.2 W. Different loads. Separate 31 one-second RX readings 16:23:09–39 averaged 36.1 percent busy, 40.7 W, 3031 MiB VRAM. Peak edge/junction/memory 50/53/70 C. All auto, BOOTUP_DEFAULT observed afterward. No logged Link Down, GPU reset, ring timeout or matching AMD fault during the initial run. Card-wide metrics only. Scene, FPS and preset unverified.
