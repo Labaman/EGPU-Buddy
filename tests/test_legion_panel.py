@@ -24,6 +24,7 @@ class Panel(unittest.TestCase):
         self.panel = self.apu + "-eDP-2"
         self.dock = "sys/class/drm/card7"
         self.ext = self.dock + "-DP-8"
+        self.write("etc/nv-egpu-buddy/track", "stable")
         self.write("etc/os-release", "ID=bazzite")
         self.write("etc/nv-egpu-buddy/gpu-vendor", "amd")
         self.write("sys/class/dmi/id/product_name", "83N6")
@@ -126,6 +127,12 @@ panel(){ echo "$1" >> "$HOME/calls"; }
         unit = self.root / "unit"
         return result + (unit.read_text() if unit.exists() else "")
 
+    def test_nv_track_keeps_original_panel_path(self):
+        self.write("etc/nv-egpu-buddy/track", "nv-gpu-buddy")
+        self.power(self.panel, False)
+        self.assertNotIn("already disabled", self.generic("resume"))
+        self.assertNotIn("already disabled", self.shell((SBIN / "egpu-panel").read_text(), "off"))
+
     def test_wake_guard(self):
         self.pid = "452"
         calls = self.root / "calls"
@@ -201,7 +208,8 @@ panel(){ echo "$1" >> "$HOME/calls"; }
         self.log += "\nopening DRM node '/dev/dri/card8'"
         self.simulate()
         self.log = self.log.splitlines()[0] + "\nselecting connector DP-8"
-        for path, value in [("etc/os-release", "ID=steamos"), ("sys/class/dmi/id/product_name", "other"),
+        for path, value in [("etc/nv-egpu-buddy/track", "nv-gpu-buddy"),
+                            ("etc/os-release", "ID=steamos"), ("sys/class/dmi/id/product_name", "other"),
                             ("etc/nv-egpu-buddy/gpu-vendor", "nvidia"), (self.dock + "/device/removable", "fixed"),
                             (self.ext + "/dpms", "Off"), (self.dock + "/device/device", "0x1234")]:
             old = (self.root / path).read_text()

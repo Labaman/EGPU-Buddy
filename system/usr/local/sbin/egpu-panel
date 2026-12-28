@@ -46,6 +46,7 @@ case "$want" in
     legion_watch=0
     if grep -qsiE '^(ID|NAME)="?bazzite' /etc/os-release &&
        [ "$(cat /etc/nv-egpu-buddy/gpu-vendor 2>/dev/null)" = amd ] &&
+       [ "$(cat /etc/nv-egpu-buddy/track 2>/dev/null)" != nv-gpu-buddy ] &&
        grep -qsx 83N6 /sys/class/dmi/id/product_name &&
        grep -qsx 0x1002 "/sys/class/drm/$PC/device/vendor" &&
        grep -qsx 0x15bf "/sys/class/drm/$PC/device/device"; then
