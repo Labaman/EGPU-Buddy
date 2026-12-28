@@ -1,6 +1,10 @@
-# Labaman — task ledger as of 2026-12-28T20:27:20+03:00
+# Labaman — task ledger as of 2026-12-28T20:30:36+03:00
 
 Each done state covers only the stated result. Owner approval covered local fixes and the listed completed tests. Earlier permissions are exhausted. See LAB-022 for the fork publication. No upstream submission or release. See LABAMAN.md for measurements and limitations and HISTORY.md for the timeline. Unclaimed tasks have no reserved files.
+
+## LAB-034 — Review individual removals | done | unclaimed | integration only
+
+2026-12-28T20:28:27+03:00 Owner requested minimum review. Own ledger, history, LABAMAN, handoff and integration_eGPU.md. 2026-12-28T20:30:36+03:00 LAB-034 reviewed six omissions. Retain all six for the stated scope. See integration_eGPU.md for results, local installation and upstream boundaries. Private D archive restored and verified, 56 tests passed. No hardware installation or publication. Ownership released.
 
 ## LAB-033 — Minimum Legion patch set | done | unclaimed | integration only
 

@@ -13,7 +13,7 @@
 | Shutdown 1439385 | Prevent a recent marker alone from causing another poweroff | Regression protection, no real panic tested |
 | IOMMU 6944fb0 | Preserve explicit translated DMA for EACv2 | Compatibility requirement |
 
-These six topics are a conservative candidate. Individual necessity has not been demonstrated by removal tests. Keep installer and removal wiring for the hooks. Keep drm-utils installed on Bazzite for modetest. Its installer hint and the Flight Recorder fix are outside the functional set. No audio, telemetry, update-channel or additional kernel workaround belongs here.
+These six topics are a conservative candidate. The removal review below covers software behavior only. Keep installer and removal wiring for the hooks. Keep drm-utils installed on Bazzite for modetest. Its installer hint and the Flight Recorder fix are outside the functional set. No audio, telemetry, update-channel or additional kernel workaround belongs here.
 
 **Local reproduction only.** Apply the profile layer after core to reproduce [D](docs/LEGION-PROFILES.md) with distribution kernel policy and automatic RX tuning. Do not silently change upstream defaults. C also passed the main functional tests. Existing kernel arguments and the administrator-owned configuration must be checked separately. Applying source patches alone does not migrate them.
 
@@ -42,6 +42,56 @@ echo verified
 ```
 
 The reduced tree has only been tested offline. Compare future upstream changes against these behaviors first. Avoid repeating hardware tests unless a relevant runtime path changes or a regression appears.
+
+## Removal review and installation — 28 December 2026
+
+**Decision.** Keep six behavior changes for the full Legion scenario, including EAC readiness and rapid cold start after detach. This is the smallest set supported by this review. A smaller implementation of the same behaviors remains possible. The profile layer is local policy. Do not remove the recorder or warning from an already working machine just to match this candidate.
+
+| Omitted runtime change | Offline result with tests retained | Consequence |
+|---|---|---|
+| KWin routing | Four failures including AMD reattach, removal and renumbering | Stale pins can keep KWin on the wrong GPU. |
+| Gamescope routing | A no-op hook failed four routing assertions. One installer fixture could not run with the stub. | RX and the external connector are no longer selected explicitly. Detach can inherit old preferences. The panel launcher also depends on this hook. |
+| Panel above Gamescope | Four assertions failed including brightness, other APU outputs, DRM lifetime and device scope. Nine tests lost required interfaces. | The original path cannot guarantee a completely dark panel and correct restoration on this Legion. |
+| Duplicate attach guard | One failure with Gamescope already on the dock and the moved marker missing | The old decision requests an unnecessary switch. No proof that every wake loses a game. |
+| Shutdown guard | Six failed subcases including marker ages 42 and 134 seconds with no backend | A quick boot after detach and poweroff can request another shutdown. |
+| Explicit DMA policy | Five failures including Selfheal, staged arguments and read failures | Buddy again requires iommu=pt despite explicit iommu.passthrough=0. This test does not launch an EAC game. |
+
+Method: start from 01-core.patch on 4ae6d0d. Reverse each topic's runtime delta only (system, packaging, install.sh and uninstall.sh), run the same 51 discovery tests in a disposable tree and restore before the next case. For panel use 021711a..ec7c706. Removing the entire Gamescope and panel stack together produced four failures and 18 fixture errors. For the separate routing check replace only the session hook with a shell no-op and run test_bazzite_gamescope.py. Missing fixture interfaces are not device failures. No physical rollback was performed.
+
+### Local installation on an existing Bazzite Buddy 0.7.322 AMD system
+
+The local archive already includes both patches and a copy of the matching local prebuilt directory. Do not reapply the patches or distribute this private bundle. Check SHA256SUMS in the archive directory with `sha256sum -c SHA256SUMS`, then extract into a new directory with `tar -xzf legion-D.tar.gz` and enter `legion-D`. The current machine already has the working integration. Install only when rebuilding. This procedure is for the same release, not an upgrade or a fresh OS.
+
+1. Save work. Back up the current Selfheal source, profile and boot arguments before the installer replaces the persistent copy. Keep the existing desktop app and Decky installation. Do not overlay all-ways-egpu, legacy panel services or Cardwire edits. Ensure modetest is present (drm-utils on Bazzite). Run the following in Bash as the desktop user.
+
+```bash
+(
+  set -eu
+  test "$(cat VERSION)" = 0.7.322
+  command -v modetest
+  test -d prebuilt
+  persist="$HOME/.local/share/steamos-egpu-buddy"
+  test "$(cat "$persist/VERSION")" = 0.7.322
+  test "$(cat /etc/nv-egpu-buddy/gpu-vendor)" = amd
+  backup=$(mktemp -d "$HOME/.local/state/egpu-before.XXXXXXXX")
+  echo "$backup"
+  cp -a "$persist" "$backup/source"
+  cp /etc/nv-egpu-buddy/legion-go-s.conf "$backup/previous.conf"
+  rpm-ostree kargs > "$backup/kargs"
+  cat /proc/cmdline > "$backup/cmdline"
+  printf '%s\n' kernel_profile=distribution amd_tuning=automatic > "$backup/D.conf"
+  sudo install -o root -g root -m 0644 "$backup/D.conf" /etc/nv-egpu-buddy/legion-go-s.conf
+  EGPU_COMPONENTS=core,session EGPU_AUTO_YES=0 ./install.sh --amd
+  rpm-ostree kargs | cmp "$backup/kargs" -
+)
+```
+
+2. This assumes the existing translated DMA and distribution PCIe policy. Check [profile instructions](docs/LEGION-PROFILES.md) if the five arguments are still present. Do not automatically delete custom arguments. Verify the persistent copy includes both session hooks and the modified helpers. Keep upstream automatic updates disabled for this local build. Reboot with the dock connected once ready. Verify RX routing in both sessions, panel state, automatic DPM, Selfheal and `ujust check-anticheat`. Use Safe Detach before unplugging.
+3. For rollback, restore the saved profile with sudo install as above, enter the saved source directory and rerun the same core/session installer. Compare boot arguments against the snapshot before reboot. The installer does not pin the local source across upstream updates.
+
+### Upstream scope
+
+Use the six individual branches above. Submit Gamescope before panel and rebase panel on the accepted hook. Review KWin, DMA policy, shutdown and duplicate attach separately. Exclude local profiles, hardware notes, archives and coordination files. Recheck each diff against the then-current upstream. No publication is part of this review.
 
 ## Historical plan
 
