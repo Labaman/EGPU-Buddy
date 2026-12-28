@@ -1,5 +1,9 @@
 # Labaman fork — Legion Go S
 
+2026-12-28T19:49:53+03:00 LAB-015 complete for the tested 83N6 and RX 9060 XT. Owner confirmed docked cold start. D remains active, C is the rollback baseline. BDM, both idle detach cycles, Horizon resume and cold start passed. LAB-032 remains open for audio comparison. No further power actions authorized. Ownership released.
+
+Bazzite Deck 45.20261228, kernel 7.3.9-ogc1.1, installed 51c711b. Shutdown service succeeded at 19:42:13 MSK, CEC released, no GPU users, hung-task guard unavailable. Next boot at 19:44:06 without intervening logged boots. RX path down/up at +1.562/20.659 s, amdgpu ready at +21.627 s. No later loss or GPU reset through initial inspection. Gamescope RX DP-7 1080p144 HDR with panel held Off. KWin RX, DP On and eDP disabled/Off. RX renderD129, APU renderD128, BAR0 16 GiB. Auto BOOTUP_DEFAULT, keeper inactive. Selfheal succeeded, six hashes and both kernel argument comparisons matched, translated IOMMU and EAC readiness 10/10. RX audio logged 70 DMA messages from 19:44:31 through 19:45:52 with rate limiting. No causal inference or default change.
+
 2026-12-28T19:42:01+03:00 LAB-015 D cold start checkpoint. Owner gave the go-ahead after the poweroff request. One docked poweroff follows. Treat permission as consumed. Compare private egpu-lab015-cold snapshot, shutdown journal and boot count. Verify RX, BAR, screens, auto DPM, Selfheal and EAC. Ownership released.
 
 At 19:41 MSK Waydroid was stopped, RX present in KDE, D active, shutdown unit active and six helper checksums verified.
