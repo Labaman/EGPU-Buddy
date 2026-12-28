@@ -1,5 +1,9 @@
 # Labaman fork — Legion Go S
 
+2026-12-28T16:20:04+03:00 LAB-015 D boot verified on 83N6. RX auto in Gamescope and KDE, keeper inactive, EAC readiness 10/10. Reboot approval consumed. Next compare owner-run BDM load with C. Detach and sleep on D pending separate approval. Ownership released.
+
+Bazzite Deck 45.20261228, 7.3.9-ogc1.1, installed 51c711b. Boot ID changed. Both live and persisted arguments matched C. Translated IOMMU, Selfheal success, RX BAR0 16 GiB, RX renderD129 and APU renderD128 unchanged this boot. RX path down/up at +1.562/11.570 s, driver initialized at +12.694 s. No later loss, GPU reset or ring timeout during initial inspection. Buddy skipped tuning at 16:18:08 MSK. All five Gamescope and 18 KDE RX samples through 16:19:30 showed auto. Gamescope DP-7 1080p144 HDR, panel held Off. KWin RX, DP-7 enabled/On and eDP disabled/Off. RX BOOTUP_DEFAULT, runtime control on. No load or efficiency conclusion.
+
 2026-12-28T16:17:22+03:00 LAB-014 complete for the tested 83N6. Keep C as the rollback baseline. Boot, KDE and Gamescope Safe Detach, short sleep, Horizon resume and docked cold start worked without the five Buddy PCIe and Thunderbolt arguments. LAB-017 and LAB-018 remain separate. LAB-015 D staged with owner approval. Only amd_tuning changed to automatic, root:root 0644. Saved C and boot baseline in private egpu-lab015 state. rpm-ostree kargs unchanged. One approved docked reboot follows this checkpoint. Treat permission as consumed. Compare boot ID before proceeding. Check DPM, keeper, RX BAR, nodes, screens, Selfheal and EAC on return. No further power actions. Ownership released.
 
 On 2026-12-27 21:49:39 through 2026-12-28 01:47:57 MSK the two flight logs contain 3,580 samples, all RX manual, maximum gap 5 s. Only 76 minutes of BDM process continuity were verified. The PID changed by 01:48 and that boot is no longer retained in journald. The cause of the PID change remains unknown. No game FPS conclusion.
