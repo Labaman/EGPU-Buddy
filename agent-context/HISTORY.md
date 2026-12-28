@@ -1,5 +1,7 @@
 # Coordination history
 
+2026-12-28T14:13:20+03:00 LAB-008. Owner confirmed normal colors on reconnect and a fully dark internal panel. LAB-018 did not recur in this cycle.
+
 2026-12-28T14:11:51+03:00 LAB-008 passed the idle Game Mode round trip on 51c711b, profile C. RX to Z1 and back to RX. Two PCI bridge power errors at physical disconnect. Visual observations pending. Next seek approval for the LAB-009 sleep check. Ownership released.
 
 2026-12-28T14:08:38+03:00 LAB-007 passed on 51c711b. One approved KDE cycle returned KWin from RX to Z1 and back to RX at 1080p144. Waydroid stopped. Next LAB-008 requires approval for Game Mode and detach. Ownership released.
