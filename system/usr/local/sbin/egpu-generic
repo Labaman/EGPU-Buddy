@@ -52,6 +52,7 @@ SEEN=/var/lib/nvegpu/egpu-seen; DROPS=/var/lib/nvegpu/generic-drops; TB3N22=/var
 # The Legion session helper can hold eDP off with nonzero brightness.
 # Scope the wake fallback to the actual removable card and Gamescope session.
 legion_pair(){
+  [ "$(cat /etc/nv-egpu-buddy/track 2>/dev/null)" != nv-gpu-buddy ] || return 1
   local gpu=/sys/class/drm/$1 edp
   grep -qsiE '^(ID|NAME)="?bazzite' /etc/os-release &&
     grep -qsx 83N6 /sys/class/dmi/id/product_name &&
