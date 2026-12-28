@@ -1,5 +1,11 @@
 # Labaman fork — Legion Go S
 
+2026-12-28T20:09:17+03:00 LAB-032 passive review only. Owner declined playback. RX FIFO messages recurred under light desktop load without detach. Compare matched monitor playback on C and D only if separately authorized. No system changes or pending actions. Ownership released.
+
+Bazzite AMD 51c711b D. Last early message at 19:45:52 MSK. At 19:50 internal speakers were default and RX PCM closed. Between 19:53:27 and 20:08:14 kernel logged 1603 RX 0x28 and 13 RX 0x08 lines with rate limiting. No concurrent Link Down, GPU reset, AER or matching user xrun log. Between 19:54 and 20:08 exclusive 247 KDE RX auto samples averaged 0.41% busy and 8.34 W. At 20:08:14 RX hdmi-stereo was default, PipeWire IDLE, PCM running and both PCI functions active. Route switch time unknown. Neither sustained GPU load nor reconnect is required. No isolated DPM, ASPM or runtime PM attribution.
+
+Linux [dc9edf5](https://github.com/torvalds/linux/commit/dc9edf5878286beb140c401f4e0c3549d529049a) adds rate-limited reporting and notes AMD low-power cases. [Bazzite 2533](https://github.com/ublue-os/bazzite/issues/2533) and [SteamOS 2818](https://github.com/ValveSoftware/SteamOS/issues/2818) describe different hardware and symptoms. [Method 3](https://github.com/ewagner12/all-ways-egpu/blob/4e28e02693866e3d646d8f64a81401016c32cd86/all-ways-egpu#L410-L438) sets compositor preferences without a FIFO workaround. C and D retain GPU runtime guards. D skips manual tuning, PCIe level selection and keeper. No evidence for changing defaults or NVIDIA paths.
+
 2026-12-28T19:52:10+03:00 LAB-032. RX HDA status 0x08 and 0x28 both include FIFO error. Await approval for two targeted silent playback trials on D. No host changes. No root cause established. Ownership released.
 
 Bazzite 45.20261228 kernel 7.3.9-ogc1.1 include/sound/hda_register.h defines SD_INT_FIFO_ERR 0x08 and SD_STS_FIFO_READY 0x20. Two retained C windows (14:14 onward and 16:11 boot) have no matching messages. D boots logged 448/4 and 69/1 RX messages (0x28/0x08), with rate limiting. Unmatched routes and unequal durations preclude causal comparison. At 19:50 MSK KDE defaulted to internal speakers. RX DisplayPort sink hdmi-stereo suspended, PCM closed, audio function runtime suspended, GPU active. Earlier D reconnect used HiFi HDMI1. No RX DMA message between 19:45:53 and 19:51:49.
