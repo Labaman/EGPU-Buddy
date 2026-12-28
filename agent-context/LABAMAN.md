@@ -1,5 +1,9 @@
 # Labaman fork — Legion Go S
 
+2026-12-28T19:13:17+03:00 LAB-015 D sustained BDM check passed. Same process for 2 h 51 min 32 s through 19:12:43 MSK. All 2982 RX samples auto. Game still running at inspection. Next seek approval for KDE Safe Detach after game exit. No host actions approved. Ownership released.
+
+Bazzite AMD 51c711b, game process 45889, 16:21:11 to 19:12:43. No matching kernel link loss, AER, GPU reset, ring timeout, AMD fault or suspend. Maximum recorder gap 4 s. RX cap 182 W throughout. Full D means 30.3% busy, 1748 MHz, 37.85 W, 46.41 C edge. Peaks 100%, 1854 MHz, 79 W and 50 C. First 76 minutes C/D from Dec 27/28: 1143/1319 readings, mean busy 22.69/29.93%, clocks 1738.08/1738.29 MHz, power 31.59/36.90 W, peak edge 50 C each. Remaining 1663 D readings averaged 30.6% busy and 38.61 W. Card-wide samples only. Scenes unmatched, no FPS or efficiency conclusion.
+
 2026-12-28T16:44:01+03:00 LAB-015 D passed initial 22 min of BDM. Same main PID through 16:43:33 MSK. All 382 RX readings auto. If play continues, compare 76 minutes at 17:37:11 MSK. Detach and sleep still pending separate approval. Ownership released.
 
 Bazzite AMD 51c711b. First 1320 seconds after BDM process start on C (Dec 27 21:49:36) and D (Dec 28 16:21:11). Recorder C/D sample counts 332/382, maximum gap 4 s each. All samples RX manual/auto respectively. Mean busy 21.7/30.3%, peak 100% both, mean clock 1647.7/1726.1 MHz, mean power 29.4/37.1 W, peak power 78/75 W, edge peak 49/50 C. No matching kernel link loss, AER, GPU reset, ring timeout or AMD fault during D. Keeper inactive and BOOTUP_DEFAULT observed. Card-wide sample averages, unmatched scenes and no FPS measurement. No efficiency conclusion.
