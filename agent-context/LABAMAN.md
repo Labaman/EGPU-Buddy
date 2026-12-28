@@ -1,5 +1,11 @@
 # Labaman fork — Legion Go S
 
+2026-12-28T19:19:07+03:00 LAB-015 D Game Mode graphics round trip passed. LAB-032 tracks RX audio DMA bursts. Ask owner about sound and image. No further live actions approved. Ownership released.
+
+Bazzite AMD 51c711b, MSK. Idle RX DP-7 auto. Detach started 19:17:16. Gamescope Z1 eDP 1920x1200@120 at 19:17:17. RX removed 19:17:19. Link Down 19:17:40, Up 19:18:05. Gamescope RX DP-7 1080p144 and eDP Off 19:18:11. HDR enabled 19:18:17. Auto BOOTUP_DEFAULT, keeper inactive. HDMI1 default and running at 19:18:28. No GPU reset or timeout observed.
+
+LAB-032. Twenty snd_hda_intel stream 3 DMA errors 0x28 on RX audio per burst at 16:18:11–17, 19:16:47–53 and 19:18:11–17. Includes startup without detach. No further messages through 19:18:41. No matching entries in retained C journals including 14:11 reconnect and 16:11 boot. Audible impact and cause unknown.
+
 2026-12-28T19:15:34+03:00 LAB-015 D passed one approved KDE Safe Detach and reconnect. Waydroid stopped. KWin RX to Z1 to RX verified. Approval consumed. Game Mode cycle requires separate approval. Ownership released.
 
 Bazzite AMD 51c711b, MSK. Generic detach started 19:14:26. Audio and RX removal completed by 19:14:38. KWin Z1 and eDP enabled/On at 19:14:41. Link Down 19:14:42, Up 19:15:05. RX initialized 19:15:06. Buddy skipped tuning and keeper at 19:15:09. KWin RX by 19:15:16, DP-7 1080p144 On, eDP disabled/Off, auto BOOTUP_DEFAULT, keeper inactive. No matching kernel GPU reset, timeout or AMDGPU fault.

@@ -1,4 +1,4 @@
-# Labaman — task ledger as of 2026-12-28T19:15:34+03:00
+# Labaman — task ledger as of 2026-12-28T19:19:07+03:00
 
 Each done state covers only the stated result. Owner approval covered local fixes and the listed completed tests. Earlier permissions are exhausted. See LAB-022 for the fork publication. No upstream submission or release. See LABAMAN.md for measurements and limitations and HISTORY.md for the timeline. Unclaimed tasks have no reserved files.
 
@@ -65,7 +65,12 @@ Installed 4d5ca40 with approval. After removing iommu=pt and rebooting, EAC read
 
 1b9381f integrated in 4529734. Approval covered installation and completed cycles. The original PID was confirmed for 76 minutes. By 01:48 MSK the PID had changed. Continuity to the end of the run remains unverified. Review completed above.
 
+## LAB-032 — RX audio DMA bursts at Gamescope startup | waiting-user | unclaimed | Bazzite AMD 83N6
+
+2026-12-28T19:19:07+03:00 Three bursts on D, absent in retained C comparison windows. Confirm audible symptoms before planning controlled tests. No causal attribution.
+
 ## LAB-015 — RX power management | waiting-tester | unclaimed | Profile D, 83N6 AMD
+2026-12-28T19:16:34+03:00 Codex lab-191613. Own ledger, history, LABAMAN and handoff. Owner approved one Game Mode detach cycle. LAB-015 D Game Mode graphics round trip passed. LAB-032 tracks RX audio DMA bursts. Ask owner about sound and image. No further live actions approved. Ownership released.
 2026-12-28T19:15:34+03:00 Codex lab-191516. Own ledger, history, LABAMAN and handoff. LAB-015 D passed one approved KDE Safe Detach and reconnect. Waydroid stopped. KWin RX to Z1 to RX verified. Approval consumed. Game Mode cycle requires separate approval. Ownership released.
 2026-12-28T19:12:58+03:00 Codex lab-191244. Own ledger, history, LABAMAN and handoff. LAB-015 D sustained BDM check passed. Same process for 2 h 51 min 32 s through 19:12:43 MSK. All 2982 RX samples auto. Game still running at inspection. Next seek approval for KDE Safe Detach after game exit. No host actions approved. Ownership released.
 2026-12-28T16:44:01+03:00 Codex lab-164333. Own ledger, history, LABAMAN and handoff. LAB-015 D passed initial 22 min of BDM. Same main PID through 16:43:33 MSK. All 382 RX readings auto. If play continues, compare 76 minutes at 17:37:11 MSK. Detach and sleep still pending separate approval. Ownership released.
