@@ -46,17 +46,21 @@ Run `python3 tests/test_bazzite_recorder.py`. Two of four fixtures reproduced pr
 
 ## Recompute KWin routing after Safe Detach on Bazzite
 
-`fix/bazzite-kwin-env` · `92bf19a`
+`fix/bazzite-kwin-env` · `ad84b77`
+
+The fix skips the NV GPU Buddy track even when an older AMD vendor file remains. Verified with a simulated installation.
 
 The pre-start generator can inherit its previous EnvironmentFile. On AMD reattach this pairs an external-first DRM list with an internal render pin. Clear only matching previous pins before recomputing routing on Bazzite AMD/Intel installs. A manual override identical to the last output cannot be distinguished from inherited state.
 
-Four of ten tests failed on 0.7.322. All ten pass with the fix, including a simulated NVIDIA cycle. Run `python3 tests/test_bazzite_kwin.py`. Verified one KDE cycle on Bazzite Deck 45 with Legion Go S and RX 9060 XT. KWin reported RX on card1, Z1 Extreme after Safe Detach, then RX on card0 after physical USB4 reconnect. The internal KWIN_RENDER_NODES pin cleared and external 1080p144 returned. The previous workaround was absent.
+Four of the original ten tests failed on 0.7.322. All eleven pass with the fix, including a simulated NVIDIA cycle. Run `python3 tests/test_bazzite_kwin.py`. Verified one KDE cycle on Bazzite Deck 45 with Legion Go S and RX 9060 XT. KWin reported RX on card1, Z1 Extreme after Safe Detach, then RX on card0 after physical USB4 reconnect. The internal KWIN_RENDER_NODES pin cleared and external 1080p144 returned. The previous workaround was absent.
 
 **Release note** — Recompute KWin routing after Safe Detach (Bazzite AMD/Intel installs only, NVIDIA unchanged).
 
 ## Select a removable GPU for stock Gamescope on Bazzite
 
-`fix/bazzite-amd-gamescope` · `2eed183`
+`fix/bazzite-amd-gamescope` · `f029d01`
+
+The fix skips the NV GPU Buddy track even when an older AMD vendor file remains. Verified with a simulated installation.
 
 AMD/Intel installs skip the NVIDIA GBM build. Install a session hook independently of that component for steam and ogui-steam. Use a connected output on a single eligible removable GPU and respect explicit preferences outside Safe Detach. Keep user-owned client scripts intact.
 
@@ -66,17 +70,21 @@ Run `python3 tests/test_bazzite_gamescope.py`. On Bazzite Deck 45 the integrated
 
 ## Keep the Legion Go S panel off while Gamescope drives the RX 9060 XT
 
-`fix/bazzite-legion-panel` · `f94ff1a` · depends on `fix/bazzite-amd-gamescope`
+`fix/bazzite-legion-panel` · `2f9a100` · depends on `fix/bazzite-amd-gamescope`
+
+The fix skips the NV GPU Buddy track even when an older AMD vendor file remains. Verified with a simulated installation.
 
 On Legion Go S 83N6, brightness zero can leave a faint glow. Validate the actual Gamescope route, disable the unique eDP CRTC and release DRM master while keeping the descriptor open. Close on session loss, detach, touch picture or monitor loss. Scope wake retries to the active session and restore saved brightness on detach. Only Bazzite AMD installations with 1002:15bf and removable 1002:7590 qualify.
 
-Run `python3 tests/test_legion_panel.py`. Eleven simulated checks passed. The child now checks the installed vendor, platform and APU before opening the device. These latest checks were exercised in fixtures only. In a real Game Mode start with the previous implementation on Bazzite 45, DP was enabled and On, eDP was disabled and Off, and the DRM master release succeeded. A physical Game Mode cycle restored the internal display on Safe Detach and disabled it again after USB4 reconnect. In a short suspend with Horizon Zero Dawn Remastered running, the helper reported eDP off 1.13 s after suspend exit. On the final cold boot with the dock connected, Gamescope selected RX and DP-1 at 1080p144 and Buddy held eDP off. An earlier boot was cut short by the shutdown guard.
+Run `python3 tests/test_legion_panel.py`. Twelve simulated checks passed. The child now checks the installed vendor, platform and APU before opening the device. These latest checks were exercised in fixtures only. In a real Game Mode start with the previous implementation on Bazzite 45, DP was enabled and On, eDP was disabled and Off, and the DRM master release succeeded. A physical Game Mode cycle restored the internal display on Safe Detach and disabled it again after USB4 reconnect. In a short suspend with Horizon Zero Dawn Remastered running, the helper reported eDP off 1.13 s after suspend exit. On the final cold boot with the dock connected, Gamescope selected RX and DP-1 at 1080p144 and Buddy held eDP off. An earlier boot was cut short by the shutdown guard.
 
 **Release note** — Keep eDP off in Game Mode and restore the panel on detach (Bazzite AMD on Legion Go S 83N6 with RX 9060 XT only, other setups unchanged).
 
 ## Avoid restarting a running Gamescope session on a redundant DRM attach
 
-`fix/bazzite-repeated-attach` · `79fb229`
+`fix/bazzite-repeated-attach` · `b977a73`
+
+The fix skips the NV GPU Buddy track even when an older AMD vendor file remains. Verified with a simulated installation.
 
 A dock can be present at login without a previous session move. On wake an automatic DRM attach then restarts Game Mode on the very display already in use. Skip that switch only for the verified active Bazzite AMD Legion Go S 83N6 + removable RX 9060 XT route. Preserve manual requests, forced switches and NVIDIA handling.
 

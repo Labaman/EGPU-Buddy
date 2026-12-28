@@ -1,5 +1,13 @@
 # Labaman fork — Legion Go S
 
+2026-12-28T11:13:19+03:00 LAB-028 complete. Four NV track guards and fixtures committed locally. All nine topic suites passed. See integration_eGPU.md for review/eight b95ad30 and integration ed39429. Local work awaits publication. Next LAB-016 device validation with fresh approval. Ownership released.
+
+2026-12-28T10:51:55+03:00 LAB-028. Nine topic builds and integration passed fixtures. Resume shared script review in integration_eGPU.md. Trial initializer removal reverted due to inherited state. Local documentation edits pending. Ownership released.
+
+## LAB-027 — Plan checkpoint at 2026-12-28T10:48:45+03:00
+
+[Integration plan](../integration_eGPU.md) requested by Labaman. Remote upstream master matched 4ae6d0d. Verified the nine local tips and merge bases, local links, nine fixture paths and preserved upstream records. The panel branch includes 2eed183. Profiles share files with the DMA and session fixes. Full hunk review and test execution are pending. No new hardware evidence.
+
 Base 4ae6d0d (0.7.322). origin is Labaman/EGPU-Buddy and upstream is denver8989/EGPU-Buddy. Keep this ledger and fork policy out of PRs. Local work only.
 
 ## Hardware evidence before the fork

@@ -1,5 +1,13 @@
 # Coordination history
 
+2026-12-28T11:13:19+03:00 LAB-028 complete. Four NV track guards and fixtures committed locally. All nine topic suites passed. See integration_eGPU.md for review/eight b95ad30 and integration ed39429. Local work awaits publication. Next LAB-016 device validation with fresh approval. Ownership released.
+
+2026-12-28T10:51:55+03:00 LAB-028. Nine topic builds and integration passed fixtures. Resume shared script review in integration_eGPU.md. Trial initializer removal reverted due to inherited state. Local documentation edits pending. Ownership released.
+
+## 2026-12-28T10:48:45+03:00 — Codex lab-20261228-104605-msk
+
+LAB-027. Wrote the fork-only [integration plan](../integration_eGPU.md). Review upstream compliance before device tests. Documentation checks only. Ownership released.
+
 ## 2026-12-28T02:13:38+03:00 — Codex lab-20261228-021305-msk
 
 LAB-026. Condensed the Bazzite modetest draft, retaining the release scope, package evidence and test limits. No push or submission. Ownership released.

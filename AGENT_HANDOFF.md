@@ -1,4 +1,6 @@
-# Labaman — handoff as of 2026-12-28T02:13:38+03:00
+# Labaman — handoff as of 2026-12-28T11:13:19+03:00
+
+2026-12-28T11:13:19+03:00 LAB-028 complete. Four NV track guards and fixtures committed locally. All nine topic suites passed. See integration_eGPU.md for review/eight b95ad30 and integration ed39429. Local work awaits publication. Next LAB-016 device validation with fresh approval. Ownership released.
 
 No outstanding claims. LAB-025 captured the dialog for the modetest PR. LAB-026 shortened the first draft. The updated draft and notes are local. Attach the PNG only when the owner authorizes submission. LAB-024. Published fix/bazzite-modetest at 321a029 and integration/legion-go-s at 8aeed9a to Labaman/EGPU-Buddy. Both remote tips matched. This follow-up records the push. No upstream PR or release. LAB-022 published all nine fix branches and integration/legion-go-s to Labaman/EGPU-Buddy. Remote tips verified before this documentation checkpoint. No upstream PR or release. The last verified master and upstream/master were 4ae6d0d. Check git status -sb, git worktree list and remote refs before resuming. Leave .codegraph/ untracked.
 

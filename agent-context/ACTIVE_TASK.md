@@ -1,4 +1,4 @@
-# Labaman — task ledger as of 2026-12-28T02:13:38+03:00
+# Labaman — task ledger as of 2026-12-28T10:48:45+03:00
 
 Each done state covers only the stated result. Owner approval covered local fixes and the listed completed tests. Earlier permissions are exhausted. See LAB-022 for the fork publication. No upstream submission or release. See LABAMAN.md for measurements and limitations and HISTORY.md for the timeline. Unclaimed tasks have no reserved files.
 
@@ -106,6 +106,15 @@ Owner requested English throughout the fork. Codex lab-20261228-015449-msk updat
 ## LAB-026 — Shorten the modetest PR draft | done | unclaimed | integration only
 
 2026-12-28T02:13:38+03:00. Owner requested a concise upstream-style draft. Codex lab-20261228-021305-msk checked scope and evidence against 321a029 and upstream 4ae6d0d. Only the first draft changed. No submission.
+
+## LAB-027 — Plan upstream alignment before testing | done | unclaimed | integration only
+
+2026-12-28T10:46:05+03:00. Owner requested a written plan only. 2026-12-28T10:48:45+03:00. Codex lab-20261228-104605-msk completed integration_eGPU.md. Verified nine topic tips, base, test paths and local links. Next claim the scope audit starting with modetest. No files reserved. No runtime or host changes.
+
+## LAB-028 — Scope audit and local corrections | done | unclaimed | integration and topics
+2026-12-28T11:08:28+03:00. Owner requested completion. 2026-12-28T11:13:19+03:00 Completed local scope review at ed39429 and b95ad30. Four regression fixes verified. See integration_eGPU.md for coverage. Files released.
+
+2026-12-28T10:49:57+03:00. Owner requested plan execution. 2026-12-28T10:51:55+03:00 Isolated and combined suites passed. Resume shared file review per integration_eGPU.md. Files released.
 
 ---
 
