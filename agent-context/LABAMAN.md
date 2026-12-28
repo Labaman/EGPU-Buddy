@@ -1,5 +1,9 @@
 # Labaman fork — Legion Go S
 
+2026-12-28T13:10:21+03:00 LAB-030 complete. Owner approved 17 replacements and a recorder restart. Installed the 51c711b runtime on Bazzite Deck 45.20261228. All 25 audited hashes matched. Next obtain session approval for LAB-016, keeping the recorder running across a Steam game exit and return to KDE. Ownership released.
+
+Bazzite Deck 45.20261228, 7.3.9-ogc1.1, Buddy 0.7.322 AMD, profile C. Before installation EAC readiness passed 10/10, translated RX DMA, KWin on RX. All eight live helpers matched their previous Selfheal sources after templating. Saved 25 files under the private egpu-lab030 backup directory. Updated five system helpers, two user hooks and ten cached sources. Shutdown helper already matched. For rollback use only candidate manifest paths with matching originals from before, preserve ownership, modes and labels, then verify checksums. Recorder restarted at 13:09:44 MSK. New desktop samples recorded RX and idle game state. DP enabled and On, eDP disabled and Off. Existing KDE session retained. Full transition and a subsequent Selfheal boot remain pending.
+
 2026-12-28T13:04:54+03:00 LAB-029 complete locally. Session hook protection, NV dialog exclusions and scoped DMA, recorder and panel checks passed on review/eight 6170121 and integration 51c711b. Next compare installed files and Selfheal with the candidate before approved device tests. Ownership released.
 
 2026-12-28T11:13:19+03:00 LAB-028 complete. Four NV track guards and fixtures committed locally. All nine topic suites passed. See integration_eGPU.md for review/eight b95ad30 and integration ed39429. Local work awaits publication. Next LAB-016 device validation with fresh approval. Ownership released.

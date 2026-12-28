@@ -1,11 +1,13 @@
-# Labaman — handoff as of 2026-12-28T13:06:27+03:00
+# Labaman — handoff as of 2026-12-28T13:10:21+03:00
 
-LAB-031. Published integration through 3e531aa and seven updated topics to Labaman/EGPU-Buddy. Verified all nine topic tips. Ownership released. LAB-029 complete. Session hook protection, NV dialog exclusions and scoped DMA, recorder and panel checks passed on review/eight 6170121 and integration 51c711b. Next compare installed files and Selfheal with the candidate before approved device tests. Ownership released.
+2026-12-28T13:10:21+03:00 LAB-030 complete. Owner approved 17 replacements and a recorder restart. Installed the 51c711b runtime on Bazzite Deck 45.20261228. All 25 audited hashes matched. Next obtain session approval for LAB-016, keeping the recorder running across a Steam game exit and return to KDE. Ownership released.
+
+LAB-031. Published integration through 3e531aa and seven updated topics to Labaman/EGPU-Buddy. Verified all nine topic tips. Ownership released. LAB-029 complete. Session hook protection, NV dialog exclusions and scoped DMA, recorder and panel checks passed on review/eight 6170121 and integration 51c711b. Installation recorded in LAB-030. Ownership released.
 
 The modetest screenshot is local. Check remote tips before publication. Leave .codegraph/ untracked.
 
 - LAB-019, LAB-020, LAB-021 and the local portion of LAB-016 are complete. Eight drafts are in agent-context/LABAMAN-PR-DRAFTS.md. Start with fix/bazzite-modetest. Claim new tasks before editing. Never submit the integration branch upstream.
-- The changes after 1d51760 have not been installed. Hardware evidence covers earlier revisions. No outstanding authorization for host changes, PRs, pushes, workflows or releases. Upstream agent sessions were not inspected.
+- LAB-030 installed the updated files. Previous session tests cover earlier revisions. No outstanding authorization for host changes, PRs, pushes, workflows or releases. Upstream agent sessions were not inspected.
 - Profiles remain experimental. See LAB-009, LAB-014, LAB-015, LAB-017 and LAB-018 for pending checks. Keep the load test separate and do not resume it automatically.
 - The owner requested English for all repository material. Use the user's language in chat. The public fork still defaults to master. Select integration/legion-go-s to see the combined changes.
 

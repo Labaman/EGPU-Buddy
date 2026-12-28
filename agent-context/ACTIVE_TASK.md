@@ -1,4 +1,4 @@
-# Labaman — task ledger as of 2026-12-28T13:06:27+03:00
+# Labaman — task ledger as of 2026-12-28T13:10:21+03:00
 
 Each done state covers only the stated result. Owner approval covered local fixes and the listed completed tests. Earlier permissions are exhausted. See LAB-022 for the fork publication. No upstream submission or release. See LABAMAN.md for measurements and limitations and HISTORY.md for the timeline. Unclaimed tasks have no reserved files.
 
@@ -123,6 +123,10 @@ Owner requested English throughout the fork. Codex lab-20261228-015449-msk updat
 ## LAB-031 — Publish reviewed branches | done | unclaimed | Labaman fork
 
 2026-12-28T13:05:49+03:00. Owner requested commit and push. 2026-12-28T13:06:27+03:00 Codex lab-130549. LAB-031. Published integration through 3e531aa and seven updated topics to Labaman/EGPU-Buddy. Verified all nine topic tips. Ownership released.
+
+## LAB-030 — Installed system audit and rollback preparation | done | unclaimed | Legion Bazzite
+
+2026-12-28T13:07:33+03:00. Owner requested LAB-030. 2026-12-28T13:10:21+03:00 Codex lab-130733. LAB-030 complete. Owner approved 17 replacements and a recorder restart. Installed the 51c711b runtime on Bazzite Deck 45.20261228. All 25 audited hashes matched. Next obtain session approval for LAB-016, keeping the recorder running across a Steam game exit and return to KDE. Ownership released.
 
 ---
 
