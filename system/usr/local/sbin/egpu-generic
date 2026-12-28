@@ -188,6 +188,7 @@ session_on_card(){ local p; for p in $(pgrep -x 'gamescope(-wl)?') $(pgrep -U "$
 # no attach job moved the session. A DRM hotplug on wake is then redundant.
 already_on_bazzite_dock(){
   local gpu=/sys/class/drm/$1 port=/sys/class/drm/$1-$2 pick pid
+  [ "$(cat /etc/nv-egpu-buddy/track 2>/dev/null)" != nv-gpu-buddy ] &&
   grep -qsiE '^(ID|NAME)="?bazzite' /etc/os-release &&
     grep -qsx 83N6 /sys/class/dmi/id/product_name &&
     grep -qsx 0x1002 "$gpu/device/vendor" &&

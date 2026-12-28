@@ -14,7 +14,7 @@ class Attach(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name)
         for name, value in {
-            "etc/os-release": "ID=bazzite", "sys/class/dmi/id/product_name": "83N6",
+            "etc/nv-egpu-buddy/track": "stable", "etc/os-release": "ID=bazzite", "sys/class/dmi/id/product_name": "83N6",
             "sys/class/drm/card12/device/vendor": "0x1002",
             "sys/class/drm/card12/device/device": "0x7590",
             "sys/class/drm/card12/device/removable": "removable",
@@ -71,6 +71,7 @@ game_mode(){ [[ $gm = 1 ]]; }
 
     def test_wrong_route_or_unavailable_monitor(self):
         for name, value in [
+            ("etc/nv-egpu-buddy/track", "nv-gpu-buddy"),
             ("etc/os-release", "ID=steamos"), ("etc/os-release", "ID=cachyos"),
             ("sys/class/dmi/id/product_name", "other"),
             ("sys/class/drm/card12/device/removable", "fixed"),
