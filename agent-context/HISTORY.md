@@ -1,5 +1,7 @@
 # Coordination history
 
+2026-12-28T16:03:54+03:00 LAB-009. Two owner-operated Horizon cycles passed on 51c711b, profile C. First wake coincided with mouse movement. Second wake used the power button with keyboard and mouse untouched. Neither reported as spontaneous. Long sleep and touch remain pending. Ownership released.
+
 2026-12-28T14:17:09+03:00 LAB-009 idle sleep passed on 51c711b with profile C. Owner confirmed a button wake, normal operation and manual return to KDE. Next seek approval for a separate Horizon sleep cycle. Ownership released.
 
 2026-12-28T14:13:20+03:00 LAB-008. Owner confirmed normal colors on reconnect and a fully dark internal panel. LAB-018 did not recur in this cycle.

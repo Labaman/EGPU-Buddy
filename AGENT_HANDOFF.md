@@ -1,6 +1,8 @@
-# Labaman — handoff as of 2026-12-28T14:17:09+03:00
+# Labaman — handoff as of 2026-12-28T16:03:54+03:00
 
-2026-12-28T14:17:09+03:00 LAB-009 idle sleep passed on 51c711b with profile C. Owner confirmed a button wake, normal operation and manual return to KDE. Next seek approval for a separate Horizon sleep cycle. Ownership released.
+2026-12-28T16:03:54+03:00 LAB-009. Two owner-operated Horizon cycles passed on 51c711b, profile C. First wake coincided with mouse movement. Second wake used the power button with keyboard and mouse untouched. Neither reported as spontaneous. Long sleep and touch remain pending. Ownership released.
+
+2026-12-28T14:17:09+03:00 LAB-009 idle sleep passed on 51c711b with profile C. Owner confirmed a button wake, normal operation and manual return to KDE. The owner subsequently performed two Horizon cycles. Ownership released.
 
 2026-12-28T14:11:51+03:00 LAB-008 passed the idle Game Mode round trip on 51c711b, profile C. RX to Z1 and back to RX. Two PCI bridge power errors at physical disconnect. Owner confirmed normal colors on reconnect and a fully dark internal panel. LAB-018 did not recur in this cycle. Idle sleep subsequently tested. Ownership released.
 
