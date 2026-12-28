@@ -1,5 +1,9 @@
 # Labaman fork — Legion Go S
 
+2026-12-28T19:52:10+03:00 LAB-032. RX HDA status 0x08 and 0x28 both include FIFO error. Await approval for two targeted silent playback trials on D. No host changes. No root cause established. Ownership released.
+
+Bazzite 45.20261228 kernel 7.3.9-ogc1.1 include/sound/hda_register.h defines SD_INT_FIFO_ERR 0x08 and SD_STS_FIFO_READY 0x20. Two retained C windows (14:14 onward and 16:11 boot) have no matching messages. D boots logged 448/4 and 69/1 RX messages (0x28/0x08), with rate limiting. Unmatched routes and unequal durations preclude causal comparison. At 19:50 MSK KDE defaulted to internal speakers. RX DisplayPort sink hdmi-stereo suspended, PCM closed, audio function runtime suspended, GPU active. Earlier D reconnect used HiFi HDMI1. No RX DMA message between 19:45:53 and 19:51:49.
+
 2026-12-28T19:49:53+03:00 LAB-015 complete for the tested 83N6 and RX 9060 XT. Owner confirmed docked cold start. D remains active, C is the rollback baseline. BDM, both idle detach cycles, Horizon resume and cold start passed. LAB-032 remains open for audio comparison. No further power actions authorized. Ownership released.
 
 Bazzite Deck 45.20261228, kernel 7.3.9-ogc1.1, installed 51c711b. Shutdown service succeeded at 19:42:13 MSK, CEC released, no GPU users, hung-task guard unavailable. Next boot at 19:44:06 without intervening logged boots. RX path down/up at +1.562/20.659 s, amdgpu ready at +21.627 s. No later loss or GPU reset through initial inspection. Gamescope RX DP-7 1080p144 HDR with panel held Off. KWin RX, DP On and eDP disabled/Off. RX renderD129, APU renderD128, BAR0 16 GiB. Auto BOOTUP_DEFAULT, keeper inactive. Selfheal succeeded, six hashes and both kernel argument comparisons matched, translated IOMMU and EAC readiness 10/10. RX audio logged 70 DMA messages from 19:44:31 through 19:45:52 with rate limiting. No causal inference or default change.
