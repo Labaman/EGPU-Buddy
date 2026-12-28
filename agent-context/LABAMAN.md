@@ -1,5 +1,9 @@
 # Labaman fork — Legion Go S
 
+2026-12-28T14:11:51+03:00 LAB-008 passed the idle Game Mode round trip on 51c711b, profile C. RX to Z1 and back to RX. Two PCI bridge power errors at physical disconnect. Visual observations pending. Next seek approval for the LAB-009 sleep check. Ownership released.
+
+Bazzite Deck 45.20261228, 7.3.9-ogc1.1. At 14:09:48 MSK Gamescope selected RX 9060 XT on DP-7 1080p144. HDR at 14:09:54. Buddy detach invoked 14:10:03. At 14:10:04 Z1 Extreme on eDP-1 1920x1200 120 Hz, confirmed enabled and On. RX removed by 14:10:07. Physical disconnect 14:10:28 coincided with inaccessible D0 to D3hot transitions on PCI bridges 05:00.0 and 06:00.0. USB4 discovery 14:10:59, Link Up 14:11:01. RX DP-7 1080p144, eDP held Off and DROP_MASTER succeeded at 14:11:06. HDR and switch rc=0 at 14:11:12. Same six-second HDR delay on both starts. HDMI1 default. No kernel errors from rediscovery to 14:11:29. No GPU reset seen. Audio playback and visible HDR transition require user observation.
+
 2026-12-28T14:08:38+03:00 LAB-007 passed on 51c711b. One approved KDE cycle returned KWin from RX to Z1 and back to RX at 1080p144. Waydroid stopped. Next LAB-008 requires approval for Game Mode and detach. Ownership released.
 
 Bazzite Deck 45.20261228, 7.3.9-ogc1.1, profile C. Buddy desktop launcher started at 14:07:33 MSK. KWin on Z1 with eDP enabled and On at 14:07:40. Buddy logged removal at 14:07:42. Physical disconnect and Link Down at 14:07:46, USB4 discovery at 14:07:56, Plasma restart requested at 14:08:02. At 14:08:09 KWin reported RX 9060 XT. RX retained card0/renderD129. The APU render pin cleared. DP-7 enabled and On at 1920x1080 144 Hz, eDP disabled and Off. Default audio changed from internal speaker to RX HDMI1. Playback and subjective responsiveness require user observation. Recorder PID persisted. No GPU reset or kernel errors seen after reconnect through 14:08:16.

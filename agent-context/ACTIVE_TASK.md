@@ -1,4 +1,4 @@
-# Labaman — task ledger as of 2026-12-28T14:08:38+03:00
+# Labaman — task ledger as of 2026-12-28T14:11:51+03:00
 
 Each done state covers only the stated result. Owner approval covered local fixes and the listed completed tests. Earlier permissions are exhausted. See LAB-022 for the fork publication. No upstream submission or release. See LABAMAN.md for measurements and limitations and HISTORY.md for the timeline. Unclaimed tasks have no reserved files.
 
@@ -32,6 +32,7 @@ At LAB-010 the owner retained the upstream source with automatic updates disable
 Owner approved the cycle. On d9f51ee KWin confirmed RX → Z1 → RX with card renumbering. Repeated on profile C. No further actions authorized.
 
 ## LAB-008 — Game Mode Safe Detach | done | unclaimed | Bazzite AMD, 83N6
+2026-12-28T14:09:06+03:00. Owner requested a retest on 51c711b. Own ledger, history, evidence and handoff. Owner confirmed saved work and authorized Game Mode, Safe Detach and reconnect. 2026-12-28T14:11:51+03:00 Codex lab-140906. LAB-008 passed the idle Game Mode round trip on 51c711b, profile C. RX to Z1 and back to RX. Two PCI bridge power errors at physical disconnect. Visual observations pending. Next seek approval for the LAB-009 sleep check. Ownership released.
 
 Approved idle cycle on d9f51ee, then profile C. Gamescope switched to Z1 and back to RX. Track the visual artifact separately in LAB-018.
 
