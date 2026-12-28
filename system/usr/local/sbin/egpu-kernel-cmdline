@@ -66,12 +66,12 @@ bazzite_dma_policy(){
    [ "$(cat /etc/nv-egpu-buddy/track 2>/dev/null)" != nv-gpu-buddy ] &&
    command -v rpm-ostree >/dev/null 2>&1
 }
+respect_dma(){
+  if [[ " $1 " == *" iommu.passthrough=0 "* ]]; then
+    WANT=${WANT/ iommu=pt / }
+  fi
+}
 if bazzite_dma_policy; then
-  respect_dma(){
-    if [[ " $1 " == *" iommu.passthrough=0 "* ]]; then
-      WANT=${WANT/ iommu=pt / }
-    fi
-  }
   staged_want=$WANT
   case "$MODE" in
     --check|--pending|--diagnose) respect_dma "$(cat /proc/cmdline)" ;;
