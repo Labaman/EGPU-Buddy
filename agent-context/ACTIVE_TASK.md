@@ -1,4 +1,4 @@
-# Labaman — task ledger as of 2026-12-28T20:09:17+03:00
+# Labaman — task ledger as of 2026-12-28T20:15:39+03:00
 
 Each done state covers only the stated result. Owner approval covered local fixes and the listed completed tests. Earlier permissions are exhausted. See LAB-022 for the fork publication. No upstream submission or release. See LABAMAN.md for measurements and limitations and HISTORY.md for the timeline. Unclaimed tasks have no reserved files.
 
@@ -66,6 +66,7 @@ Installed 4d5ca40 with approval. After removing iommu=pt and rebooting, EAC read
 1b9381f integrated in 4529734. Approval covered installation and completed cycles. The original PID was confirmed for 76 minutes. By 01:48 MSK the PID had changed. Continuity to the end of the run remains unverified. Review completed above.
 
 ## LAB-032 — RX audio DMA messages in Gamescope and KDE | deferred | unclaimed | Bazzite AMD 83N6
+2026-12-28T20:14:02+03:00 Codex lab-201353. Own ledger, history, LABAMAN and handoff. LAB-032 read-only PCIe review. On this Navi 44 and kernel the SMU PCIe force callback returns success without applying the requested level. Do not treat C as a proven PCIe lock. Audio cause unresolved. No hardware writes or test authorization. Ownership released.
 2026-12-28T20:08:04+03:00 Codex lab-200752. Own ledger, history, LABAMAN and handoff. LAB-032 passive review only. Owner declined playback. RX FIFO messages recurred under light desktop load without detach. Compare matched monitor playback on C and D only if separately authorized. No system changes or pending actions. Ownership released.
 2026-12-28T19:50:55+03:00 Codex lab-195042. Own ledger, history, LABAMAN and handoff. LAB-032. RX HDA status 0x08 and 0x28 both include FIFO error. Await approval for two targeted silent playback trials on D. No host changes. No root cause established. Ownership released.
 2026-12-28T19:20:20+03:00 Codex lab-192006. Own ledger, history, LABAMAN and handoff. LAB-015 D owner confirmed normal monitor sound, no flashes during switching and a fully dark internal screen after reconnect. LAB-032 remains open. Recorder shows KDE by 19:18:34 MSK. RX audio DMA messages recurred at 19:19:31 through at least 19:20:08 in KDE (0x28 and 0x08). Kernel suppressed callbacks, so message counts are not event totals. Cause unknown. Next compare audio under matched conditions. No live actions approved. Ownership released.

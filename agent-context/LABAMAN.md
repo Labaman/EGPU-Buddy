@@ -1,5 +1,11 @@
 # Labaman fork — Legion Go S
 
+2026-12-28T20:15:39+03:00 LAB-032 read-only PCIe review. On this Navi 44 and kernel the SMU PCIe force callback returns success without applying the requested level. Do not treat C as a proven PCIe lock. Audio cause unresolved. No hardware writes or test authorization. Ownership released.
+
+Bazzite 7.3.9-ogc1.1, RX 9060 XT MP1 14.0.2. USB4 reports two 20 Gb/s lanes per direction. ASMedia downstream to AMD upstream reports 16 GT/s x4. AMD downstream to RX endpoint reports 32 GT/s x16, the value sampled by egpu-flight-recorder line 83. Neither measures tunnel throughput. DPM rows 1 and 2 have identical Gen4 x4 but different LCLK (616/1143 MHz). Linux [formatter](https://github.com/torvalds/linux/blob/v7.3/drivers/gpu/drm/amd/pm/swsmu/smu_cmn.c#L1456-L1494) compares generation and width only. Buddy logs the first star. The earlier C line naming level 1 cannot verify level 2.
+
+Linux [SMU callback](https://github.com/torvalds/linux/blob/v7.3/drivers/gpu/drm/amd/pm/swsmu/smu14/smu_v14_0_2_ppt.c#L1331-L1409) skips SMU_PCIE. Running and installed module build IDs match. Kernel BTF gives SMU_PCIE 15 and the installed callback falls through to zero return for 15. Manual DPM and workload profile changes remain separate. Do not extrapolate to other GPUs or kernels.
+
 2026-12-28T20:09:17+03:00 LAB-032 passive review only. Owner declined playback. RX FIFO messages recurred under light desktop load without detach. Compare matched monitor playback on C and D only if separately authorized. No system changes or pending actions. Ownership released.
 
 Bazzite AMD 51c711b D. Last early message at 19:45:52 MSK. At 19:50 internal speakers were default and RX PCM closed. Between 19:53:27 and 20:08:14 kernel logged 1603 RX 0x28 and 13 RX 0x08 lines with rate limiting. No concurrent Link Down, GPU reset, AER or matching user xrun log. Between 19:54 and 20:08 exclusive 247 KDE RX auto samples averaged 0.41% busy and 8.34 W. At 20:08:14 RX hdmi-stereo was default, PipeWire IDLE, PCM running and both PCI functions active. Route switch time unknown. Neither sustained GPU load nor reconnect is required. No isolated DPM, ASPM or runtime PM attribution.
