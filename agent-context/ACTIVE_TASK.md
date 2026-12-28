@@ -1,4 +1,4 @@
-# Labaman — task ledger as of 2026-12-28T14:06:16+03:00
+# Labaman — task ledger as of 2026-12-28T14:08:38+03:00
 
 Each done state covers only the stated result. Owner approval covered local fixes and the listed completed tests. Earlier permissions are exhausted. See LAB-022 for the fork publication. No upstream submission or release. See LABAMAN.md for measurements and limitations and HISTORY.md for the timeline. Unclaimed tasks have no reserved files.
 
@@ -27,6 +27,7 @@ bfaaff2 builds on LAB-004. State simulations and LAB-008/009. Verify touch input
 At LAB-010 the owner retained the upstream source with automatic updates disabled. Selfheal verified. A manual update can overwrite local changes. Revisit only if the owner decides to release the fork.
 
 ## LAB-007 — KDE Safe Detach | done | unclaimed | Bazzite AMD, 83N6
+2026-12-28T14:06:47+03:00. Owner requested a KDE retest after LAB-016. Own handoff, ledger, history and evidence. Owner confirmed saved work and approved Waydroid stop, Safe Detach and reconnect. RX DP-7 active. 2026-12-28T14:08:38+03:00 Codex lab-140647. LAB-007 passed on 51c711b. One approved KDE cycle returned KWin from RX to Z1 and back to RX at 1080p144. Waydroid stopped. Next LAB-008 requires approval for Game Mode and detach. Ownership released.
 
 Owner approved the cycle. On d9f51ee KWin confirmed RX → Z1 → RX with card renumbering. Repeated on profile C. No further actions authorized.
 

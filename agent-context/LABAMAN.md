@@ -1,5 +1,9 @@
 # Labaman fork — Legion Go S
 
+2026-12-28T14:08:38+03:00 LAB-007 passed on 51c711b. One approved KDE cycle returned KWin from RX to Z1 and back to RX at 1080p144. Waydroid stopped. Next LAB-008 requires approval for Game Mode and detach. Ownership released.
+
+Bazzite Deck 45.20261228, 7.3.9-ogc1.1, profile C. Buddy desktop launcher started at 14:07:33 MSK. KWin on Z1 with eDP enabled and On at 14:07:40. Buddy logged removal at 14:07:42. Physical disconnect and Link Down at 14:07:46, USB4 discovery at 14:07:56, Plasma restart requested at 14:08:02. At 14:08:09 KWin reported RX 9060 XT. RX retained card0/renderD129. The APU render pin cleared. DP-7 enabled and On at 1920x1080 144 Hz, eDP disabled and Off. Default audio changed from internal speaker to RX HDMI1. Playback and subjective responsiveness require user observation. Recorder PID persisted. No GPU reset or kernel errors seen after reconnect through 14:08:16.
+
 2026-12-28T14:06:16+03:00 LAB-016 verified on the owner-run Horizon Zero Dawn Remastered to KDE Wayland transition. The recorder kept its PID and continued RX sampling. Next seek approval for a KDE Safe Detach cycle on this revision. Ownership released.
 
 Bazzite Deck 45.20261228, kernel 7.3.9-ogc1.1, profile C, integration 51c711b with recorder a1f5e9b. Recorder started 13:09:44 MSK. One transient unknown iGPU label at 13:56:12 preceded the measured run. From 13:58:09 to 14:04:21 all 72 game samples included RX, thr and fpslimit. Steam stopped tracking the game by 14:04:23. At 14:04:25 and 14:04:29 Gamescope still had fpslimit with game=- and no thr. From 14:04:33 through 14:05:45 all 22 KDE samples showed RX and game=- with both fields absent. No /proc//environ errors since restart. Zero service restarts. KWin rendered on RX with DP enabled and eDP disabled. The absence of fields alone cannot establish every internal process lookup.
