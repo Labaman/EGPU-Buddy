@@ -1,5 +1,7 @@
 # Labaman fork — Legion Go S
 
+2026-12-28T19:20:35+03:00 LAB-015 D owner confirmed normal monitor sound, no flashes during switching and a fully dark internal screen after reconnect. LAB-032 remains open. Recorder shows KDE by 19:18:34 MSK. RX audio DMA messages recurred at 19:19:31 through at least 19:20:08 in KDE (0x28 and 0x08). Kernel suppressed callbacks, so message counts are not event totals. Cause unknown. Next compare audio under matched conditions. No live actions approved. Ownership released.
+
 2026-12-28T19:19:07+03:00 LAB-015 D Game Mode graphics round trip passed. LAB-032 tracks RX audio DMA bursts. Ask owner about sound and image. No further live actions approved. Ownership released.
 
 Bazzite AMD 51c711b, MSK. Idle RX DP-7 auto. Detach started 19:17:16. Gamescope Z1 eDP 1920x1200@120 at 19:17:17. RX removed 19:17:19. Link Down 19:17:40, Up 19:18:05. Gamescope RX DP-7 1080p144 and eDP Off 19:18:11. HDR enabled 19:18:17. Auto BOOTUP_DEFAULT, keeper inactive. HDMI1 default and running at 19:18:28. No GPU reset or timeout observed.
