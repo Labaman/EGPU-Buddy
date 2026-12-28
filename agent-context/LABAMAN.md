@@ -1,5 +1,9 @@
 # Labaman fork — Legion Go S
 
+2026-12-28T19:15:34+03:00 LAB-015 D passed one approved KDE Safe Detach and reconnect. Waydroid stopped. KWin RX to Z1 to RX verified. Approval consumed. Game Mode cycle requires separate approval. Ownership released.
+
+Bazzite AMD 51c711b, MSK. Generic detach started 19:14:26. Audio and RX removal completed by 19:14:38. KWin Z1 and eDP enabled/On at 19:14:41. Link Down 19:14:42, Up 19:15:05. RX initialized 19:15:06. Buddy skipped tuning and keeper at 19:15:09. KWin RX by 19:15:16, DP-7 1080p144 On, eDP disabled/Off, auto BOOTUP_DEFAULT, keeper inactive. No matching kernel GPU reset, timeout or AMDGPU fault.
+
 2026-12-28T19:13:17+03:00 LAB-015 D sustained BDM check passed. Same process for 2 h 51 min 32 s through 19:12:43 MSK. All 2982 RX samples auto. Game still running at inspection. Next seek approval for KDE Safe Detach after game exit. No host actions approved. Ownership released.
 
 Bazzite AMD 51c711b, game process 45889, 16:21:11 to 19:12:43. No matching kernel link loss, AER, GPU reset, ring timeout, AMD fault or suspend. Maximum recorder gap 4 s. RX cap 182 W throughout. Full D means 30.3% busy, 1748 MHz, 37.85 W, 46.41 C edge. Peaks 100%, 1854 MHz, 79 W and 50 C. First 76 minutes C/D from Dec 27/28: 1143/1319 readings, mean busy 22.69/29.93%, clocks 1738.08/1738.29 MHz, power 31.59/36.90 W, peak edge 50 C each. Remaining 1663 D readings averaged 30.6% busy and 38.61 W. Card-wide samples only. Scenes unmatched, no FPS or efficiency conclusion.
