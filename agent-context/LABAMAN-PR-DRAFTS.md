@@ -40,7 +40,7 @@ Run `python3 tests/test_bazzite_shutdown.py`. Eight cases passed, including unav
 
 After leaving a Steam game for KDE Wayland, a previous app ID and GPU selection can survive in the recorder loop. With no Gamescope PID, the limiter lookup reads `/proc//environ`. On the Bazzite AMD/Intel path, clear stale game state when the reaper is gone and skip the Gamescope limiter lookup in KDE. Preserve card telemetry and CPU sampling for a live desktop game.
 
-Run `python3 tests/test_bazzite_recorder.py`. Two of four fixtures reproduced problems on 0.7.322. All four pass with the patch. They cover idle KDE, a current desktop game, a Gamescope limiter and other installations. The errors were observed on a Bazzite AMD machine. The fix has only been exercised with simulated processes.
+Run `python3 tests/test_bazzite_recorder.py`. Two of four fixtures reproduced problems on 0.7.322. All four pass with the patch. They cover idle KDE, a current desktop game, a Gamescope limiter and other installations. On Bazzite 45 with an RX 9060 XT, the same recorder process followed Horizon Zero Dawn Remastered back to KDE. All 22 desktop samples retained RX telemetry and omitted game thread and limiter data. The journal showed no `/proc//environ` errors. The live desktop game case uses a fixture.
 
 **Release note** — Stop sampling an exited game and skip the missing Gamescope limiter in KDE Wayland (Bazzite AMD/Intel only, NVIDIA unchanged).
 

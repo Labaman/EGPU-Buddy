@@ -1,4 +1,4 @@
-# Labaman — task ledger as of 2026-12-28T13:10:21+03:00
+# Labaman — task ledger as of 2026-12-28T14:06:16+03:00
 
 Each done state covers only the stated result. Owner approval covered local fixes and the listed completed tests. Earlier permissions are exhausted. See LAB-022 for the fork publication. No upstream submission or release. See LABAMAN.md for measurements and limitations and HISTORY.md for the timeline. Unclaimed tasks have no reserved files.
 
@@ -63,8 +63,9 @@ Installed 4d5ca40 with approval. After removing iommu=pt and rebooting, EAC read
 The switch in 1b9381f passed simulation. After a decision on C, obtain approval for a separate D test with automatic DPM. No hardware run on D yet.
 
 ## LAB-016 — Missing Gamescope PID in the recorder | done | unclaimed | Bazzite KDE AMD
+2026-12-28T14:05:11+03:00. Owner completed the game cycle. 2026-12-28T14:06:16+03:00 Codex lab-140511. LAB-016 verified on the owner-run Horizon Zero Dawn Remastered to KDE Wayland transition. The recorder kept its PID and continued RX sampling. Next seek approval for a KDE Safe Detach cycle on this revision. Ownership released.
 
-2026-12-28T01:51:44+03:00. Local fix c06e5d7 and test isolation 5bdd601. Avoid reading /proc//environ or reusing an exited game's data on Bazzite KDE Wayland AMD/Intel installs. Two of four fixtures failed before the fix, then 4/4 passed. Not installed. Obtain separate approval for a live KDE check.
+2026-12-28T01:51:44+03:00. Local fix c06e5d7 and test isolation 5bdd601. Avoid reading /proc//environ or reusing an exited game's data on Bazzite KDE Wayland AMD/Intel installs. Two of four fixtures failed before the fix, then 4/4 passed. Installed during LAB-030. Desktop game coverage remains simulated.
 
 ## LAB-017 — Spontaneous wake while idle | deferred | unclaimed | Profile C, s2idle
 
