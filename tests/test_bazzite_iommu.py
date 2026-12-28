@@ -37,7 +37,7 @@ class KernelArgs(unittest.TestCase):
         (self.root / "cmdline").write_text(base + " " + running)
         (self.root / "config").write_text(base + " " + config)
         return subprocess.run(["bash", "helper", mode, "--dry-run"], cwd=self.root, text=True,
-                              env={"PATH": f"{self.root}:/usr/bin:/bin"}, capture_output=True)
+                              env={"bazzite_dma": "1", "PATH": f"{self.root}:/usr/bin:/bin"}, capture_output=True)
 
     def test_selfheal(self):
         for mode in ("--check", "--written", "--apply"):

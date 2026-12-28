@@ -58,19 +58,20 @@ written(){ local cfg
     cfg=$(cat "$(ls /efi/EFI/steamos/grub.cfg /boot/efi/EFI/steamos/grub.cfg /boot/grub/grub.cfg 2>/dev/null | head -1)" 2>/dev/null)
   else cfg=$(cat /etc/default/grub /etc/default/grub.d/*.cfg /boot/loader/entries/*.conf 2>/dev/null); fi
   for p in $WANT; do case "$cfg" in *"$p"*) ;; *) return 1;; esac; done; return 0; }
-bazzite_dma=0
 # Only the Bazzite AMD/Intel rpm-ostree path can opt out of iommu=pt.
 # Pending compares two different deployments. Keep their policies separate.
-if grep -qsiE '^(ID|NAME)="?bazzite' /etc/os-release &&
+bazzite_dma_policy(){
+  grep -qsiE '^(ID|NAME)="?bazzite' /etc/os-release &&
    [ "$(cat /etc/nv-egpu-buddy/gpu-vendor 2>/dev/null)" = amd ] &&
    [ "$(cat /etc/nv-egpu-buddy/track 2>/dev/null)" != nv-gpu-buddy ] &&
-   command -v rpm-ostree >/dev/null 2>&1; then
-  bazzite_dma=1
-  respect_dma(){
-    if [[ " $1 " == *" iommu.passthrough=0 "* ]]; then
-      WANT=${WANT/ iommu=pt / }
-    fi
-  }
+   command -v rpm-ostree >/dev/null 2>&1
+}
+respect_dma(){
+  if [[ " $1 " == *" iommu.passthrough=0 "* ]]; then
+    WANT=${WANT/ iommu=pt / }
+  fi
+}
+if bazzite_dma_policy; then
   staged_want=$WANT
   case "$MODE" in
     --check|--pending|--diagnose) respect_dma "$(cat /proc/cmdline)" ;;
@@ -139,7 +140,7 @@ edit(){ # $1 file, $2 sed script
   if cmp -s "$1" "$1.bak-egpu-buddy-$TS"; then rm -f "$1.bak-egpu-buddy-$TS"; echo "$1: no change (no matching line, or already up to date)"; return 1; fi
   echo "edited $1 (backup $1.bak-egpu-buddy-$TS)"; }
 if command -v rpm-ostree >/dev/null 2>&1; then                       # Bazzite / rpm-ostree images
-  if [ "$bazzite_dma" = 1 ]; then
+  if bazzite_dma_policy; then
     if ! cur=$(timeout 10 rpm-ostree kargs 2>/dev/null) || [ -z "$cur" ]; then
       echo "Cannot read rpm-ostree kernel arguments, refusing to guess the IOMMU policy" >&2
       exit 1
