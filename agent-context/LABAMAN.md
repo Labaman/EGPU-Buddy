@@ -1,5 +1,9 @@
 # Labaman fork — Legion Go S
 
+2026-12-28T19:30:48+03:00 LAB-015 D owner-run Horizon sleep passed. Owner confirmed button wake, normal gameplay and sound, then manual exit. LAB-032 remains open. Cold start pending explicit poweroff approval. Check previous shutdown, boot count, DPM, BAR, screens, Selfheal and EAC on return. Ownership released.
+
+Bazzite Deck 45.20261228, installed 51c711b. Kernel s2idle entry 19:24:52.908 and exit 19:26:22.600 MSK, 89.7 s including transitions, success 1 fail 0. Gamescope and Horizon PIDs persisted across resume. DP-7 Off and eDP On at 19:26:22, reversed by 19:26:24. RX stayed auto in samples. No logged link loss or GPU reset. RX audio DMA messages recurred. Steam stopped tracking Horizon at 19:27:27. At 19:30 KDE rendered on RX, DP-7 On, eDP Off, Waydroid stopped, shutdown service active, D config and six helper hashes matched.
+
 2026-12-28T19:20:35+03:00 LAB-015 D owner confirmed normal monitor sound, no flashes during switching and a fully dark internal screen after reconnect. LAB-032 remains open. Recorder shows KDE by 19:18:34 MSK. RX audio DMA messages recurred at 19:19:31 through at least 19:20:08 in KDE (0x28 and 0x08). Kernel suppressed callbacks, so message counts are not event totals. Cause unknown. Next compare audio under matched conditions. No live actions approved. Ownership released.
 
 2026-12-28T19:19:07+03:00 LAB-015 D Game Mode graphics round trip passed. LAB-032 tracks RX audio DMA bursts. Ask owner about sound and image. No further live actions approved. Ownership released.

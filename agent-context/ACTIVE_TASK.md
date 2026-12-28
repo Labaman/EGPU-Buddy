@@ -1,4 +1,4 @@
-# Labaman — task ledger as of 2026-12-28T19:20:35+03:00
+# Labaman — task ledger as of 2026-12-28T19:30:48+03:00
 
 Each done state covers only the stated result. Owner approval covered local fixes and the listed completed tests. Earlier permissions are exhausted. See LAB-022 for the fork publication. No upstream submission or release. See LABAMAN.md for measurements and limitations and HISTORY.md for the timeline. Unclaimed tasks have no reserved files.
 
@@ -71,6 +71,7 @@ Installed 4d5ca40 with approval. After removing iommu=pt and rebooting, EAC read
 2026-12-28T19:19:07+03:00 Three bursts on D, absent in retained C comparison windows. No causal attribution.
 
 ## LAB-015 — RX power management | waiting-tester | unclaimed | Profile D, 83N6 AMD
+2026-12-28T19:30:15+03:00 Codex lab-193001. Own ledger, history, LABAMAN and handoff. 2026-12-28T19:30:48+03:00 LAB-015 D owner-run Horizon sleep passed. Owner confirmed button wake, normal gameplay and sound, then manual exit. LAB-032 remains open. Cold start pending explicit poweroff approval. Check previous shutdown, boot count, DPM, BAR, screens, Selfheal and EAC on return. Ownership released.
 2026-12-28T19:16:34+03:00 Codex lab-191613. Own ledger, history, LABAMAN and handoff. Owner approved one Game Mode detach cycle. LAB-015 D Game Mode graphics round trip passed. LAB-032 tracks RX audio DMA bursts. Owner feedback recorded under LAB-032. No further live actions approved. Ownership released.
 2026-12-28T19:15:34+03:00 Codex lab-191516. Own ledger, history, LABAMAN and handoff. LAB-015 D passed one approved KDE Safe Detach and reconnect. Waydroid stopped. KWin RX to Z1 to RX verified. Approval consumed. Game Mode cycle requires separate approval. Ownership released.
 2026-12-28T19:12:58+03:00 Codex lab-191244. Own ledger, history, LABAMAN and handoff. LAB-015 D sustained BDM check passed. Same process for 2 h 51 min 32 s through 19:12:43 MSK. All 2982 RX samples auto. Game still running at inspection. Next seek approval for KDE Safe Detach after game exit. No host actions approved. Ownership released.
