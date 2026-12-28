@@ -109,7 +109,7 @@ python3(){ exit 99; }
 panel(){ echo "$1" >> "$HOME/calls"; }
 """
         body = self.redirect(script.replace("/usr/local/sbin/egpu-panel ", "panel "))
-        env = dict(PATH="/usr/bin:/bin", HOME=str(self.root), PID="452", EGPU_PANEL_FORCE="1",
+        env = dict(PATH="/usr/bin:/bin", HOME=str(self.root), PID="452", EGPU_PANEL_FORCE="1", legion_watch="1",
                    DMODE=str(self.root / "detach"), PENDING=str(self.root / "pending"))
         return subprocess.check_output(["bash", "-c", stub + body, "fixture", *args],
                                        env=env | values, text=True, timeout=4)
