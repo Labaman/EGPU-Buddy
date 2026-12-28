@@ -48,7 +48,7 @@ echo "$line"
 """
             result = subprocess.run(
                 ["bash", "--noprofile", "--norc", "-uc", script], cwd=root, text=True, capture_output=True, timeout=5,
-                env=dict(PATH="/usr/bin:/bin", pid="31" if game else "",
+                env=dict(bazzite_kde="1", PATH="/usr/bin:/bin", pid="31" if game else "",
                          mode="game" if gamescope else "desktop-wayland",
                          gs="33" if gamescope else "", gpu="nv" if nvidia else ""))
             self.assertEqual(result.returncode, 0, result.stderr)

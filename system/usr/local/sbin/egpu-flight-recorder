@@ -87,13 +87,14 @@ while :; do
     # + RX 6800 XT in CALX: 37 fps, frame time locked at 25.8-28.8 ms, GPU 20 % busy)
     # On Bazzite KDE, the previous Steam game may have exited with Gamescope.
     # Retain the card sample, but never attribute it to a stale reaper.
-    bazzite_kde=0
-    if [ "$mode" = desktop-wayland ] && [ -z "$gs" ] &&
+    bazzite_desktop_sample(){
+      [ "$mode" = desktop-wayland ] && [ -z "$gs" ] &&
        grep -qsiE '^(ID|NAME)="?bazzite' /etc/os-release &&
        [ "$(cat /etc/nv-egpu-buddy/gpu-vendor 2>/dev/null)" = amd ] &&
-       [ "$(cat /etc/nv-egpu-buddy/track 2>/dev/null)" != nv-gpu-buddy ]; then
-      bazzite_kde=1
-      if [ -z "$rp" ]; then on=; app=; fi
+       [ "$(cat /etc/nv-egpu-buddy/track 2>/dev/null)" != nv-gpu-buddy ]
+    }
+    if [ -z "$rp" ] && bazzite_desktop_sample; then
+      on=; app=
     fi
     if [ "${on:-}" = egpu ] && [ -n "${app:-}" ]; then
       _gp=$(grep -lsa "SteamAppId=$app" /proc/[0-9]*/environ 2>/dev/null | cut -d/ -f3 | tr '\n' ' ')
@@ -102,7 +103,7 @@ while :; do
       _top=$(printf '%s\n%s\n' "$_a" "--" "$_b" | awk -v el="$_el" '$1=="--"{s=1; next} !s{a[$1]=$2; next} ($1 in a){d=$2-a[$1]; if(d>m){m=d; t=$1}} END{if(t!="" && el>0) print t, int(m*1e9/el)}')
       [ -n "$_top" ] && line="$line thr=${_top#* }%($(cat /proc/*/task/"${_top%% *}"/comm 2>/dev/null | head -1 | tr -d ' '))"
       # (the limiter file is binary: a 32-bit number, 0 = no limit; reading it as text gave "ignored null byte" warnings)
-      if [ "$bazzite_kde" = 0 ]; then
+      if ! bazzite_desktop_sample; then
         _lf=$(tr '\0' '\n' < "/proc/$gs/environ" 2>/dev/null | sed -n 's/^GAMESCOPE_LIMITER_FILE=//p'); [ -r "$_lf" ] && line="$line fpslimit=$(od -An -tu4 -N4 "$_lf" 2>/dev/null | tr -d ' ')"
       fi
     fi
