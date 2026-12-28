@@ -1,4 +1,4 @@
-# Labaman — task ledger as of 2026-12-28T14:13:20+03:00
+# Labaman — task ledger as of 2026-12-28T14:17:09+03:00
 
 Each done state covers only the stated result. Owner approval covered local fixes and the listed completed tests. Earlier permissions are exhausted. See LAB-022 for the fork publication. No upstream submission or release. See LABAMAN.md for measurements and limitations and HISTORY.md for the timeline. Unclaimed tasks have no reserved files.
 
@@ -37,6 +37,7 @@ Owner approved the cycle. On d9f51ee KWin confirmed RX → Z1 → RX with card r
 Approved idle cycle on d9f51ee, then profile C. Gamescope switched to Z1 and back to RX. Track the visual artifact separately in LAB-018.
 
 ## LAB-009 — Suspend and cold start | deferred | unclaimed | Docked 83N6
+2026-12-28T14:13:42+03:00. Owner confirmed saved work and approved Game Mode and one short idle sleep with dock connected. Own handoff, ledger, history and evidence. 2026-12-28T14:17:09+03:00 Codex lab-141342. LAB-009 idle sleep passed on 51c711b with profile C. Owner confirmed a button wake, normal operation and manual return to KDE. Next seek approval for a separate Horizon sleep cycle. Ownership released.
 
 Approved short sleeps with Horizon and without a game, plus startup, were verified. LAB-011 and LAB-012 addressed separate failures. Long sleep and touch checks require fresh approval.
 

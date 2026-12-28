@@ -1,6 +1,8 @@
-# Labaman — handoff as of 2026-12-28T14:13:20+03:00
+# Labaman — handoff as of 2026-12-28T14:17:09+03:00
 
-2026-12-28T14:11:51+03:00 LAB-008 passed the idle Game Mode round trip on 51c711b, profile C. RX to Z1 and back to RX. Two PCI bridge power errors at physical disconnect. Owner confirmed normal colors on reconnect and a fully dark internal panel. LAB-018 did not recur in this cycle. Next seek approval for the LAB-009 sleep check. Ownership released.
+2026-12-28T14:17:09+03:00 LAB-009 idle sleep passed on 51c711b with profile C. Owner confirmed a button wake, normal operation and manual return to KDE. Next seek approval for a separate Horizon sleep cycle. Ownership released.
+
+2026-12-28T14:11:51+03:00 LAB-008 passed the idle Game Mode round trip on 51c711b, profile C. RX to Z1 and back to RX. Two PCI bridge power errors at physical disconnect. Owner confirmed normal colors on reconnect and a fully dark internal panel. LAB-018 did not recur in this cycle. Idle sleep subsequently tested. Ownership released.
 
 2026-12-28T14:08:38+03:00 LAB-007 passed on 51c711b. One approved KDE cycle returned KWin from RX to Z1 and back to RX at 1080p144. Waydroid stopped. LAB-008 subsequently completed. Ownership released.
 
