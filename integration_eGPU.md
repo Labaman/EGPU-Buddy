@@ -1,5 +1,50 @@
 # EGPU Buddy integration plan
 
+## Current priority — reproduce the working Legion configuration
+
+28 December 2026. This scope supersedes the earlier eight-topic submission plan for the Legion baseline. The original plan below remains historical. Target Bazzite Deck 45.20261228, 83N6, AG02 with RX 9060 XT. Upstream reference 0.7.322 at 4ae6d0d. Preserve NVIDIA paths. Keep the working installation on D with C available for rollback.
+
+| Candidate | Reason to retain | Scope |
+|---|---|---|
+| KWin ad84b77 | Recompute DRM routing after the session changes | KDE detach and return |
+| Gamescope 021711a | Select the connected external output and respect detach | Base for panel topic |
+| Panel ec7c706 | Fully disable eDP and release it on return to the APU | Apply above Gamescope |
+| Repeated attach b977a73 | Avoid restarting a correctly routed session on duplicate events | Resume with a running game |
+| Shutdown 1439385 | Prevent a recent marker alone from causing another poweroff | Regression protection, no real panic tested |
+| IOMMU 6944fb0 | Preserve explicit translated DMA for EACv2 | Compatibility requirement |
+
+These six topics are a conservative candidate. Individual necessity has not been demonstrated by removal tests. Keep installer and removal wiring for the hooks. Keep drm-utils installed on Bazzite for modetest. Its installer hint and the Flight Recorder fix are outside the functional set. No audio, telemetry, update-channel or additional kernel workaround belongs here.
+
+**Local reproduction only.** Apply the profile layer after core to reproduce [D](docs/LEGION-PROFILES.md) with distribution kernel policy and automatic RX tuning. Do not silently change upstream defaults. C also passed the main functional tests. Existing kernel arguments and the administrator-owned configuration must be checked separately. Applying source patches alone does not migrate them.
+
+**Rebuild and verify from the fork root** with Bash and the pinned local commits. The temporary index leaves the checkout untouched. The combined patch is a review artifact. Use separate topic branches for any future submissions.
+
+```bash
+set -eo pipefail
+tmp=$(mktemp -d)
+export GIT_INDEX_FILE="$tmp/index"
+git read-tree 6170121
+for rev in 55f62d8 a1f5e9b; do git diff --binary 4ae6d0d "$rev" |git apply -R --cached;done
+git diff --cached --check 4ae6d0d
+git diff --cached --binary 4ae6d0d > "$tmp/01-core.patch"
+git diff --binary 6170121 51c711b -- system tests docs/LEGION-PROFILES.md > "$tmp/02-local-profiles.patch"
+unset GIT_INDEX_FILE
+mkdir "$tmp/check"
+git archive 4ae6d0d|tar -x -C "$tmp/check"
+echo "$tmp"
+for patch in "$tmp"/*.patch; do
+git -C "$tmp/check" apply "$patch"
+(cd "$tmp/check"; python3 -B -m unittest discover -s tests 2>&1 |tail -4)
+done
+sha256sum "$tmp"/*.patch
+git diff --name-only 4ae6d0d 51c711b -- system packaging uninstall.sh |grep -v 'flight-recorder'|while read f; do git show "51c711b:$f"|cmp - "$tmp/check/$f";done
+echo verified
+```
+
+The reduced tree has only been tested offline. Compare future upstream changes against these behaviors first. Avoid repeating hardware tests unless a relevant runtime path changes or a regression appears.
+
+## Historical plan
+
 **28 December 2026 · LAB-027 · planning only · integration/legion-go-s**
 
 First align the fork with the upstream author's engineering and agent rules. Resume device testing only after the review and local verification are complete. This file belongs to the fork. Exclude it from every upstream PR.

@@ -1,6 +1,10 @@
-# Labaman — task ledger as of 2026-12-28T20:15:39+03:00
+# Labaman — task ledger as of 2026-12-28T20:27:20+03:00
 
 Each done state covers only the stated result. Owner approval covered local fixes and the listed completed tests. Earlier permissions are exhausted. See LAB-022 for the fork publication. No upstream submission or release. See LABAMAN.md for measurements and limitations and HISTORY.md for the timeline. Unclaimed tasks have no reserved files.
+
+## LAB-033 — Minimum Legion patch set | done | unclaimed | integration only
+
+2026-12-28T20:25:56+03:00 Owner prioritizes minimal upstream changes. Own integration_eGPU.md, ledger, history, LABAMAN and handoff. 2026-12-28T20:27:20+03:00 LAB-033 scoped the smallest candidate evaluated so far against 4ae6d0d. See integration_eGPU.md. Core passed 51 tests, core plus local profiles 56. Only full integration was hardware tested. No deployment, publication or further experiments authorized. Ownership released.
 
 ## LAB-001 — Recompute GPU routing on return to KDE | done | unclaimed | Bazzite AMD/Intel
 

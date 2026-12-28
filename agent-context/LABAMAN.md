@@ -1,5 +1,7 @@
 # Labaman fork — Legion Go S
 
+2026-12-28T20:27:20+03:00 LAB-033 scoped the smallest candidate evaluated so far against 4ae6d0d. See integration_eGPU.md. Core passed 51 tests, core plus local profiles 56. Only full integration was hardware tested. No deployment, publication or further experiments authorized. Ownership released.
+
 2026-12-28T20:15:39+03:00 LAB-032 read-only PCIe review. On this Navi 44 and kernel the SMU PCIe force callback returns success without applying the requested level. Do not treat C as a proven PCIe lock. Audio cause unresolved. No hardware writes or test authorization. Ownership released.
 
 Bazzite 7.3.9-ogc1.1, RX 9060 XT MP1 14.0.2. USB4 reports two 20 Gb/s lanes per direction. ASMedia downstream to AMD upstream reports 16 GT/s x4. AMD downstream to RX endpoint reports 32 GT/s x16, the value sampled by egpu-flight-recorder line 83. Neither measures tunnel throughput. DPM rows 1 and 2 have identical Gen4 x4 but different LCLK (616/1143 MHz). Linux [formatter](https://github.com/torvalds/linux/blob/v7.3/drivers/gpu/drm/amd/pm/swsmu/smu_cmn.c#L1456-L1494) compares generation and width only. Buddy logs the first star. The earlier C line naming level 1 cannot verify level 2.
