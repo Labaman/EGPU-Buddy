@@ -207,6 +207,28 @@ navi48_cmdline(){
     '/usr/local/sbin/egpu-kernel-cmdline --apply 2>&1 | sed "s/^/$(date "+%F %T") navi48-cmdline: /" >> /var/log/egpu-generic.log' >/dev/null 2>&1 || true; }
 session_on_card(){ local p; for p in $(pgrep -x 'gamescope(-wl)?') $(pgrep -U "$U" -x kwin_wayland); do
     ls -l "/proc/$p/fd" 2>/dev/null | grep -qE "/dev/dri/$1\$" && return 0; done; return 1; }
+# A dock present at login can already be driving Gamescope even though
+# no attach job moved the session. A DRM hotplug on wake is then redundant.
+already_on_bazzite_dock(){
+  local gpu=/sys/class/drm/$1 port=/sys/class/drm/$1-$2 pick pid
+  [ "$(cat /etc/nv-egpu-buddy/track 2>/dev/null)" != nv-gpu-buddy ] &&
+  grep -qsiE '^(ID|NAME)="?bazzite' /etc/os-release &&
+    grep -qsx 83N6 /sys/class/dmi/id/product_name &&
+    grep -qsx 0x1002 "$gpu/device/vendor" &&
+    grep -qsx 0x7590 "$gpu/device/device" &&
+    grep -qsx removable "$gpu/device/removable" || return 1
+  [[ $2 =~ ^(DP|HDMI-A)-[0-9]+$ ]] || return 1
+  pick=$(cat /var/lib/nvegpu/game-screen 2>/dev/null)
+  [[ -z $pick || $pick == "$2" ]] || return 1
+  pid=$(pgrep -n -U "$U" -x 'gamescope(-wl)?') || return 1
+  # A render node alone can just mean Mesa enumerated the GPU. Require
+  # the same process to hold the primary node and request this display.
+  grep -zqsxF 'VULKAN_ADAPTER=1002:7590' "/proc/$pid/environ" &&
+    grep -zqsE "^OUTPUT_CONNECTOR=$2(,|$)" "/proc/$pid/environ" &&
+    find "/proc/$pid/fd" -maxdepth 1 -lname "/dev/dri/$1" -print -quit 2>/dev/null | grep -q . &&
+    grep -qsx connected "$port/status" && grep -qsx enabled "$port/enabled" &&
+    grep -qsx On "$port/dpms"
+}
 # The NVIDIA path's dock bring-up (egpu-hotplug-mount.sh / egpu-boot-enumerate.sh), minus everything NVIDIA: authorize a
 # dock boltd left waiting, keep the tunnel ports awake, then plain rescans until the card is on the bus. NEVER the NVIDIA
 # path's last resort (de-authorize + re-authorize = a cable pull in software): that dropped a working RX 6800 XT mid-attach.
@@ -287,6 +309,11 @@ bringup|attach)
   log "$vendor eGPU $bdf ($card) link x$(cat /sys/bus/pci/devices/$bdf/current_link_width 2>/dev/null) output=${out:-none}"
   echo "$bdf" > $MARK; mkdir -p /var/lib/nvegpu; : > $SEEN
   [ -n "$out" ] || { log "no display on the eGPU: it stays available for rendering (DRI_PRIME), session untouched"; exit 0; }
+  if [ "$verb" = attach ] && [ "$manual" = 0 ] && [ -z "$force" ] &&
+     [ "$vendor" = amd ] && game_mode && already_on_bazzite_dock "$card" "$out"; then
+    log "Gamescope already on $card $out, skipping automatic session restart"
+    exit 0
+  fi
   if game_mode; then touch $MOVED; exec 9>&-
     # as on NVIDIA: sound follows the picture and the monitor is asked to wake (DDC/CI / CEC). A deferred switch (a game
     # is running) leaves no "moved" mark behind, or the later Attach would be skipped as already done.
