@@ -1,5 +1,11 @@
 # Labaman fork — Legion Go S
 
+2026-12-28T16:17:22+03:00 LAB-014 complete for the tested 83N6. Keep C as the rollback baseline. Boot, KDE and Gamescope Safe Detach, short sleep, Horizon resume and docked cold start worked without the five Buddy PCIe and Thunderbolt arguments. LAB-017 and LAB-018 remain separate. LAB-015 D staged with owner approval. Only amd_tuning changed to automatic, root:root 0644. Saved C and boot baseline in private egpu-lab015 state. rpm-ostree kargs unchanged. One approved docked reboot follows this checkpoint. Treat permission as consumed. Compare boot ID before proceeding. Check DPM, keeper, RX BAR, nodes, screens, Selfheal and EAC on return. No further power actions. Ownership released.
+
+On 2026-12-27 21:49:39 through 2026-12-28 01:47:57 MSK the two flight logs contain 3,580 samples, all RX manual, maximum gap 5 s. Only 76 minutes of BDM process continuity were verified. The PID changed by 01:48 and that boot is no longer retained in journald. The cause of the PID change remains unknown. No game FPS conclusion.
+
+Bazzite 45.20261228, kernel 7.3.9-ogc1.1, installed 51c711b. RX port Link Down/Up at +1.564/13.295 s and +1.577/15.590 s on consecutive boots. Compare boot enumeration separately from in-session link loss. C preflight confirmed removable 1002:7590, manual 3D_FULL_SCREEN, runtime power control on, iommu.passthrough=0. All five profile fixture tests passed. No NVIDIA hardware test or change to distribution defaults.
+
 2026-12-28T16:14:36+03:00 LAB-012 passed one docked cold start on profile C, Bazzite AMD 51c711b. No repeated poweroff. Early PCIe link loss recovered before Gamescope. No further power actions authorized. Long sleep and touch deferred. Ownership released.
 
 Bazzite Deck 45.20261228, 7.3.9-ogc1.1.fc45.x86_64, Buddy 0.7.322. Previous shutdown at 16:08:42 MSK released CEC and reported no GPU users. Hung-task sysctls unavailable, no guard marker found after boot. Next journal starts at 16:11:09 with no intervening boot. Guard service started at 16:11:22, 160 seconds after teardown. This cycle does not exercise recovery within 150 seconds or a real panic.

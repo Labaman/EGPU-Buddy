@@ -1,4 +1,4 @@
-# Labaman — task ledger as of 2026-12-28T16:14:36+03:00
+# Labaman — task ledger as of 2026-12-28T16:17:22+03:00
 
 Each done state covers only the stated result. Owner approval covered local fixes and the listed completed tests. Earlier permissions are exhausted. See LAB-022 for the fork publication. No upstream submission or release. See LABAMAN.md for measurements and limitations and HISTORY.md for the timeline. Unclaimed tasks have no reserved files.
 
@@ -60,13 +60,15 @@ Installed 97aaf51 with owner approval. Individual files were updated later. Rech
 
 Installed 4d5ca40 with approval. After removing iommu=pt and rebooting, EAC readiness was 10/10. This measures readiness only. Shared function isolation was tested with fixtures at 021f711.
 
-## LAB-014 — PCIe and Thunderbolt parameters | waiting-tester | unclaimed | Profile C, 83N6 AMD
+## LAB-014 — PCIe and Thunderbolt parameters | done | unclaimed | Profile C, 83N6 AMD
+2026-12-28T16:15:46+03:00 Codex lab-161546. Own ledger, history, LABAMAN and handoff. 2026-12-28T16:17:22+03:00 LAB-014 complete for the tested 83N6. Keep C as the rollback baseline. Boot, KDE and Gamescope Safe Detach, short sleep, Horizon resume and docked cold start worked without the five Buddy PCIe and Thunderbolt arguments. LAB-017 and LAB-018 remain separate. Ownership released.
 
-1b9381f integrated in 4529734. Approval covered installation and completed cycles. The original PID was confirmed for 76 minutes. By 01:48 MSK the PID had changed. Continuity to the end of the run remains unverified. Defer conclusions to a separate review. No new host actions.
+1b9381f integrated in 4529734. Approval covered installation and completed cycles. The original PID was confirmed for 76 minutes. By 01:48 MSK the PID had changed. Continuity to the end of the run remains unverified. Review completed above.
 
-## LAB-015 — RX power management | deferred | unclaimed | Profile D, 83N6 AMD
+## LAB-015 — RX power management | waiting-tester | unclaimed | Profile D, 83N6 AMD
+2026-12-28T16:15:46+03:00 Codex lab-161546. Own ledger, history, LABAMAN and handoff. 2026-12-28T16:17:22+03:00 LAB-015 D staged with owner approval. Only amd_tuning changed to automatic, root:root 0644. Saved C and boot baseline in private egpu-lab015 state. rpm-ostree kargs unchanged. One approved docked reboot follows this checkpoint. Treat permission as consumed. Compare boot ID before proceeding. Check DPM, keeper, RX BAR, nodes, screens, Selfheal and EAC on return. No further power actions. Ownership released.
 
-The switch in 1b9381f passed simulation. After a decision on C, obtain approval for a separate D test with automatic DPM. No hardware run on D yet.
+The switch in 1b9381f passed simulation. Verify the live DPM level after the next profile change.
 
 ## LAB-016 — Missing Gamescope PID in the recorder | done | unclaimed | Bazzite KDE AMD
 2026-12-28T14:05:11+03:00. Owner completed the game cycle. 2026-12-28T14:06:16+03:00 Codex lab-140511. LAB-016 verified on the owner-run Horizon Zero Dawn Remastered to KDE Wayland transition. The recorder kept its PID and continued RX sampling. Next seek approval for a KDE Safe Detach cycle on this revision. Ownership released.
