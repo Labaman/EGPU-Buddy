@@ -1,4 +1,4 @@
-# Labaman — task ledger as of 2026-12-28T16:03:54+03:00
+# Labaman — task ledger as of 2026-12-28T16:08:29+03:00
 
 Each done state covers only the stated result. Owner approval covered local fixes and the listed completed tests. Earlier permissions are exhausted. See LAB-022 for the fork publication. No upstream submission or release. See LABAMAN.md for measurements and limitations and HISTORY.md for the timeline. Unclaimed tasks have no reserved files.
 
@@ -50,7 +50,8 @@ Installed 97aaf51 with owner approval. Individual files were updated later. Rech
 
 6302a07. Verified that d9f51ee skipped the redundant restart on wake. Five tests. A physical reconnect still triggers a switch.
 
-## LAB-012 — Prevent repeated poweroff | done | unclaimed | Bazzite AMD/Intel
+## LAB-012 — Prevent repeated poweroff | waiting-tester | unclaimed | Bazzite AMD/Intel
+2026-12-28T16:07:43+03:00. Owner confirmed saved work and one docked poweroff. 2026-12-28T16:08:29+03:00 Codex lab-160743. LAB-012 pre-poweroff checkpoint. Owner authorized one docked poweroff after saving work. Treat authorization as consumed. Await manual cold start. Compare the private egpu-lab012-cold snapshot with the new boot, inspect previous shutdown, recovery guard, Selfheal, RX and panel. Long sleep and touch deferred by owner.
 
 1439385. Eight tests and one authorized power cycle after Safe Detach without a second poweroff. No real kernel panic was induced.
 

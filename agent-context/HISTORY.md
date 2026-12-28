@@ -1,5 +1,7 @@
 # Coordination history
 
+2026-12-28T16:08:29+03:00 LAB-012 pre-poweroff checkpoint. Owner authorized one docked poweroff after saving work. Treat authorization as consumed. Await manual cold start. Compare the private egpu-lab012-cold snapshot with the new boot, inspect previous shutdown, recovery guard, Selfheal, RX and panel. Long sleep and touch deferred by owner. Bazzite Deck 45.20261228, profile C, KDE on RX, DP-7 On, eDP Off, Waydroid stopped. Shutdown service active and three teardown hashes matched. Ownership released.
+
 2026-12-28T16:03:54+03:00 LAB-009. Two owner-operated Horizon cycles passed on 51c711b, profile C. First wake coincided with mouse movement. Second wake used the power button with keyboard and mouse untouched. Neither reported as spontaneous. Long sleep and touch remain pending. Ownership released.
 
 2026-12-28T14:17:09+03:00 LAB-009 idle sleep passed on 51c711b with profile C. Owner confirmed a button wake, normal operation and manual return to KDE. Next seek approval for a separate Horizon sleep cycle. Ownership released.
