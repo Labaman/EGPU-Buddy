@@ -1,5 +1,9 @@
 # Labaman fork — Legion Go S
 
+2026-12-28T16:24:05+03:00 LAB-015 D early BDM load. Owner launched the game, main PID 45889 observed through 16:23:47 MSK. RX stayed auto. Recheck PID, recorder and kernel after sustained play. No power actions approved. Ownership released.
+
+Bazzite AMD 51c711b, D. Live Waydroid gralloc and configured DRM bind point to RX renderD129, Mesa EGL, Radeon Vulkan, no_presentation true. First 120 s from approximate process start (16:21:11) versus C (Dec 27 21:49:36), recorder averages D/C from 35/30 samples: 22.8/15.5 percent busy, 27.7/22.2 W. Different loads. Separate 31 one-second RX readings 16:23:09–39 averaged 36.1 percent busy, 40.7 W, 3031 MiB VRAM. Peak edge/junction/memory 50/53/70 C. All auto, BOOTUP_DEFAULT observed afterward. No logged Link Down, GPU reset, ring timeout or matching AMD fault during the initial run. Card-wide metrics only. Scene, FPS and preset unverified.
+
 2026-12-28T16:20:04+03:00 LAB-015 D boot verified on 83N6. RX auto in Gamescope and KDE, keeper inactive, EAC readiness 10/10. Reboot approval consumed. Next compare owner-run BDM load with C. Detach and sleep on D pending separate approval. Ownership released.
 
 Bazzite Deck 45.20261228, 7.3.9-ogc1.1, installed 51c711b. Boot ID changed. Both live and persisted arguments matched C. Translated IOMMU, Selfheal success, RX BAR0 16 GiB, RX renderD129 and APU renderD128 unchanged this boot. RX path down/up at +1.562/11.570 s, driver initialized at +12.694 s. No later loss, GPU reset or ring timeout during initial inspection. Buddy skipped tuning at 16:18:08 MSK. All five Gamescope and 18 KDE RX samples through 16:19:30 showed auto. Gamescope DP-7 1080p144 HDR, panel held Off. KWin RX, DP-7 enabled/On and eDP disabled/Off. RX BOOTUP_DEFAULT, runtime control on. No load or efficiency conclusion.
