@@ -4,19 +4,19 @@ As of 28 December 2026, upstream master was at `4ae6d0d` (0.7.322). Keep these d
 
 ## Fix the modetest package hint on Bazzite
 
-`fix/bazzite-modetest` · `321a029` · first candidate
+`fix/bazzite-modetest` · `55f62d8` · first candidate
 
 On Bazzite 45, `rpm -qf /usr/bin/modetest` confirmed that `drm-utils` ships the tool. The installer suggests `libdrm`, and the progress window can hide the warning.
 
 **Release note** — Show how to install `drm-utils` and when to reboot if `modetest` is missing (Bazzite only, SteamOS and CachyOS unchanged).
 
-**Tests** — `bash tests/test_modetest_hint.sh` passed 40 simulated cases. Verified the Zenity dialog separately on Xvfb. No full installation run.
+**Tests** — `bash tests/test_modetest_hint.sh` passed 42 simulated cases including recorded and requested NV GPU Buddy modes. Verified the Zenity dialog separately on Xvfb. No full installation run.
 
 <!-- Attach modetest-bazzite.png here. -->
 
 ## Respect explicit translated DMA on Bazzite AMD and Intel installs
 
-`fix/bazzite-amd-iommu` · `021f711`
+`fix/bazzite-amd-iommu` · `6944fb0`
 
 Buddy can request `iommu=pt` on a deployment that explicitly requests `iommu.passthrough=0`. Check the running command line and the staged rpm-ostree configuration independently, including when Selfheal asks whether a reboot is pending. Skip adding the passthrough token for an explicitly translated deployment. Leave existing arguments in place. Fail the write if the configuration read fails or returns no data.
 
@@ -36,7 +36,7 @@ Run `python3 tests/test_bazzite_shutdown.py`. Eight cases passed, including unav
 
 ## Avoid stale Steam samples in the Bazzite KDE flight recorder
 
-`fix/bazzite-amd-recorder` · `5bdd601`
+`fix/bazzite-amd-recorder` · `a1f5e9b`
 
 After leaving a Steam game for KDE Wayland, a previous app ID and GPU selection can survive in the recorder loop. With no Gamescope PID, the limiter lookup reads `/proc//environ`. On the Bazzite AMD/Intel path, clear stale game state when the reaper is gone and skip the Gamescope limiter lookup in KDE. Preserve card telemetry and CPU sampling for a live desktop game.
 
@@ -58,19 +58,19 @@ Four of the original ten tests failed on 0.7.322. All eleven pass with the fix, 
 
 ## Select a removable GPU for stock Gamescope on Bazzite
 
-`fix/bazzite-amd-gamescope` · `f029d01`
+`fix/bazzite-amd-gamescope` · `021711a`
 
 The fix skips the NV GPU Buddy track even when an older AMD vendor file remains. Verified with a simulated installation.
 
 AMD/Intel installs skip the NVIDIA GBM build. Install a session hook independently of that component for steam and ogui-steam. Use a connected output on a single eligible removable GPU and respect explicit preferences outside Safe Detach. Keep user-owned client scripts intact.
 
-Run `python3 tests/test_bazzite_gamescope.py`. On Bazzite Deck 45 the integrated build selected RX 9060 XT via RADV and DP-1. NVIDIA setup and switching back to NVIDIA used the original generated hook in isolated installer fragments. One Game Mode Safe Detach and reconnect selected Z1 Extreme at 1920x1200 120 Hz, then RX 9060 XT at 1920x1080 144 Hz. No physical NVIDIA or Intel tests.
+Run `python3 tests/test_bazzite_gamescope.py`. Nine fixtures cover routing and session files, including a simulated vendor round trip. The AMD installer replaces managed hooks atomically. Custom hooks and symlinks stop installation or removal with a diagnostic. On Bazzite Deck 45 the integrated build selected RX 9060 XT via RADV and DP-1. NVIDIA setup and switching back to NVIDIA used the original generated hook in isolated installer fragments. One Game Mode Safe Detach and reconnect selected Z1 Extreme at 1920x1200 120 Hz, then RX 9060 XT at 1920x1080 144 Hz. No physical NVIDIA or Intel tests.
 
 **Release note** — Select a connected removable GPU for stock Gamescope (Bazzite AMD/Intel session installs only, NVIDIA unchanged).
 
 ## Keep the Legion Go S panel off while Gamescope drives the RX 9060 XT
 
-`fix/bazzite-legion-panel` · `2f9a100` · depends on `fix/bazzite-amd-gamescope`
+`fix/bazzite-legion-panel` · `ec7c706` · depends on `fix/bazzite-amd-gamescope`
 
 The fix skips the NV GPU Buddy track even when an older AMD vendor file remains. Verified with a simulated installation.
 
@@ -88,6 +88,6 @@ The fix skips the NV GPU Buddy track even when an older AMD vendor file remains.
 
 A dock can be present at login without a previous session move. On wake an automatic DRM attach then restarts Game Mode on the very display already in use. Skip that switch only for the verified active Bazzite AMD Legion Go S 83N6 + removable RX 9060 XT route. Preserve manual requests, forced switches and NVIDIA handling.
 
-Run `python3 tests/test_bazzite_attach.py`. Reproduced on the original code. The integrated build kept the same Gamescope process across one real suspend after removing the old empty move marker. A subsequent physical USB4 reconnect triggered the expected switch back from Z1 Extreme to RX 9060 XT in Game Mode. Gamescope and Horizon Zero Dawn Remastered retained their PIDs across a short sleep. This run did not independently verify the new attach guard, as the explicit skip log was absent. Five isolated attach tests passed. The latest change only isolates the test shell from startup files.
+Run `python3 tests/test_bazzite_attach.py`. Reproduced on the original code. The integrated build kept the same Gamescope process across one real suspend after removing the old empty move marker. A subsequent physical USB4 reconnect triggered the expected switch back from Z1 Extreme to RX 9060 XT in Game Mode. Gamescope and Horizon Zero Dawn Remastered retained their PIDs across a short sleep. This run did not independently verify the new attach guard, as the explicit skip log was absent. Five isolated attach tests passed. The latest fixture also checks the NV GPU Buddy track.
 
 **Release note** — Skip redundant automatic attach when Gamescope already drives the dock (Bazzite AMD on Legion Go S 83N6 with RX 9060 XT only, NVIDIA unchanged).

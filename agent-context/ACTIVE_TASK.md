@@ -1,4 +1,4 @@
-# Labaman — task ledger as of 2026-12-28T10:48:45+03:00
+# Labaman — task ledger as of 2026-12-28T13:04:54+03:00
 
 Each done state covers only the stated result. Owner approval covered local fixes and the listed completed tests. Earlier permissions are exhausted. See LAB-022 for the fork publication. No upstream submission or release. See LABAMAN.md for measurements and limitations and HISTORY.md for the timeline. Unclaimed tasks have no reserved files.
 
@@ -115,6 +115,10 @@ Owner requested English throughout the fork. Codex lab-20261228-015449-msk updat
 2026-12-28T11:08:28+03:00. Owner requested completion. 2026-12-28T11:13:19+03:00 Completed local scope review at ed39429 and b95ad30. Four regression fixes verified. See integration_eGPU.md for coverage. Files released.
 
 2026-12-28T10:49:57+03:00. Owner requested plan execution. 2026-12-28T10:51:55+03:00 Isolated and combined suites passed. Resume shared file review per integration_eGPU.md. Files released.
+
+## LAB-029 — Installer safety and scenario isolation | done | unclaimed | Bazzite topics
+
+2026-12-28T13:01:49+03:00. Owner requested local review corrections. 2026-12-28T13:04:54+03:00 Codex lab-130149. LAB-029 complete locally. Session hook protection, NV dialog exclusions and scoped DMA, recorder and panel checks passed on review/eight 6170121 and integration 51c711b. Next compare installed files and Selfheal with the candidate before approved device tests. Ownership released.
 
 ---
 

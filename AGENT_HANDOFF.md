@@ -1,8 +1,8 @@
-# Labaman — handoff as of 2026-12-28T11:13:19+03:00
+# Labaman — handoff as of 2026-12-28T13:04:54+03:00
 
-2026-12-28T11:13:19+03:00 LAB-028 complete. Four NV track guards and fixtures committed locally. All nine topic suites passed. See integration_eGPU.md for review/eight b95ad30 and integration ed39429. Local work awaits publication. Next LAB-016 device validation with fresh approval. Ownership released.
+LAB-029 complete locally. Session hook protection, NV dialog exclusions and scoped DMA, recorder and panel checks passed on review/eight 6170121 and integration 51c711b. Next compare installed files and Selfheal with the candidate before approved device tests. Ownership released.
 
-No outstanding claims. LAB-025 captured the dialog for the modetest PR. LAB-026 shortened the first draft. The updated draft and notes are local. Attach the PNG only when the owner authorizes submission. LAB-024. Published fix/bazzite-modetest at 321a029 and integration/legion-go-s at 8aeed9a to Labaman/EGPU-Buddy. Both remote tips matched. This follow-up records the push. No upstream PR or release. LAB-022 published all nine fix branches and integration/legion-go-s to Labaman/EGPU-Buddy. Remote tips verified before this documentation checkpoint. No upstream PR or release. The last verified master and upstream/master were 4ae6d0d. Check git status -sb, git worktree list and remote refs before resuming. Leave .codegraph/ untracked.
+The modetest screenshot is local. Check remote tips before publication. Leave .codegraph/ untracked.
 
 - LAB-019, LAB-020, LAB-021 and the local portion of LAB-016 are complete. Eight drafts are in agent-context/LABAMAN-PR-DRAFTS.md. Start with fix/bazzite-modetest. Claim new tasks before editing. Never submit the integration branch upstream.
 - The changes after 1d51760 have not been installed. Hardware evidence covers earlier revisions. No outstanding authorization for host changes, PRs, pushes, workflows or releases. Upstream agent sessions were not inspected.

@@ -112,3 +112,9 @@ All nine topic archives passed their applicable suites. The eight-fix build pass
 An isolated temporary home exercised real installer fragments for AMD, NVIDIA and AMD again, then the managed removal fragment. The personal client file survived. Selfheal delegates session installation to install.sh and selects the dedicated NV installer on its own track. This evidence covers extracted fragments and source inspection. Full system installation, physical vendor switching and hardware validation remain pending.
 
 Next resume section 4 with the recorder after confirming the candidate and session permissions. Keep profiles experimental. Review current upstream and PR metadata before submission.
+
+## LAB-029 local verification
+
+The current candidates supersede the LAB-028 snapshots. The five updated topic tips are in the PR drafts. Use 6170121 for eight fixes and 51c711b for integration. Respectively 55 and 60 Python tests passed, plus 42 installer cases each. Bash syntax, AST parsing and whitespace checks passed. The profile delta still covers four files outside coordination.
+
+Both recorded and requested NV modes skip the dialog. The Gamescope fixture runs the AMD, NVIDIA and AMD hook writers followed by removal in a temporary home. It also checks a personal helper, a symlink and a dangling link. The Bazzite AMD/Intel path refuses those entries. Move a conflicting helper outside the Buddy directory before retrying. Source checks replace inherited flags in the recorder, panel and DMA paths. These are isolated tests. Full installation, live Selfheal and physical hardware checks remain pending.
