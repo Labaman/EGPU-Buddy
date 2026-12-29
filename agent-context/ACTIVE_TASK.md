@@ -1,10 +1,16 @@
-# Labaman — task ledger as of 2026-12-30T01:57:24+03:00
+# Labaman — task ledger as of 2026-12-30T02:18:20+03:00
 
 2026-12-30T01:52:52+03:00 LAB-069 2be3b96 matches the installed helper and Selfheal on Legion. Both direct panel exit and LAB-064 B3 restored normal SDR. 96 tests, modetest hint, attach replay and diff checks passed. Owner requested publication to integration/legion-go-s. Verify origin after push. Next LAB-064 check requires separate permission for a fresh Game Mode session. Measure Horizon GPU engine activity separately from Gamescope on eDP. No release. Ownership released.
 
 2026-12-30T00:48:52+03:00 LAB-068 owner requested fork publication. Decky eb2171c and manual attach 51bb578 passed the recorded Legion checks. Rebuilt plugin, checked types, Python syntax, screen info and route replay. Next LAB-064 B3 requires separate approval. No release.
 
 Each done state covers only the stated result. Owner approval covered local fixes and the listed completed tests. Earlier permissions are exhausted. See LAB-022 for the fork publication. See LAB-038 for the first upstream PR. No release. See LABAMAN.md for measurements and limitations and HISTORY.md for the timeline. Unclaimed tasks have no reserved files.
+
+## LAB-070 — Review Gamescope attach after monitor return | done | unclaimed | Bazzite AMD
+
+2026-12-30T02:18:20+03:00 LAB-070 local review complete. Upstream fe1291d, open #16 67ca8ed and #17 02e7ed3 verified. Candidate local/attach70 b452605 touches only egpu-generic and its tests. Integration d1ef65a restores stock behavior for missing or wildcard routes. 37 standalone, 53 combined and 99 integration tests passed. See integration_eGPU.md for four expected scope differences in simulated launch selection. LAB-064 hardware coverage ends at 63331de. No install or push. Next recheck #17 before submitting the local Attach draft. Ownership released.
+
+2026-12-30T02:14:59+03:00 Owner requested fork review and local Attach PR preparation. Own local/attach70 and integration egpu-generic and test_bazzite_attach.py, integration ledger, handoff, history, plan and PR drafts. Verify independent diff and replay against both open PRs before handoff. No publication or live action.
 
 ## LAB-069 — Trace AMD color state across Game Mode exits | done | unclaimed | Bazzite AMD
 
@@ -56,7 +62,17 @@ Each done state covers only the stated result. Owner approval covered local fixe
 
 2026-12-30T00:23:35+03:00 Own ledger, history and handoff through evidence recording only.
 
-## LAB-064 — Verify combined AMD routing on Legion | waiting-user | unclaimed | Bazzite AMD
+## LAB-064 — Verify combined AMD routing on Legion | done | unclaimed | Bazzite AMD
+
+2026-12-30T02:13:47+03:00 LAB-064 closed on 63331de. The owner confirmed both Automatic and saved DP-1 runs. Steam appeared on the handheld before reconnecting DP, switched to the monitor automatically, and the panel backlight went fully dark. KDE colors were normal after both runs. Automatic restored. Next review the attach follow-up against PR #17. Local notes pending commit. Ownership released.
+
+2026-12-30T02:13:47+03:00 Codex return64 owns ledger, history, handoff and integration_eGPU.md through visual confirmation.
+
+2026-12-30T02:13:00+03:00 LAB-064 Both monitor return checks passed in logs on 63331de. Automatic Z1/eDP to RX/DP at 02:05:18 MSK. Saved DP-1 unavailable at 02:09:30, Gamescope PID 152809 selected Z1/eDP without losing the preference. At 02:10:56 PID 170231 selected RX/DP after reconnection with matching EDID. One restart each, both switches rc=0, eDP disabled and Off, default sink moved to RX HDMI. No audio playback test. Automatic restored, temporary selection archived under /var/lib/nvegpu/lab064-return.vcntirI2. KWin on RX at 1080p144 SDR. No further live actions approved. Local plan and notes pending commit. Next review the attach follow-up against #17. Ownership released. Await owner visual confirmation before final closure.
+
+2026-12-30T02:08:22+03:00 LAB-064 Owner approved two Game Mode cycles with DP unplugged at startup and temporary DP-1 preference. Integration 63331de. Automatic started Z1/eDP at 02:04:49 MSK. Monitor return triggered one switch to RX/DP at 02:05:18, panel disabled and Off, default sink RX HDMI, rc=0. Desktop returned. Saved DP-1 plus matching EDID with Buddy. Wait for physical DP removal before the second launch. Restore Automatic after return. 96 tests and attach replay passed. Updated integration_eGPU.md locally. No PR changes.
+
+2026-12-30T02:02:59+03:00 Owner requested completion of routing checks and follow-up review. Own ledger, history, handoff and integration_eGPU.md. Verify Automatic and saved DP return on 63331de subject to hardware approval. Compare topic branches with upstream before preparing PRs.
 
 2026-12-30T01:57:24+03:00 LAB-064 Horizon Zero Dawn Remastered (2561580) on the handheld display, Legion 83N6 and AG02 RX 9060 XT, Bazzite 45.20261228. Fork integration push verified at 5dcf725 including 2be3b96. Owner approved the session change and ran the game. Gamescope selected Z1 Extreme and eDP-1, DP Off. Horizon inherited VULKAN_ADAPTER=1002:15bf and opened both GPUs. Across 67 DRM fdinfo samples from 01:54:55 to 01:56:38 MSK the game's RX client accumulated 36.49 s gfx and 23.96 s compute. No gfx or compute activity reported on its Z1 client. Separate engine counters are not additive. This confirms RX rendering for this title and configuration only. No routing changes. Automatic restored, KWin on RX at 1080p144 SDR, eDP disabled and Off. Observer stopped. Local evidence egpu-lab069.VZG9ZUyp/renderer. Owner approved publishing this summary to the fork. Raw samples remain local. No further live tests approved. Ownership released.
 

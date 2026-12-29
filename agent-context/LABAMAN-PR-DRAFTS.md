@@ -95,7 +95,19 @@ The external helper exits if the panel becomes inactive. I have not verified tha
 
 **Release note** — Blank the unused screen in Game Mode and restore it on exit or detach (Bazzite AMD on Legion Go S 83N6 with RX 9060 XT only, other setups unchanged).
 
-## Avoid restarting a running Gamescope session on a redundant DRM attach
+## Skip redundant Gamescope switches on attach (Bazzite AMD)
+
+Local review only. Use `local/attach70` at `b452605` on `fe1291d`. Follow up after #17. Recheck the base before submitting. Omit this paragraph from the PR.
+
+Attach can restart Game Mode even when Steam is already on the selected screen. On my Legion Go S, pressing Attach with the handheld screen selected woke the external monitor briefly and interrupted Steam.
+
+Check the selected AMD adapter, Gamescope's DRM device and active connector before skipping a switch. Keep forced recovery available. After a switch, follow the verified external output for audio and monitor wake. Sessions without a concrete adapter and output keep the existing behavior.
+
+I tested automatic monitor return, saved DP, explicit handheld output and manual Attach on a Legion Go S with an AG02 and RX 9060 XT in an earlier integration build. The final fallback for missing or wildcard settings was tested with fixtures only. All 22 Attach tests passed. No NVIDIA or Intel hardware tests.
+
+**Release note** — Avoid restarting Game Mode on an already active output (Bazzite AMD only, NVIDIA unchanged).
+
+## Historical draft for b977a73, superseded by b452605
 
 `fix/bazzite-repeated-attach` · `b977a73`
 

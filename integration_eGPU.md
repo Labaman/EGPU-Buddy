@@ -1,6 +1,43 @@
 # EGPU Buddy integration plan
 
-## Integration 8812673 — 0.7.324
+## Routing review on 30 December 2026
+
+Integration `63331de` on Bazzite 45.20261228, Legion Go S 83N6, Z1 Extreme and AG02 RX 9060 XT. Upstream was `fe1291d` at review. PRs [#14](https://github.com/denver8989/EGPU-Buddy/pull/14) and [#15](https://github.com/denver8989/EGPU-Buddy/pull/15) merged. [#16](https://github.com/denver8989/EGPU-Buddy/pull/16) and [#17](https://github.com/denver8989/EGPU-Buddy/pull/17) were open. The older plans below describe earlier revisions.
+
+| Area | Evidence and next decision |
+| --- | --- |
+| KDE | Keep #16 separate. It checks the current KWin route before skipping logout on monitor return. |
+| Gamescope | #17 at `02e7ed3` already covers startup and a limited panel fallback. Keep its published scope. Review the fork's dynamic AMD adapter selection separately after upstream review. |
+| Attach | Use local candidate `b452605` after reviewing the landing of #17. Recheck the saved-output decision and manual recovery on the accepted base. The old `b977a73` topic predates these checks. Replay automatic, explicit panel, missing and returning DP, pending game, duplicate IDs and forced recovery. |
+| Display power and color | The panel and DP topic tips `ed7d659` and `67bdc6d` have identical trees. Use one lineage after the hook lands. Apply the tested color fix `2be3b96` once. Retain the tested hardware gates for DRM writes. |
+| Decky | Keep the shortcut change separate. It exposes existing actions. |
+| Other fixes | Review Flight Recorder, explicit DMA policy and shutdown independently. Keep local boot policy and coordination files out of upstream PRs. |
+
+The Gamescope startup hook and attach handler run at different times. The first selects a GPU at launch. The second decides whether to restart a running session. Keep the two decisions consistent with the same replay cases. Never source user session code in the privileged handler.
+
+### Attach candidate on upstream 0.7.324
+
+Local branch `local/attach70` starts at `fe1291d`. Its diff contains only `egpu-generic` and `tests/test_bazzite_attach.py`. Never merge the entire integration branch into an upstream topic. The seven-line guard from integration `d1ef65a` is already included. The installed version remains the build tested with `63331de`.
+
+The initial extraction failed five fixture cases. Without a concrete AMD adapter and connector, it could discard the move marker or skip stock audio and wake actions after restart. The revised path preserves those actions. A deferred switch also clears the marker and skips audio and wake.
+
+| Offline check | Result |
+| --- | --- |
+| Candidate on upstream | 37 tests passed including 22 Attach tests |
+| Candidate with #16 and #17 applied | 53 tests passed. Both PR heads also merge independently without conflicts |
+| Integration | 99 tests passed. Both simulated AMD pairs agreed on all 28 cases |
+
+The combined PR simulation matched integration on the Legion pair. On the second simulated pair, #17 left the panel adapter unspecified in four cases involving an unavailable monitor. The replay starts with an explicit simulated route for the running process, so matching attach actions do not establish the same launch behavior. Keep the narrower #17 fallback and broader fork logic distinct. Verify the merged hook before submission. No new hardware run or publication.
+
+### Monitor return on 63331de
+
+With USB4 attached and DP disconnected at launch, Gamescope selected Z1 Extreme and eDP-1 both in Automatic and with DP-1 saved. The saved preference survived the fallback. Reconnecting the monitor triggered one Gamescope restart per run on RX and DP-1. Buddy reported success both times. The panel was disabled and Off and the default audio sink moved from the speakers to the RX HDMI device. These checks cover routing without a game. Audio playback and a monitor that returns under a different port name were not tested.
+
+The owner confirmed both Automatic and saved DP-1 runs. Steam appeared on the handheld before reconnecting DP, switched to the monitor automatically, and the panel backlight went fully dark. KDE colors were normal after both runs.
+
+The separate explicit eDP-1 test kept Steam on the panel through DP reconnect. In that mode Horizon Zero Dawn Remastered used the RX graphics engine while Gamescope used Z1. This result is specific to the tested title and configuration.
+
+## Historical integration 8812673 — 0.7.324
 
 Upstream now includes PRs #14 and #15. Keep the NVIDIA monitor fallback from fe1291d. For Bazzite 83N6 with RX 9060 XT, topic 67ca8ed handles automatic monitor return in a running KDE session. See [LAB-048](agent-context/LABAMAN.md#lab-048) for evidence and pending checks. Keep this change separate from the Gamescope attach topic.
 
