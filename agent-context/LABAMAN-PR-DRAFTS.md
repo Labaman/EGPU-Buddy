@@ -69,13 +69,11 @@ On 0.7.323, four of eleven simulated cases failed before the fix. All eleven pas
 
 ## Select a removable GPU for stock Gamescope on Bazzite
 
-`fix/bazzite-amd-gamescope` · `021711a`
+`fix/bazzite-amd-gamescope` · `02e7ed3` → `denver8989:master` · `fe1291d`
 
-The fix skips the NV GPU Buddy track even when an older AMD vendor file remains. Verified with a simulated installation.
+On Bazzite, Game Mode can start on the wrong GPU or show a black handheld screen when the dock has no monitor. Install a stock Gamescope session hook for AMD/Intel installs that selects a connected removable GPU. On Legion Go S 83N6 with RX 9060 XT, select the Z1 Extreme for the panel when needed and preserve an absent monitor preference for the next launch. Safe Detach clears the selection.
 
-AMD/Intel installs skip the NVIDIA GBM build. Install a session hook independently of that component for steam and ogui-steam. Use a connected output on a single eligible removable GPU and respect explicit preferences outside Safe Detach. Keep user-owned client scripts intact.
-
-Run `python3 tests/test_bazzite_gamescope.py`. Nine fixtures cover routing and session files, including a simulated vendor round trip. The AMD installer replaces managed hooks atomically. Custom hooks and symlinks stop installation or removal with a diagnostic. On Bazzite Deck 45 the integrated build selected RX 9060 XT via RADV and DP-1. NVIDIA setup and switching back to NVIDIA used the original generated hook in isolated installer fragments. One Game Mode Safe Detach and reconnect selected Z1 Extreme at 1920x1200 120 Hz, then RX 9060 XT at 1920x1080 144 Hz. No physical NVIDIA or Intel tests.
+On my Legion Go S with AG02 and RX 9060 XT, earlier integration builds passed cold boot without DP, monitor return and Safe Detach with reconnect. The final saved-screen changes were tested with simulated devices only. All 28 Python tests passed on the merge with master, including 13 Gamescope tests. No physical NVIDIA or Intel tests.
 
 **Release note** — Select a connected removable GPU for stock Gamescope (Bazzite AMD/Intel session installs only, NVIDIA unchanged).
 

@@ -1,6 +1,10 @@
-# Labaman — task ledger as of 2026-12-29T18:10:49+03:00
+# Labaman — task ledger as of 2026-12-29T18:18:03+03:00
 
 Each done state covers only the stated result. Owner approval covered local fixes and the listed completed tests. Earlier permissions are exhausted. See LAB-022 for the fork publication. See LAB-038 for the first upstream PR. No release. See LABAMAN.md for measurements and limitations and HISTORY.md for the timeline. Unclaimed tasks have no reserved files.
+
+## LAB-054 — Combine Gamescope routing and panel fallback | done | unclaimed | Bazzite
+
+2026-12-29T18:16:17+03:00 Owner requested local combination of LAB-003 and LAB-051. Own session hook and Gamescope tests on topic and integration, ledger, HISTORY, PR drafts and handoff through isolated validation. Codex gm-54. 2026-12-29T18:18:03+03:00 LAB-054 combined LAB-003 and LAB-051 in 02e7ed3, integrated in b1aa317. Three new tests failed before the change. All 13 routing suite tests, 28 Python tests on the simulated merge with fe1291d, shell syntax and modetest checks, and 72 integration tests passed. Saved choices tested offline only. No installation or push. Ownership released.
 
 ## LAB-053 — Submit KDE monitor return PR | done | unclaimed | Bazzite 83N6 AMD
 

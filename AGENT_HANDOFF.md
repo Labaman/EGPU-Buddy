@@ -1,4 +1,6 @@
-# Labaman — handoff as of 2026-12-29T18:10:49+03:00
+# Labaman — handoff as of 2026-12-29T18:18:03+03:00
+
+2026-12-29T18:18:03+03:00 LAB-054 combined LAB-003 and LAB-051 in 02e7ed3, integrated in b1aa317. Three new tests failed before the change. All 13 routing suite tests, 28 Python tests on the simulated merge with fe1291d, shell syntax and modetest checks, and 72 integration tests passed. Saved choices tested offline only. No installation or push. Ownership released. The topic is one commit ahead of origin. Integration retains the separate backlight helper and untracked .codegraph/. Review the four-file diff before submission. Use gh CLI after approval.
 
 2026-12-29T18:10:49+03:00 LAB-053 published only fix/bazzite-kde-monitor-return at 67ca8ed. Verified https://github.com/denver8989/EGPU-Buddy/pull/16 open for review against master with two files. No system changes. Ownership released. For future approved submissions use gh pr create as Labaman. The connector returned 403 for upstream PR creation. Git HTTPS push worked with the command-scoped gh auth git-credential helper. Integration remains local. Next review Gamescope separately.
 
