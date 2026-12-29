@@ -1,4 +1,8 @@
-# Labaman — handoff as of 2026-12-29T11:21:29+03:00
+# Labaman — handoff as of 2026-12-29T11:57:42+03:00
+
+2026-12-29T11:57:42+03:00 LAB-047 paused after a confirmed unintended Buddy logout on monitor return in KDE. Owner reported Konsole blocked logout and no manual exit. Save work before any further display test. Next reproduce the redundant KDE attach offline. No runtime edits or installation. The temporary read-only display monitor expires around 12:19 MSK. No further live tests authorized.
+
+2026-12-29T11:22:53+03:00 LAB-045 submitted [PR #15](https://github.com/denver8989/EGPU-Buddy/pull/15) from Labaman:fix/bazzite-kwin-env at ad84b77 against master at e40f89e. Verified open for review, two files and exact draft body. No branch push or installation. Ownership released. No running jobs. Await review. No further submissions authorized.
 
 2026-12-29T11:21:29+03:00 LAB-042 and LAB-043 completed. Local, fork and upstream master matched e40f89e (0.7.323). PR #14 merged at 0382427. Integration c907d23 added version and documentation only. Offline tests passed. No installation, push or new PR. Ownership released. No running jobs. Next candidate is the existing KWin topic ad84b77. Recheck refs before submission. The installed baseline remains unchanged.
 

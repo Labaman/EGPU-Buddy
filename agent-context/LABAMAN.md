@@ -1,5 +1,17 @@
 # Labaman fork — Legion Go S
 
+## LAB-047
+
+2026-12-29T11:57:42+03:00 LAB-047 paused after a confirmed unintended Buddy logout on monitor return in KDE. Owner reported Konsole blocked logout and no manual exit. Save work before any further display test. Next reproduce the redundant KDE attach offline. No runtime edits or installation.
+
+29 December 2026 MSK, Bazzite 45, 7.3.9-ogc1.1, installed 0.7.322 with local changes, Legion 83N6 and AG02 RX 9060 XT. Sources were the temporary DRM/CRTC and KWin recorder, egpu-generic.log, the system journal and owner observations.
+
+- T1/T2. Panel flashed only as the monitor came back. DP-1 disconnected at the 11:52:10 sample and returned by 11:52:11. KWin already rendered on RX throughout. Automatic attach at 11:52:10 triggered a logged Plasma logout and org.kde.Shutdown at 11:52:11. KDE teardown began at 11:54:11 and a new KWin started at 11:54:14. Konsole exited with status 1. The specific reason for the delay is unverified.
+- T8/T9. DP-1 was still connected during KDE restart. From 11:54:15.791 to 11:55:20.447 the samples switched to the internal 1920x1200 panel and back to external 1080p144. RX remained the renderer. The second attach finished successfully with no recorded second logout. This does not establish startup behavior with DP already absent.
+- The installed attach script checks generic-session-moved before handling output. It creates that marker before logout. The extra redundant attach check applies to Gamescope only. A marker could explain the quiet second event. Its timestamp was inaccessible. Test the missing-marker KDE case separately from real GPU changes and manual attach.
+
+2026-12-29T11:22:53+03:00 LAB-045 submitted [PR #15](https://github.com/denver8989/EGPU-Buddy/pull/15) from Labaman:fix/bazzite-kwin-env at ad84b77 against master at e40f89e. Verified open for review, two files and exact draft body. No branch push or installation. Ownership released.
+
 ## LAB-042 and LAB-043
 
 2026-12-29T11:21:29+03:00 LAB-042 and LAB-043 completed. Local, fork and upstream master matched e40f89e (0.7.323). PR #14 merged at 0382427. Integration c907d23 added version and documentation only. Offline tests passed. No installation, push or new PR. Ownership released.
