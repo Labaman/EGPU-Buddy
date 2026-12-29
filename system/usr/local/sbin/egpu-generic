@@ -207,7 +207,7 @@ navi48_cmdline(){
     '/usr/local/sbin/egpu-kernel-cmdline --apply 2>&1 | sed "s/^/$(date "+%F %T") navi48-cmdline: /" >> /var/log/egpu-generic.log' >/dev/null 2>&1 || true; }
 session_on_card(){ local p; for p in $(pgrep -x 'gamescope(-wl)?') $(pgrep -U "$U" -x kwin_wayland); do
     ls -l "/proc/$p/fd" 2>/dev/null | grep -qE "/dev/dri/$1\$" && return 0; done; return 1; }
-# Resolve an automatic attach using the saved Gamescope preference. Never
+# Resolve an attach using the saved Gamescope preference. Never
 # source the user's session hook here: this worker runs as root.
 bazzite_attach_target(){
   local gpu=/sys/class/drm/$1 pick panel node device other
@@ -315,7 +315,17 @@ bringup|attach)
   # events land here too; treating those as stale would restart Game Mode in a loop)
   # (not while "Show Game Mode on the handheld screen" is picked: then the session is on the handheld GPU on purpose)
   if [ -e $MOVED ] && [ -n "$card" ] && [ $(( $(date +%s) - $(stat -c %Y $MOVED 2>/dev/null || date +%s) )) -gt 90 ] && ! session_on_card "$card" && [ "$(cat /var/lib/nvegpu/game-screen 2>/dev/null)" != "$PANEL" ]; then log "stale attach mark (the session is not on $card): attaching again"; rm -f $MOVED $MARK; fi
-  # a press of Attach always tries again unless the session really is on the card
+  # An open dock fd alone does not establish that the saved output is in use.
+  # Keep the automatic anti-loop marker, but allow a requested move or recovery.
+  if [[ $verb == attach && $vendor == amd && -n $card && -e $MOVED &&
+        ( $manual == 1 || -n $force ) && ! -e $PENDING ]] && game_mode &&
+     read -r target_card target_out adapter < <(bazzite_attach_target "$card" "$(egpu_connected_outputs "$card" | head -1)"); then
+    if [[ -z $force ]] && gamescope_on_target "$target_card" "$target_out" "$adapter"; then
+      log "Gamescope already on $target_card $target_out, skipping manual session restart"
+      exit 0
+    fi
+    rm -f "$MOVED"
+  fi
   [ "$manual" = 1 ] && [ -e $MOVED ] && ! session_on_card "$card" && rm -f $MOVED
   [ -e $MOVED ] && exit 0
   # A dock that keeps dropping off the bus (Legion Go 1 + Thunderbolt 3 enclosure, RX 6750 XT: "thunderbolt device
@@ -351,11 +361,12 @@ bringup|attach)
   echo "$bdf" > $MARK; mkdir -p /var/lib/nvegpu; : > $SEEN
   [ -n "$out" ] || { log "no display on the eGPU: it stays available for rendering (DRI_PRIME), session untouched"; exit 0; }
   target_card=
-  if [ "$verb" = attach ] && [ "$manual" = 0 ] && [ -z "$force" ] &&
-     [ "$vendor" = amd ] && game_mode &&
+  if [ "$verb" = attach ] && [ "$vendor" = amd ] && game_mode &&
      read -r target_card target_out adapter < <(bazzite_attach_target "$card" "$out"); then
-    if gamescope_on_target "$target_card" "$target_out" "$adapter"; then
-      log "Gamescope already on $target_card $target_out, skipping automatic session restart"
+    if [ -z "$force" ] && gamescope_on_target "$target_card" "$target_out" "$adapter"; then
+      kind=automatic
+      [ "$manual" = 1 ] && kind=manual
+      log "Gamescope already on $target_card $target_out, skipping $kind session restart"
       exit 0
     fi
   fi

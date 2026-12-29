@@ -33,7 +33,7 @@ class Attach(unittest.TestCase):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(value)
 
-    def decision(self, full=False, **overrides):
+    def decision(self, full=False, with_marker=False, **overrides):
         src = SOURCE.read_text()
         functions = src[src.index("session_on_card(){"):src.index("# The NVIDIA path's dock")]
         start = src.index('  [ -n "$out" ] || { log "no display on the eGPU')
@@ -44,9 +44,12 @@ class Attach(unittest.TestCase):
             body = functions + "\n" + src[start:end]
             body = body.replace("/usr/local/sbin/egpu-gamemode-switch", "switch_stub")
             body = body.replace("/usr/local/sbin/egpu-screen", "wake_stub")
+        if with_marker:
+            guard = src[src.index("  # An open dock fd"):src.index("  # A dock that keeps dropping")]
+            body = body.replace(functions, functions + guard, 1)
         body = re.sub(r"/(?:etc|proc|sys|var)/", lambda m: str(self.root) + m[0], body)
         env = dict(ROOT=str(self.root), PATH="/usr/bin:/bin", U="1000", card="card12", vendor="amd", verb="attach",
-                   manual="0", force="", out="DP-8", fake_pid="42", gm="1", MOVED=str(self.root / "moved"))
+                   manual="0", force="", PENDING=str(self.root / "pending"), out="DP-8", fake_pid="42", gm="1", MOVED=str(self.root / "moved"))
         stub = r"""
 set -u
 exec 8>&1
@@ -63,6 +66,7 @@ wake_stub(){ echo "$*" >&8; }
 log(){ :; }
 pgrep(){ echo "$fake_pid"; }
 game_mode(){ [[ $gm = 1 ]]; }
+egpu_connected_outputs(){ echo "$out"; }
 """
         return subprocess.check_output(["bash", "--noprofile", "--norc", "-c", stub + body], env=env | overrides,
                                        text=True, timeout=5).strip()
@@ -88,7 +92,8 @@ game_mode(){ [[ $gm = 1 ]]; }
             self.panel(pick)
             self.assertEqual(self.decision(), "")
             self.assertFalse((self.root / "moved").exists())
-            for override in [dict(manual="1"), dict(force="--force"), dict(verb="bringup")]:
+            self.assertEqual(self.decision(manual="1", full=True), "")
+            for override in [dict(manual="1", force="--force"), dict(force="--force"), dict(verb="bringup")]:
                 self.assertEqual(self.decision(**override), "switch")
         self.write("sys/class/drm/card12-DP-9/status", "connected")
         self.assertEqual(self.decision(), "switch")
@@ -182,8 +187,45 @@ game_mode(){ [[ $gm = 1 ]]; }
         self.assertEqual(self.decision(), "switch")
 
     def test_manual_and_force(self):
-        for changes in [dict(manual="1"), dict(force="--force"), dict(verb="bringup")]:
+        self.assertEqual(self.decision(manual="1", full=True), "")
+        for changes in [dict(manual="1", force="--force"), dict(force="--force"), dict(verb="bringup")]:
             self.assertEqual(self.decision(**changes), "switch")
+
+    def test_manual_panel_force_restarts_without_external_side_effects(self):
+        self.panel()
+        self.assertEqual(self.decision(manual="1", force="--force", full=True), "restart")
+
+    def test_manual_change_follows_only_verified_target(self):
+        self.panel("DP-8")
+        self.write("sys/class/drm/card12-DP-1/status", "connected")
+        self.assertEqual(self.decision(manual="1", full=True, out="DP-1"), "restart")
+        self.assertEqual(self.decision(manual="1", full=True, out="DP-1", after="DP-8"),
+                         "restart\naudio follow\nwake DP-8")
+        self.assertEqual(self.decision(manual="1", full=True, out="DP-1"), "")
+
+    def test_manual_with_move_marker(self):
+        self.panel()
+        moved = self.root / "moved"
+        moved.touch()
+        self.assertEqual(self.decision(with_marker=True, full=True, manual="1"), "")
+        self.assertTrue(moved.exists())
+        self.assertEqual(self.decision(with_marker=True, full=True, manual="1", force="--force"), "restart")
+        # Mesa can open the dock before the session actually moves to it.
+        (self.root / "proc/42/fd/14").symlink_to("/dev/dri/card12")
+        self.write("var/lib/nvegpu/game-screen", "DP-8")
+        self.assertEqual(self.decision(with_marker=True, full=True), "")
+        self.assertEqual(self.decision(with_marker=True, full=True, manual="1", after="DP-8"),
+                         "restart\naudio follow\nwake DP-8")
+        self.assertEqual(self.decision(with_marker=True, full=True, manual="1"), "")
+        self.assertEqual(self.decision(with_marker=True, full=True, manual="1", force="--force"),
+                         "restart\naudio follow\nwake DP-8")
+
+    def test_manual_outside_scope(self):
+        self.panel()
+        self.assertEqual(self.decision(manual="1", gm="0"), "desktop")
+        self.assertEqual(self.decision(manual="1", vendor="intel"), "switch")
+        self.write("etc/os-release", "ID=steamos")
+        self.assertEqual(self.decision(manual="1"), "switch")
 
     def test_scope_and_output(self):
         for changes in [dict(vendor="intel"), dict(vendor="nvidia"), dict(fake_pid="43"), dict(out="DP-1")]:
