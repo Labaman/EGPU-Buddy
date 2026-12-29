@@ -1,4 +1,6 @@
-# Labaman — handoff as of 2026-12-29T11:12:51+03:00
+# Labaman — handoff as of 2026-12-29T11:21:29+03:00
+
+2026-12-29T11:21:29+03:00 LAB-042 and LAB-043 completed. Local, fork and upstream master matched e40f89e (0.7.323). PR #14 merged at 0382427. Integration c907d23 added version and documentation only. Offline tests passed. No installation, push or new PR. Ownership released. No running jobs. Next candidate is the existing KWin topic ad84b77. Recheck refs before submission. The installed baseline remains unchanged.
 
 2026-12-29T11:12:51+03:00 LAB-041 adopted local/legion-base 7a01921 in integration commit c6c2035. Keep all eight fixes including Flight Recorder. Retired the profile switches. Offline validation only. No installation or publication. Ownership released. No running jobs. Next review installation, update, Selfheal and removal offline. Keep the installed configuration and both historical worktrees intact.
 

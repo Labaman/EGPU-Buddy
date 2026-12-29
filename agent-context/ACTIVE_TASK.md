@@ -1,6 +1,14 @@
-# Labaman — task ledger as of 2026-12-29T11:12:51+03:00
+# Labaman — task ledger as of 2026-12-29T11:21:29+03:00
 
 Each done state covers only the stated result. Owner approval covered local fixes and the listed completed tests. Earlier permissions are exhausted. See LAB-022 for the fork publication. See LAB-038 for the first upstream PR. No release. See LABAMAN.md for measurements and limitations and HISTORY.md for the timeline. Unclaimed tasks have no reserved files.
+
+## LAB-042 — Sync master after PR #14 | done | unclaimed | local refs
+
+2026-12-29T11:20:40+03:00 Owner synced the fork. Codex sync-291042 verified all three tips at e40f89e. Local master advanced by fast-forward. Ownership released.
+
+## LAB-043 — Integrate upstream 0.7.323 | done | unclaimed | integration only
+
+2026-12-29T11:20:40+03:00 Own integration merge of upstream credits, README, VERSION and release notes, ledger, handoff, HISTORY, LABAMAN, LABAMAN-PR-DRAFTS and integration_eGPU.md. Codex sync-291042. 2026-12-29T11:21:29+03:00 LAB-042 and LAB-043 completed. Local, fork and upstream master matched e40f89e (0.7.323). PR #14 merged at 0382427. Integration c907d23 added version and documentation only. Offline tests passed. No installation, push or new PR. Ownership released.
 
 ## LAB-041 — Adopt the eight fixes and local boot policy | done | unclaimed | Bazzite Legion integration
 

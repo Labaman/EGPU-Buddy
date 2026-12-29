@@ -1,5 +1,11 @@
 # Labaman fork — Legion Go S
 
+## LAB-042 and LAB-043
+
+2026-12-29T11:21:29+03:00 LAB-042 and LAB-043 completed. Local, fork and upstream master matched e40f89e (0.7.323). PR #14 merged at 0382427. Integration c907d23 added version and documentation only. Offline tests passed. No installation, push or new PR. Ownership released.
+
+All 61 integration tests and the modetest shell suite passed. In an isolated e40f89e archive the KWin suite from ad84b77 failed four of eleven tests (AMD reattach, dock removal, Intel host reattach and dock renumbering). All eleven passed after applying only the topic helper. The remote topic matches ad84b77. The PR diff has two files. No hardware run on 0.7.323.
+
 ## LAB-041
 
 2026-12-29T11:12:51+03:00 LAB-041 adopted local/legion-base 7a01921 in integration commit c6c2035. Keep all eight fixes including Flight Recorder. Retired the profile switches. Offline validation only. No installation or publication. Ownership released.

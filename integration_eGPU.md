@@ -1,5 +1,9 @@
 # EGPU Buddy integration plan
 
+## Upstream sync — 29 December 2026
+
+Integration c907d23 includes upstream 0.7.323 at e40f89e. The installer hint is now upstream via [PR #14](https://github.com/denver8989/EGPU-Buddy/pull/14). The eight fixes remain in the build. Seven are still separate upstream candidates. KWin is next. Runtime and tests match 7a01921.
+
 ## Current integration — 29 December 2026
 
 LAB-041 selected `local/legion-base` (7a01921). Integration c6c2035 has the same

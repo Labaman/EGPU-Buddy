@@ -1,10 +1,10 @@
 # Local EGPU Buddy PR drafts
 
-As of 28 December 2026, upstream master was at `4ae6d0d` (0.7.322). Keep these drafts on the integration branch. Recheck the base, diff and owner approval before submission. Submit each change from its topic branch. Omit the branch and revision metadata from the PR body. No releases have been built.
+As of 29 December 2026, upstream master was at `e40f89e` (0.7.323). Keep these drafts on the integration branch. Recheck the base, diff and owner approval before submission. Submit each change from its topic branch. Omit the branch and revision metadata from the PR body. No releases have been built.
 
 ## Fix the modetest package hint on Bazzite
 
-`Labaman:fix/bazzite-modetest` · `55f62d8` → `denver8989:master` · `4ae6d0d` · [submitted as PR #14](https://github.com/denver8989/EGPU-Buddy/pull/14) on 29 December 2026
+`Labaman:fix/bazzite-modetest` · `55f62d8` → `denver8989:master` · `4ae6d0d` · [merged as PR #14](https://github.com/denver8989/EGPU-Buddy/pull/14) on 29 December 2026
 
 Fixes #13
 
@@ -49,13 +49,11 @@ Run `python3 tests/test_bazzite_recorder.py`. Two of four fixtures reproduced pr
 
 ## Recompute KWin routing after Safe Detach on Bazzite
 
-`fix/bazzite-kwin-env` · `ad84b77`
+`Labaman:fix/bazzite-kwin-env` · `ad84b77` → `denver8989:master` · `e40f89e`
 
-The fix skips the NV GPU Buddy track even when an older AMD vendor file remains. Verified with a simulated installation.
+After Safe Detach, KWin can inherit the internal GPU render node when the eGPU reconnects. On Bazzite AMD/Intel installs, clear only routing values matching the previous generated file before recomputing them. An identical manual override is indistinguishable from an inherited value.
 
-The pre-start generator can inherit its previous EnvironmentFile. On AMD reattach this pairs an external-first DRM list with an internal render pin. Clear only matching previous pins before recomputing routing on Bazzite AMD/Intel installs. A manual override identical to the last output cannot be distinguished from inherited state.
-
-Four of the original ten tests failed on 0.7.322. All eleven pass with the fix, including a simulated NVIDIA cycle. Run `python3 tests/test_bazzite_kwin.py`. Verified one KDE cycle on Bazzite Deck 45 with Legion Go S and RX 9060 XT. KWin reported RX on card1, Z1 Extreme after Safe Detach, then RX on card0 after physical USB4 reconnect. The internal KWIN_RENDER_NODES pin cleared and external 1080p144 returned. The previous workaround was absent.
+On 0.7.323, four of eleven simulated cases failed before the fix. All eleven passed with it, including NVIDIA coverage. Earlier hardware testing on Bazzite Deck 45 with a Legion Go S and RX 9060 XT confirmed KWin switched from RX to the integrated GPU and back to RX after USB4 reconnect, even when the card number changed. External 1080p at 144 Hz returned.
 
 **Release note** — Recompute KWin routing after Safe Detach (Bazzite AMD/Intel installs only, NVIDIA unchanged).
 
