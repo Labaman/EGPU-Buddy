@@ -15,7 +15,7 @@ _egpu_bz_generic() {
     failures=$(timeout 1 wc -l /tmp/chimeraos-short-session-tracker 2>/dev/null) || return 0
     [[ $failures =~ ^[[:space:]]*[0-3][[:space:]] ]] || return 0
   fi
-  local panel_card="" docks=0 rx_present=0
+  local panel_card="" docks=0 amd_dock="" panel_id=""
   for port in /sys/class/drm/card[0-9]*-eDP-*; do
     [[ -r $port/status && $(<"$port/status") == connected ]] || continue
     [[ -z $panel ]] || return 0
@@ -35,7 +35,7 @@ _egpu_bz_generic() {
     [[ $vendor == 0x1002 || $vendor == 0x8086 ]] || continue
     [[ $device =~ ^0x[[:xdigit:]]{4}$ ]] || continue
     docks=$((docks + 1))
-    if [[ $vendor == 0x1002 && $device == 0x7590 ]]; then rx_present=1; fi
+    if [[ $vendor == 0x1002 ]]; then amd_dock=$device; fi
     for port in "$card"-DP-* "$card"-HDMI-A-*; do
       [[ -r $port/status && $(<"$port/status") == connected ]] || continue
       name=${port#"$card"-}
@@ -47,13 +47,30 @@ _egpu_bz_generic() {
       break
     done
   done
+  # Only pin a unique AMD PCI ID. Include non-removable cards and cards
+  # without a connected monitor when checking for duplicate adapters.
+  if [[ $adapter == 1002:* || ( -z $adapter && -n $amd_dock ) ]]; then
+    [[ $docks == 1 ]] || return 0
+    local -A ids=()
+    for card in /sys/class/drm/card[0-9]*; do
+      [[ ${card##*/} =~ ^card[0-9]+$ ]] || continue
+      [[ -r $card/device/vendor ]] || return 0
+      [[ $(<"$card/device/vendor") == 0x1002 ]] || continue
+      [[ -r $card/device/device ]] || return 0
+      device=$(<"$card/device/device")
+      [[ $device =~ ^0x[0-9a-f]{4}$ ]] || return 0
+      ids[$device]=$((${ids[$device]:-0} + 1))
+    done
+    [[ ${ids[$amd_dock]:-0} == 1 ]] || return 0
+  fi
   if [[ -z $adapter ]]; then
-    # Gamescope can otherwise select a headless RX and create a virtual screen.
-    if [[ $docks == 1 && $rx_present == 1 ]] &&
-       grep -qsx 83N6 /sys/class/dmi/id/product_name &&
+    # A headless dock can otherwise leave Gamescope on a virtual display.
+    if [[ -n $amd_dock && -r $panel_card/device/device ]] &&
        grep -qsx 0x1002 "$panel_card/device/vendor" &&
-       grep -qsx 0x15bf "$panel_card/device/device" &&
        [[ -r /dev/dri/${panel_card##*/} && -w /dev/dri/${panel_card##*/} ]]; then
+      panel_id=$(<"$panel_card/device/device")
+      [[ $panel_id =~ ^0x[0-9a-f]{4}$ && $panel_id != "$amd_dock" &&
+         ${ids[$panel_id]:-0} == 1 ]] || return 0
       # Keep a saved output on another GPU available to the stock session.
       # If the saved monitor is absent, use the panel for this launch only.
       if [[ -n $pick && $pick != "$panel" ]]; then
@@ -62,11 +79,12 @@ _egpu_bz_generic() {
           [[ -r $port/status && $(<"$port/status") == connected ]] && return 0
         done
       fi
-      VULKAN_ADAPTER=1002:15bf
+      VULKAN_ADAPTER=1002:${panel_id#0x}
       OUTPUT_CONNECTOR=$panel
       # Only explicit handheld play can leave a stale desktop on a connected RX.
       local dp_helper=/usr/local/sbin/egpu-crtc-off.py
-      if [[ $pick == "$panel" && ${INVOCATION_ID:-} =~ ^[a-f0-9]{32}$ ]] &&
+      if [[ $amd_dock == 0x7590 && $panel_id == 0x15bf && $pick == "$panel" && ${INVOCATION_ID:-} =~ ^[a-f0-9]{32}$ ]] &&
+         grep -qsx 83N6 /sys/class/dmi/id/product_name &&
          [[ -x /usr/bin/systemd-run ]] &&
          grep -qs -- 'EGPU_GAMESCOPE_INVOCATION' "$dp_helper"; then
         # Gamescope's KillMode=mixed can kill children before they restore DP.

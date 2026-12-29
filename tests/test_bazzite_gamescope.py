@@ -23,6 +23,8 @@ class Session(unittest.TestCase):
         self.write("sys/class/drm/card12-eDP-2/status", "connected")
         self.write("sys/class/drm/card12-DP-2/status", "connected")
         self.write("dev/dri/card12", "")
+        self.write("sys/class/drm/card12/device/vendor", "0x1002")
+        self.write("sys/class/drm/card12/device/device", "0x1681")
         self.script = re.sub(r"/(?:etc|tmp|run|var|dev/dri|sys)/",
                              lambda m: tmp.name + m[0], HOOK.read_text())
 
@@ -53,7 +55,7 @@ bash -c 'echo "${VULKAN_ADAPTER:-}|${OUTPUT_CONNECTOR:-}"'
         self.dock()
         self.assertEqual(self.route(), "1002:7590|DP-8,eDP-2")
         self.write("sys/class/drm/card7-DP-8/status", "disconnected")
-        self.assertEqual(self.route(), "|")
+        self.assertEqual(self.route(), "1002:1681|eDP-2")
         self.dock(card="card14", vendor="0x8086", device="0x56a0", port="HDMI-A-3")
         self.assertEqual(self.route(), "8086:56a0|HDMI-A-3,eDP-2")
 
@@ -80,6 +82,12 @@ bash -c 'echo "${VULKAN_ADAPTER:-}|${OUTPUT_CONNECTOR:-}"'
         self.assertEqual(run(), "--user --no-block --collect --quiet --unit=egpu-legion-dp-" +
                          "a"*32 + " --setenv=EGPU_GAMESCOPE_INVOCATION=" + "a"*32 +
                          " /usr/bin/python3 -I -u " + str(helper) + " --legion-external")
+        self.write("sys/class/dmi/id/product_name", "other")
+        self.assertEqual(run(), "")
+        self.write("sys/class/dmi/id/product_name", "83N6")
+        self.write("sys/class/drm/card7/device/device", "0x73bf")
+        self.assertEqual(run(), "")
+        self.write("sys/class/drm/card7/device/device", "0x7590")
         self.write("stub.py", "# --legion-external")
         self.assertEqual(run(), "")
         runner.unlink()
@@ -126,11 +134,10 @@ bash -c 'echo "${VULKAN_ADAPTER:-}|${OUTPUT_CONNECTOR:-}"'
         self.write(status, "connected")
         self.assertEqual(self.route(), "1002:7590|DP-8,eDP-2")
 
-    def test_legion_fallback_scope(self):
+    def test_amd_fallback_scope(self):
         self.dock()
         self.write("sys/class/drm/card7-DP-8/status", "disconnected")
         values = {
-            "sys/class/dmi/id/product_name": "83N6",
             "sys/class/drm/card12/device/vendor": "0x1002",
             "sys/class/drm/card12/device/device": "0x15bf",
             "sys/class/drm/card7/device/device": "0x7590",
@@ -145,6 +152,33 @@ bash -c 'echo "${VULKAN_ADAPTER:-}|${OUTPUT_CONNECTOR:-}"'
                 self.assertEqual(self.route(), "|")
                 self.write(path, value)
         self.write("etc/nv-egpu-buddy/track", "nv-gpu-buddy")
+        self.assertEqual(self.route(), "|")
+
+    def test_amd_route_without_dmi(self):
+        self.write("sys/class/drm/card12/device/vendor", "0x1002")
+        self.write("sys/class/drm/card12/device/device", "0x1681")
+        self.dock(device="0x73bf")
+        self.assertEqual(self.route(), "1002:73bf|DP-8,eDP-2")
+        for pick in ("eDP-2", "DP-9"):
+            self.write("var/lib/nvegpu/game-screen", pick)
+            self.assertEqual(self.route(), "1002:1681|eDP-2")
+        self.write("sys/class/drm/card7-DP-9/status", "connected")
+        self.assertEqual(self.route(), "1002:73bf|DP-9,eDP-2")
+        self.write("sys/class/drm/card7-DP-9/status", "disconnected")
+        self.write("sys/class/drm/card7-DP-8/status", "disconnected")
+        self.write("var/lib/nvegpu/game-screen", "")
+        self.assertEqual(self.route(), "1002:1681|eDP-2")
+        self.write("sys/class/drm/card12/device/vendor", "0x8086")
+        self.assertEqual(self.route(), "|")
+
+    def test_ambiguous_amd_adapter(self):
+        self.legion()
+        self.dock()
+        self.write("sys/class/drm/card3/device/vendor", "0x1002")
+        self.write("sys/class/drm/card3/device/device", "0x7590")
+        self.assertEqual(self.route(), "|")
+        self.write("sys/class/drm/card3/device/device", "0x15bf")
+        self.write("sys/class/drm/card7-DP-8/status", "disconnected")
         self.assertEqual(self.route(), "|")
 
     def test_missing_node_or_panel(self):
@@ -171,6 +205,8 @@ bash -c 'echo "${VULKAN_ADAPTER:-}|${OUTPUT_CONNECTOR:-}"'
         self.write("var/lib/nvegpu/game-screen", "HDMI-A-2")
         self.assertEqual(self.route(), "1002:7590|HDMI-A-2,eDP-2")
         self.write("var/lib/nvegpu/game-screen", "eDP-2")
+        self.assertEqual(self.route(), "1002:1681|eDP-2")
+        self.write("sys/class/drm/card12/device/vendor", "0x8086")
         self.assertEqual(self.route(), "|eDP-2")
 
     def test_fallbacks(self):
