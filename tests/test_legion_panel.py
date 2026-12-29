@@ -187,7 +187,7 @@ panel(){ echo "$1" >> "$HOME/calls"; }
         self.assertIn("panel-watch", self.generic("resume"))
         self.assertEqual((self.root / "calls").read_text().strip(), "off")
 
-    def external(self, event="exit", master=True, error=0, log=None, modes=None):
+    def external(self, event="exit", master=True, error=0, log=None, modes=None, source="a"*32):
         self.write(self.ext + "/connector_id", "103")
         self.write(self.panel + "/status", "connected")
         self.write("var/lib/nvegpu/game-screen", "eDP-2")
@@ -225,7 +225,8 @@ panel(){ echo "$1" >> "$HOME/calls"; }
                 raise OSError("poll error")
             return []
         poll.poll.side_effect = wake
-        env = dict(XDG_RUNTIME_DIR=str(self.root), INVOCATION_ID="a"*32)
+        env = dict(XDG_RUNTIME_DIR=str(self.root), INVOCATION_ID="b"*32,
+                   EGPU_GAMESCOPE_INVOCATION=source)
         code = self.redirect(HELPER.read_text()).replace("/var/lib/nvegpu/", str(self.root)+"/var/lib/nvegpu/")
         with (patch.dict(os.environ, env, clear=True), patch.object(sys, "argv", ["test", "--legion-external"]),
               patch("os.geteuid", return_value=1000), patch("os.access", return_value=True),
@@ -249,6 +250,11 @@ panel(){ echo "$1" >> "$HOME/calls"; }
 
     def test_external_unplug(self):
         self.assertEqual(self.external("lost"), [(53, 103, 17, 3)])
+
+    def test_external_requires_separate_session_identity(self):
+        for source in ("", "bad", "b"*32):
+            with self.subTest(source=source):
+                self.assertEqual(self.external(source=source), [])
 
     def test_external_fail_closed(self):
         self.assertEqual(self.external(master=False), [])

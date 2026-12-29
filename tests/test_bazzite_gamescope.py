@@ -67,13 +67,22 @@ bash -c 'echo "${VULKAN_ADAPTER:-}|${OUTPUT_CONNECTOR:-}"'
         self.dock()
         helper = self.root / "stub.py"
         self.script = self.script.replace("/usr/local/sbin/egpu-crtc-off.py", str(helper))
-        self.write("stub.py", "# --legion-external\nimport sys\nprint(sys.argv[-1])")
-        def run():
-            return self.shell(self.script + "\nwait", INVOCATION_ID="a"*32)
+        runner = self.root / "systemd-run"
+        self.script = self.script.replace("/usr/bin/systemd-run", str(runner))
+        self.write("systemd-run", '#!/bin/sh\necho "$@"')
+        runner.chmod(0o755)
+        self.write("stub.py", "# EGPU_GAMESCOPE_INVOCATION")
+        def run(invocation="a"*32):
+            return self.shell(self.script + "\nwait", INVOCATION_ID=invocation)
         self.assertEqual(run(), "")
         self.write("var/lib/nvegpu/game-screen", "eDP-2")
-        self.assertEqual(run(), "--legion-external")
-        self.write("stub.py", "print('old helper')")
+        self.assertEqual(run("bad"), "")
+        self.assertEqual(run(), "--user --no-block --collect --quiet --unit=egpu-legion-dp-" +
+                         "a"*32 + " --setenv=EGPU_GAMESCOPE_INVOCATION=" + "a"*32 +
+                         " /usr/bin/python3 -I -u " + str(helper) + " --legion-external")
+        self.write("stub.py", "# --legion-external")
+        self.assertEqual(run(), "")
+        runner.unlink()
         self.assertEqual(run(), "")
 
     def test_legion_saved_screen(self):
