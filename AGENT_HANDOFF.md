@@ -1,4 +1,6 @@
-# Labaman — handoff as of 2026-12-30T02:18:20+03:00
+# Labaman — handoff as of 2026-12-30T02:25:38+03:00
+
+2026-12-30T02:25:38+03:00 LAB-071 passed on Bazzite 45.20261228, Legion Go S 83N6, AG02 RX 9060 XT. Owner approved installation, session change, DP test and both fork branches. Installed integration d1ef65a egpu-generic and Selfheal, verified after return. Private backup egpu-lab071.nXdHaKEO. Automatic selected Z1/eDP at 02:22:08 MSK. Reconnecting DP triggered one restart to RX/DP-1 at 02:24:06, rc=0 and wake logged. Panel disabled and Off. Owner confirmed automatic transfer, full darkness and normal KDE colors. KWin on RX at 1080p144 SDR, monitor sink selected. No audio playback test. 99 tests and replay passed. Missing or wildcard route cases remain fixture-only. Publish integration and b452605 as fix/bazzite-gamescope-attach. Verify remote tips. PR #17 still open. No upstream submission or further hardware action. Ownership released.
 
 2026-12-30T02:18:20+03:00 LAB-070 local review complete. Upstream fe1291d, open #16 67ca8ed and #17 02e7ed3 verified. Candidate local/attach70 b452605 touches only egpu-generic and its tests. Integration d1ef65a restores stock behavior for missing or wildcard routes. 37 standalone, 53 combined and 99 integration tests passed. See integration_eGPU.md for four expected scope differences in simulated launch selection. LAB-064 hardware coverage ends at 63331de. No install or push. Next recheck #17 before submitting the local Attach draft. Ownership released.
 

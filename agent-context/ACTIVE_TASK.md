@@ -1,10 +1,16 @@
-# Labaman — task ledger as of 2026-12-30T02:18:20+03:00
+# Labaman — task ledger as of 2026-12-30T02:25:38+03:00
 
 2026-12-30T01:52:52+03:00 LAB-069 2be3b96 matches the installed helper and Selfheal on Legion. Both direct panel exit and LAB-064 B3 restored normal SDR. 96 tests, modetest hint, attach replay and diff checks passed. Owner requested publication to integration/legion-go-s. Verify origin after push. Next LAB-064 check requires separate permission for a fresh Game Mode session. Measure Horizon GPU engine activity separately from Gamescope on eDP. No release. Ownership released.
 
 2026-12-30T00:48:52+03:00 LAB-068 owner requested fork publication. Decky eb2171c and manual attach 51bb578 passed the recorded Legion checks. Rebuilt plugin, checked types, Python syntax, screen info and route replay. Next LAB-064 B3 requires separate approval. No release.
 
 Each done state covers only the stated result. Owner approval covered local fixes and the listed completed tests. Earlier permissions are exhausted. See LAB-022 for the fork publication. See LAB-038 for the first upstream PR. No release. See LABAMAN.md for measurements and limitations and HISTORY.md for the timeline. Unclaimed tasks have no reserved files.
+
+## LAB-071 — Validate the explicit route guard | done | unclaimed | Bazzite AMD
+
+2026-12-30T02:25:38+03:00 LAB-071 passed on Bazzite 45.20261228, Legion Go S 83N6, AG02 RX 9060 XT. Owner approved installation, session change, DP test and both fork branches. Installed integration d1ef65a egpu-generic and Selfheal, verified after return. Private backup egpu-lab071.nXdHaKEO. Automatic selected Z1/eDP at 02:22:08 MSK. Reconnecting DP triggered one restart to RX/DP-1 at 02:24:06, rc=0 and wake logged. Panel disabled and Off. Owner confirmed automatic transfer, full darkness and normal KDE colors. KWin on RX at 1080p144 SDR, monitor sink selected. No audio playback test. 99 tests and replay passed. Missing or wildcard route cases remain fixture-only. Publish integration and b452605 as fix/bazzite-gamescope-attach. Verify remote tips. PR #17 still open. No upstream submission or further hardware action. Ownership released.
+
+2026-12-30T02:19:44+03:00 Owner requested the next step after LAB-070. Own ledger, history, handoff and private staging through verification. Baseline 63331de matched installed and Selfheal files after Bazzite substitutions. Candidate d1ef65a prepared. Confirm installation, monitor test and fork publication scope before proceeding.
 
 ## LAB-070 — Review Gamescope attach after monitor return | done | unclaimed | Bazzite AMD
 

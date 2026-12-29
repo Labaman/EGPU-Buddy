@@ -17,7 +17,7 @@ The Gamescope startup hook and attach handler run at different times. The first 
 
 ### Attach candidate on upstream 0.7.324
 
-Local branch `local/attach70` starts at `fe1291d`. Its diff contains only `egpu-generic` and `tests/test_bazzite_attach.py`. Never merge the entire integration branch into an upstream topic. The seven-line guard from integration `d1ef65a` is already included. The installed version remains the build tested with `63331de`.
+Local branch `local/attach70` starts at `fe1291d`. Its diff contains only `egpu-generic` and `tests/test_bazzite_attach.py`. Never merge the entire integration branch into an upstream topic. The seven-line guard from integration `d1ef65a` is already included. Integration `d1ef65a` is installed on the Legion, including the Selfheal copy. The fork topic is `fix/bazzite-gamescope-attach` at `b452605`.
 
 The initial extraction failed five fixture cases. Without a concrete AMD adapter and connector, it could discard the move marker or skip stock audio and wake actions after restart. The revised path preserves those actions. A deferred switch also clears the marker and skips audio and wake.
 
@@ -27,7 +27,7 @@ The initial extraction failed five fixture cases. Without a concrete AMD adapter
 | Candidate with #16 and #17 applied | 53 tests passed. Both PR heads also merge independently without conflicts |
 | Integration | 99 tests passed. Both simulated AMD pairs agreed on all 28 cases |
 
-The combined PR simulation matched integration on the Legion pair. On the second simulated pair, #17 left the panel adapter unspecified in four cases involving an unavailable monitor. The replay starts with an explicit simulated route for the running process, so matching attach actions do not establish the same launch behavior. Keep the narrower #17 fallback and broader fork logic distinct. Verify the merged hook before submission. No new hardware run or publication.
+The combined PR simulation matched integration on the Legion pair. On the second simulated pair, #17 left the panel adapter unspecified in four cases involving an unavailable monitor. The replay starts with an explicit simulated route for the running process, so matching attach actions do not establish the same launch behavior. Keep the narrower #17 fallback and broader fork logic distinct. Verify the merged hook before submission. The subsequent hardware check covered Automatic with explicit adapter and connector settings. With DP initially absent, Steam appeared on the handheld. Reconnecting DP moved Steam to RX and disabled the panel. The owner confirmed normal KDE colors. Missing and wildcard route cases were simulated only.
 
 ### Monitor return on 63331de
 
