@@ -64,6 +64,12 @@ _egpu_bz_generic() {
       fi
       VULKAN_ADAPTER=1002:15bf
       OUTPUT_CONNECTOR=$panel
+      # Only explicit handheld play can leave a stale desktop on a connected RX.
+      local dp_helper=/usr/local/sbin/egpu-crtc-off.py
+      if [[ $pick == "$panel" && ${INVOCATION_ID:-} =~ ^[a-f0-9]{32}$ ]] &&
+         grep -qs -- '--legion-external' "$dp_helper"; then
+        /usr/bin/python3 -I -u "$dp_helper" --legion-external </dev/null &
+      fi
     fi
     return 0
   fi

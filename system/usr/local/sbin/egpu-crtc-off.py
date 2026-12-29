@@ -17,6 +17,103 @@ def legion_install():
     except OSError:
         return False
 
+def legion_external_session(drm, panel, invocation, read, cmd, active):
+    """Blank one retained DP frame only while this Gamescope owns the panel."""
+    import re, select, signal, subprocess, time
+    from pathlib import Path
+    name = panel.name.split("-", 1)[1]
+    pick = Path("/var/lib/nvegpu/game-screen")
+    pending = Path("/run/nvegpu/gm-detach-pending")
+    if read(pick) != name or not hasattr(os, "pidfd_open") or pending.exists():
+        return
+    docks = [d for d in drm.glob("card*") if re.fullmatch(r"card[0-9]+", d.name)
+             and read(d/"device/removable") == "removable"]
+    if len(docks) != 1:
+        return
+    rx = docks[0]
+    if read(rx/"device/vendor") != "0x1002" or read(rx/"device/device") != "0x7590":
+        return
+    def connected():
+        return [p.parent for p in drm.glob(rx.name+"-*/status") if read(p) == "connected"]
+    outputs = connected()
+    if len(outputs) != 1:
+        return
+    ext = outputs[0]
+    port = ext.name.split("-", 1)[1]
+    conn = read(ext/"connector_id")
+    if not re.fullmatch(r"DP-[0-9]+", port) or not conn.isdigit() or not active(ext):
+        return
+    node = "/dev/dri/" + rx.name
+    modes = cmd("/usr/bin/modetest", "-M", "amdgpu", "-D", node, "-c")
+    # Property IDs belong to this card. Never use an ID from another connector.
+    block = re.search(r"(?ms)^"+conn+r"[ \t]+\d+[ \t]+connected[ \t]+"+port+
+                      r"[ \t].*?(?=^\d+[ \t]+\d+[ \t]|\Z)", modes)
+    if not block or "On=0 Standby=1 Suspend=2 Off=3" not in block[0]:
+        return
+    prop = re.search(r"(?m)^[ \t]*(\d+) DPMS:$", block[0])
+    if not prop:
+        return
+    prop_id = int(prop[1])
+    for _ in range(40):
+        if not active(ext):
+            return
+        time.sleep(.5)
+        try:
+            pid = cmd("/usr/bin/pgrep", "-u", str(os.getuid()), "-x", "gamescope-wl").strip()
+            if not pid.isdigit() or not active(panel):
+                continue
+            log = cmd("/usr/bin/journalctl", "--user", "-b", "_PID="+pid,
+                      "_SYSTEMD_INVOCATION_ID="+invocation, "-o", "cat", "--no-pager",
+                      "-g", "selecting physical device|opening DRM node|selecting connector")
+            if "selecting connector" not in log:
+                continue
+            gpu = panel.name.split("-")[0]
+            route = log[log.rfind("selecting physical device"):]
+            if (route.startswith("selecting physical device 'AMD Ryzen Z1 Extreme (")
+                    and route.rsplit("opening DRM node ", 1)[-1].startswith("'/dev/dri/"+gpu+"'")
+                    and route.rsplit("selecting connector ", 1)[-1].split()[0] == name
+                    and 0 < route.rfind("opening DRM node") < route.rfind("selecting connector")):
+                break
+            return
+        except subprocess.CalledProcessError:
+            continue
+    else:
+        return
+    lib = ctypes.CDLL("libdrm.so.2")
+    setprop = lib.drmModeConnectorSetProperty
+    setprop.argtypes = [ctypes.c_int, ctypes.c_uint32, ctypes.c_uint32, ctypes.c_uint64]
+    handle = os.pidfd_open(int(pid))
+    watch = select.poll()
+    watch.register(handle, select.POLLIN)
+    stopped = False
+    def stop(*args):
+        nonlocal stopped
+        stopped = True
+    signal.signal(signal.SIGTERM, stop)
+    try:
+        fd = os.open(node, os.O_RDWR | os.O_CLOEXEC)
+        try:
+            if (lib.drmIsMaster(fd) != 1 or stopped or not active(panel) or not active(ext)
+                    or connected() != [ext] or read(ext/"connector_id") != conn
+                    or read(pick) != name or pending.exists() or watch.poll(0)):
+                return
+            if setprop(fd, int(conn), prop_id, 3) != 0:
+                return
+            try:
+                print("Buddy DP: off", ext.name, flush=True)
+                while not stopped and not watch.poll(400):
+                    if (not active(panel) or pending.exists() or read(ext/"status") != "connected"
+                            or read(ext/"dpms") != "Off" or read(pick) != name):
+                        break
+            finally:
+                if read(ext/"status") == "connected" and read(ext/"connector_id") == conn:
+                    rc = setprop(fd, int(conn), prop_id, 0)
+                    print("Buddy DP: restore", ext.name, rc, flush=True)
+        finally:
+            os.close(fd)
+    finally:
+        os.close(handle)
+
 def legion_panel_session():
     import re, subprocess, time
     from pathlib import Path
@@ -51,6 +148,12 @@ def legion_panel_session():
     panel = panels[0]
     apu = drm / panel.name.split("-")[0]
     if read(apu/"device/device") != "0x15bf" or read(apu/"device/vendor") != "0x1002":
+        return
+    if sys.argv[1:] == ["--legion-external"]:
+        try:
+            legion_external_session(drm, panel, invocation, read, cmd, active)
+        except (OSError, subprocess.SubprocessError, IndexError) as error:
+            print("Buddy DP: skipped", error, flush=True)
         return
     def disabled():
         return read(panel/"dpms") == "Off" and read(panel/"enabled") == "disabled"
@@ -125,7 +228,7 @@ def legion_panel_session():
             continue
     print("Buddy panel: no further attempts",flush=True)
 
-if sys.argv[1:] == ["--legion-session"]:
+if sys.argv[1:] in (["--legion-session"], ["--legion-external"]):
     legion_panel_session()
     sys.exit(0)
 
