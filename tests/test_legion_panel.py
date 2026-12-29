@@ -187,7 +187,8 @@ panel(){ echo "$1" >> "$HOME/calls"; }
         self.assertIn("panel-watch", self.generic("resume"))
         self.assertEqual((self.root / "calls").read_text().strip(), "off")
 
-    def external(self, event="exit", master=True, error=0, log=None, modes=None, source="a"*32):
+    def external(self, event="exit", master=True, error=0, log=None, modes=None, source="a"*32,
+                 state="", result=(0, 0)):
         self.write(self.ext + "/connector_id", "103")
         self.write(self.panel + "/status", "connected")
         self.write("var/lib/nvegpu/game-screen", "eDP-2")
@@ -201,12 +202,24 @@ panel(){ echo "$1" >> "$HOME/calls"; }
                 return "432"
             if args[0].endswith("modetest"):
                 self.assertIn("/dev/dri/card7", args)
+                if "-p" in args:
+                    return state
                 return props if modes is None else modes
             self.assertIn("_PID=432", args)
             self.assertIn("_SYSTEMD_INVOCATION_ID=" + "a"*32, args)
             return route if log is None else log
 
         lib = Mock()
+        self.lib = lib
+        if state:
+            def set_dpms(fd, conn, prop, value):
+                self.write(self.ext + "/dpms", "Off" if value else "On")
+                return error
+            lib.drmModeConnectorSetProperty.side_effect = set_dpms
+            lib.drmSetClientCap.return_value = 0
+            lib.drmModeAtomicAlloc.return_value = 777
+            lib.drmModeAtomicAddProperty.return_value = 0
+            lib.drmModeAtomicCommit.side_effect = result
         lib.drmIsMaster.return_value = int(master)
         lib.drmModeConnectorSetProperty.return_value = error
         poll = Mock()
@@ -241,6 +254,48 @@ panel(){ echo "$1" >> "$HOME/calls"; }
             self.assertEqual(op.call_args.args[0], "/dev/dri/card7")
             self.assertEqual([x.args[0] for x in close.call_args_list], [53, 52])
         return [c.args for c in lib.drmModeConnectorSetProperty.call_args_list]
+
+    @staticmethod
+    def pq_frame():
+        return ("Encoders:\n82 41 TMDS\nConnectors:\n103 82 connected DP-8 530x300\n"
+                "  7 Colorspace:\n    value: 9\n"
+                "  8 HDR_OUTPUT_METADATA:\n    value:\n      0000000002" + "01"*27 + "\n"
+                "CRTCs:\n41 61 (0,0)\n  71 AMD_CRTC_REGAMMA_TF:\n    value: 10\n"
+                "Planes:\n90 0 0\n91 41 61\n  12 type:\n    value: 1\n"
+                "  72 AMD_PLANE_DEGAMMA_TF:\n    value: 1\n"
+                "  73 AMD_PLANE_SHAPER_TF:\n    value: 8\n"
+                "  74 AMD_PLANE_BLEND_TF:\n    value: 3\n"
+                "  75 AMD_PLANE_SHAPER_LUT:\n    value:\n" + "      0123456789abcdef\n"*4096 +
+                "  76 AMD_PLANE_LUT3D:\n    value:\n" + "      fedcba9876543210\n"*4913)
+
+    def test_external_pq_reset(self):
+        for result in ((0, 0), (-1, 0), (0, -1)):
+            with self.subTest(result=result):
+                self.assertEqual(self.external(state=self.pq_frame(), result=result),
+                                 [(53, 103, 17, 3), (53, 103, 17, 0)])
+                lib = self.lib
+                self.assertEqual([x.args for x in lib.drmModeAtomicAddProperty.call_args_list],
+                                 [(777, 41, 71, 0)] + [(777, 91, i, 0) for i in range(72, 77)])
+                commits = [(53, 777, 256, None)]
+                if result[0] == 0:
+                    commits.append((53, 777, 0, None))
+                self.assertEqual([x.args for x in lib.drmModeAtomicCommit.call_args_list], commits)
+                lib.drmModeAtomicFree.assert_called_once_with(777)
+                self.assertEqual([x.args for x in lib.drmSetClientCap.call_args_list],
+                                 [(53, 3, 1), (53, 3, 0)])
+
+    def test_external_pq_skips_ambiguous_frames(self):
+        for before, after in (("connected", "disconnected"), ("DP-8", "DP-9"),
+                              ("82 41", "82 42"), ("0000000002", "0000000000"),
+                              ("value: 9", "value: 0"), ("value: 10", "value: 0"),
+                              ("91 41 61", "92 41 40\n91 41 61"), ("91 41 61", "91 41 60"),
+                              ("type:", "unknown:"), ("0123456789abcdef", "01"),
+                              ("AMD_PLANE_LUT3D:", "unknown:")):
+            with self.subTest(before=before, after=after):
+                state = self.pq_frame().replace(before, after, 1)
+                self.assertEqual(self.external(state=state), [(53, 103, 17, 3), (53, 103, 17, 0)])
+                self.lib.drmSetClientCap.assert_not_called()
+                self.lib.drmModeAtomicCommit.assert_not_called()
 
     def test_external_restore(self):
         for event in ("exit", "error", "panel", "detach"):

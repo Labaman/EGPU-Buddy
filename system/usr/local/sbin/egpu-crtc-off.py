@@ -17,6 +17,84 @@ def legion_install():
     except OSError:
         return False
 
+def legion_pq_properties(modes, conn, port):
+    """Match the retained Gamescope HDR frame, never an unused plane or another CRTC."""
+    import re
+    def rows(section):
+        return re.split(r"(?m)(?=^\d+[ \t]+\d+[ \t]+)", section)[1:]
+
+    def prop(row, key):
+        m = re.search(r"(?m)^\s*(\d+) "+key+r":\n(?:[ \t]+(?:flags|enums|values|blobs):.*\n)*"
+                      r"\n?[ \t]+value:([^\n]*)\n((?:[ \t]+[0-9a-fA-F]+\n)*)", row)
+        if not m:
+            return None, None
+        return int(m[1]), m[2].strip() or "".join(m[3].split())
+
+    try:
+        enc, rest = modes.split("Connectors:\n")
+        outputs, rest = rest.split("CRTCs:\n")
+        crtcs, planes = rest.split("Planes:\n")
+        output, = [r for r in rows(outputs) if r.split(None, 4)[0] == conn
+                   and r.split(None, 4)[2:4] == ["connected", port]]
+        hdr = prop(output, "HDR_OUTPUT_METADATA")[1]
+        if prop(output, "Colorspace")[1] != "9" or not hdr or not re.fullmatch(r"0000000002[0-9a-fA-F]{54}", hdr):
+            return []
+        crtc_id, = [r.split(None, 4)[1] for r in rows(enc) if r.split(None, 4)[0] == output.split(None, 4)[1]]
+        crtc, = [r for r in rows(crtcs) if r.split(None, 4)[0] == crtc_id and r.split(None, 4)[1] != "0"]
+        plane, = [r for r in rows(planes) if r.split(None, 4)[1] == crtc_id and r.split(None, 4)[2] != "0"]
+        if prop(plane, "type")[1] != "1" or plane.split(None, 4)[2] != crtc.split(None, 4)[1]:
+            return []
+        changes = []
+        for row, name, expected in (
+                (crtc, "AMD_CRTC_REGAMMA_TF", "10"),  # PQ
+                (plane, "AMD_PLANE_DEGAMMA_TF", "1"),
+                (plane, "AMD_PLANE_SHAPER_TF", "8"),
+                (plane, "AMD_PLANE_BLEND_TF", "3"),
+                (plane, "AMD_PLANE_SHAPER_LUT", 32768),
+                (plane, "AMD_PLANE_LUT3D", 39304)):
+            pid, value = prop(row, name)
+            if not pid or not value:
+                return []
+            if isinstance(expected, int):  # modetest prints two hex digits per byte
+                if len(value) != 2 * expected or not re.fullmatch("[0-9a-fA-F]+", value):
+                    return []
+            elif value != expected:
+                return []
+            changes.append((int(row.split(None, 4)[0]), pid))
+        return changes
+    except (ValueError, IndexError):
+        return []
+
+
+def legion_clear_pq(lib, fd, changes):
+    """Only update AMD color properties, with no modeset or connector changes."""
+    ptr, u32 = ctypes.c_void_p, ctypes.c_uint32
+    lib.drmModeAtomicAlloc.restype = ptr
+    lib.drmModeAtomicFree.argtypes = [ptr]
+    lib.drmModeAtomicFree.restype = None
+    lib.drmModeAtomicAddProperty.argtypes = [ptr, u32, u32, ctypes.c_uint64]
+    lib.drmModeAtomicCommit.argtypes = [ctypes.c_int, ptr, u32, ptr]
+    lib.drmSetClientCap.argtypes = [ctypes.c_int, ctypes.c_uint64, ctypes.c_uint64]
+    atomic, test_only = 3, 0x0100  # DRM_CLIENT_CAP_ATOMIC, DRM_MODE_ATOMIC_TEST_ONLY
+    if lib.drmIsMaster(fd) != 1 or lib.drmSetClientCap(fd, atomic, 1):
+        return False
+    try:
+        req = lib.drmModeAtomicAlloc()
+        if not req:
+            return False
+        try:
+            for obj, pid in changes:
+                if lib.drmModeAtomicAddProperty(req, obj, pid, 0) < 0:
+                    return False
+            if lib.drmModeAtomicCommit(fd, req, test_only, None):
+                return False
+            return lib.drmModeAtomicCommit(fd, req, 0, None) == 0
+        finally:
+            lib.drmModeAtomicFree(req)
+    finally:
+        lib.drmSetClientCap(fd, atomic, 0)  # restore legacy DPMS on this file descriptor
+
+
 def legion_external_session(drm, panel, invocation, read, cmd, active):
     """Blank one retained DP frame only while this Gamescope owns the panel."""
     import re, select, signal, subprocess, time
@@ -101,6 +179,19 @@ def legion_external_session(drm, panel, invocation, read, cmd, active):
                 return
             try:
                 print("Buddy DP: off", ext.name, flush=True)
+                # Clear leftover Gamescope transforms while DP is dark and we still own RX.
+                try:
+                    state = cmd("/usr/bin/modetest", "-M", "amdgpu", "-D", node, "-c", "-e", "-p")
+                    changes = legion_pq_properties(state, conn, port)
+                    if (changes and not stopped and not watch.poll(0) and active(panel)
+                            and not pending.exists() and read(pick) == name and connected() == [ext]
+                            and read(ext/"connector_id") == conn and read(ext/"dpms") == "Off"):
+                        cleared = legion_clear_pq(lib, fd, changes)
+                        print("Buddy DP: AMD PQ reset", ext.name, cleared, flush=True)
+                    else:
+                        print("Buddy DP: AMD PQ reset skipped (state mismatch)", flush=True)
+                except (OSError, subprocess.SubprocessError, AttributeError) as error:
+                    print("Buddy DP: AMD PQ reset skipped", error, flush=True)
                 while not stopped and not watch.poll(400):
                     if (not active(panel) or pending.exists() or read(ext/"status") != "connected"
                             or read(ext/"dpms") != "Off" or read(pick) != name):
