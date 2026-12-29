@@ -1,5 +1,34 @@
 # Labaman fork — Legion Go S
 
+## LAB-051
+
+29 December 2026 MSK, Bazzite 45, 83N6, RX 9060 XT. Owner confirmed manual return to KDE after the original T6. Prioritized correction before T7. Regression reproduced with empty route on the previous hook. Local 6ee4ddc passed 70 Python tests and shell syntax. With approval, updated the user hook and Selfheal copy, verified both against source. Backup ~/.local/state/egpu-lab051.hxfC06BV.
+
+At 15:58:10 Gamescope selected Z1, card2 and eDP-1. DP returned at 15:58:44. Buddy dropped an old moved marker, switched Gamescope and reported success. At 15:58:47 the new compositor selected RX card0 and DP-1. The existing helper held eDP disabled and Off. The previous marker was older than 90 seconds. This cycle does not cover rapid reconnect with a fresh marker. Sources were the Gamescope journal, DRM monitor, generic and Game Mode logs.
+
+2026-12-29T15:55:09+03:00 LAB-047 owner confirmed T5 failed (black backlit panel, no Steam UI) and T6 partially recovered (external image, black panel still lit). T7 pending separate poweroff consent. The Bazzite hook returns before adapter selection and panel helper startup when no eligible monitor is connected. The same Gamescope PID remained on RX across DP return. Revisit LAB-003 and LAB-004 together before submission. The reason for returning to KDE remains unconfirmed.
+
+### LAB-047 desktop and Game Mode starts without DP
+
+29 December 2026, Bazzite 45, 089ddf4, boot 623f77b0, MSK. The dock stayed attached after the LAB-050 cycle. Evidence from DRM sampling, KWin supportInformation, Gamescope journal and egpu-generic.log.
+
+- T3/T4. KDE started at 15:47:49 without DP on Z1 with eDP enabled. DP returned at 15:49:20 at 1080p144 and eDP turned off. KWin PID 457085 kept rendering on Z1 for over a minute. The attach job ran. The earlier session-moved marker could explain the lack of migration, but its state was not verified.
+- T5/T6. With DP absent, Gamescope PID 481325 selected RX card0 at 15:50:49, found no connected connector and used a virtual 1080p144 screen. The panel state alone cannot establish visible output. The session hook returns without selecting an adapter if no external connector qualifies. Process environment access was denied. At 15:52:19 the same compositor selected DP-1. Both outputs remained enabled through 15:52:29. KDE started at 15:52:33 on RX and disabled eDP.
+
+## LAB-050
+
+2026-12-29T15:42:07+03:00 LAB-050 passed one KDE Safe Detach and USB4 reconnect on 089ddf4 with the upstream 0.7.324 KWin helper. RX card1 to Z1 to RX card0, internal pin cleared, DP 1080p144 restored. Ownership released.
+
+Bazzite 45, 83N6, AG02 + RX 9060 XT, MSK. Buddy removed the RX at 15:41:05. KWin on Z1 with eDP On and KWIN_RENDER_NODES=/dev/dri/renderD129. Thunderbolt disconnected at 15:41:08 and enumerated at 15:41:22. Bringup requested the expected desktop logout at 15:41:27. KWin reported RX at 15:41:29 with card0 first and eDP Off. No GPU reset or ring timeout observed. Sources were the temporary DRM and KWin recorder, egpu-generic.log, kernel journal and kscreen-doctor. The installed build includes local patches, including the independent automatic attach guard. This cycle used bringup on reconnect.
+
+2026-12-29T15:40:07+03:00 LAB-047 T8/T9 passed on 089ddf4. DP absent for about 66 seconds, RX rendering on internal panel. Monitor restored at 1080p144. Buddy skipped logout at 15:37:20 MSK. KWin PID 12052 persisted through 15:39:51. Ownership released.
+
+DRM DP-1 disconnected at 15:36:12.721. Buddy logged output=none at 15:36:44. DP-1 reconnected at 15:37:19.157 and enabled by 15:37:19.515 with eDP-1 disabled. All 16 post-return samples through 15:39:51.929 showed the same session process and output configuration. This covers a running desktop. Startup without DP remains pending.
+
+2026-12-29T15:23:23+03:00 LAB-047 T1/T2 passed on the installed 089ddf4 build. At 15:20:27 MSK Buddy logged “KWin already rendering on card1, skipping logout for DP-1”. KWin PID 12052 and session 3 persisted past 150 seconds. No logout request. Ownership released.
+
+Bazzite 45, 83N6, RX 9060 XT. All ten installed files passed the post-boot hash check. DP-1 disconnected briefly at 15:20:26, eDP-1 became active, then DP-1 returned by 15:20:27.557. External 1080p144 and eDP Off confirmed. RX remained the renderer. Two attach jobs ran. One hit the lock and the other reached the new guard. The protected marker was not inspected directly. Journal checked through 15:23:07.
+
 ## LAB-049
 
 2026-12-29T15:09:53+03:00 LAB-049 installed local integration 089ddf4 (0.7.324) with owner approval. Verified ten SHA-256 matches and the backup, running and saved kernel arguments, active recorder and RX renderer. Ownership released.

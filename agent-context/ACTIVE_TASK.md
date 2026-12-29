@@ -1,6 +1,14 @@
-# Labaman — task ledger as of 2026-12-29T15:09:53+03:00
+# Labaman — task ledger as of 2026-12-29T15:59:50+03:00
 
 Each done state covers only the stated result. Owner approval covered local fixes and the listed completed tests. Earlier permissions are exhausted. See LAB-022 for the fork publication. See LAB-038 for the first upstream PR. No release. See LABAMAN.md for measurements and limitations and HISTORY.md for the timeline. Unclaimed tasks have no reserved files.
+
+## LAB-050 — KDE Safe Detach after PR #15 | done | unclaimed | Bazzite AMD 83N6
+
+2026-12-29T15:42:07+03:00 Owner authorized one KDE cycle. Own local ledger, handoff, HISTORY and LABAMAN. Codex kde-1541. 2026-12-29T15:42:07+03:00 LAB-050 passed one KDE Safe Detach and USB4 reconnect on 089ddf4 with the upstream 0.7.324 KWin helper. RX card1 to Z1 to RX card0, internal pin cleared, DP 1080p144 restored. Ownership released.
+
+## LAB-051 — Game Mode without an external monitor | done | unclaimed | 83N6 RX 9060 XT
+
+2026-12-29T15:56:09+03:00 Owner confirmed manual return to KDE. Prioritize T5/T6 correction before T7. Own packaging/bazzite/egpu-amd-session-env, tests/test_bazzite_gamescope.py, local handoff, ledger, HISTORY and LABAMAN. Codex panel-51. 2026-12-29T15:59:50+03:00 LAB-051 installed 6ee4ddc. T5/T6 telemetry confirmed Z1 eDP then RX DP and eDP Off. Await visual feedback before T7. Ownership released.
 
 ## LAB-049 — Stage and verify the integrated 0.7.324 build | done | unclaimed | local Bazzite 83N6
 
@@ -11,6 +19,14 @@ Each done state covers only the stated result. Owner approval covered local fixe
 2026-12-29T15:03:51+03:00 Own local upstream sync, integration handoff, ledger, HISTORY, LABAMAN, PR drafts and integration_eGPU.md. Own egpu-generic and tests/test_bazzite_kde_attach.py on fix/bazzite-kde-monitor-return from fe1291d. Codex kde-48. 2026-12-29T15:06:07+03:00 LAB-048 integrated upstream fe1291d and separate KDE monitor return fix 67ca8ed in 8812673. Offline checks passed. The live predicate matched the active RX desktop. Hardware cycle pending under LAB-047. Ownership released.
 
 ## LAB-047 — Monitor loss and unintended KDE logout | deferred | unclaimed | Bazzite AMD 83N6
+
+2026-12-29T15:55:09+03:00 Own ledger, handoff, HISTORY and LABAMAN for the T5/T6 visual report. Codex visual-47. 2026-12-29T15:55:09+03:00 LAB-047 owner confirmed T5 failed (black backlit panel, no Steam UI) and T6 partially recovered (external image, black panel still lit). T7 pending separate poweroff consent. Ownership released.
+
+2026-12-29T15:49:01+03:00 Owner approved both session cycles. Own local ledger, handoff, HISTORY and LABAMAN. Codex dp-1546. 2026-12-29T15:54:06+03:00 LAB-047 T3–T6 measured. KDE started on Z1 and kept it after DP return. Gamescope selected RX with a virtual screen until DP returned. See LABAMAN. Await owner observations and separate cold start approval. Ownership released. Cold poweroff requires separate approval.
+
+2026-12-29T15:37:55+03:00 Monitor the owner-operated DP cycle. Own local ledger, handoff, HISTORY and LABAMAN. Codex dp-1537. 2026-12-29T15:40:07+03:00 LAB-047 T8/T9 passed on 089ddf4. DP absent for about 66 seconds, RX rendering on internal panel. Monitor restored at 1080p144. Buddy skipped logout at 15:37:20 MSK. KWin PID 12052 persisted through 15:39:51. Ownership released.
+
+2026-12-29T15:21:05+03:00 Monitor the owner-operated power-button cycle after LAB-049. Own local ledger, handoff, HISTORY and LABAMAN. Codex monitor-1520. 2026-12-29T15:23:23+03:00 LAB-047 T1/T2 passed on the installed 089ddf4 build. At 15:20:27 MSK Buddy logged “KWin already rendering on card1, skipping logout for DP-1”. KWin PID 12052 and session 3 persisted past 150 seconds. No logout request. Ownership released.
 
 2026-12-29T11:57:42+03:00 Own local ACTIVE_TASK, LABAMAN, HISTORY and AGENT_HANDOFF. Codex dp-291147. 2026-12-29T11:57:42+03:00 LAB-047 paused after a confirmed unintended Buddy logout on monitor return in KDE. Owner reported Konsole blocked logout and no manual exit. Save work before any further display test. Next reproduce the redundant KDE attach offline. No runtime edits or installation. Ownership released.
 
