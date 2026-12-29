@@ -215,6 +215,13 @@ bazzite_attach_target(){
     grep -qsiE '^(ID|NAME)="?bazzite' /etc/os-release &&
     grep -qsx 0x1002 "$gpu/device/vendor" &&
     grep -qsx removable "$gpu/device/removable" || return 1
+  # Stock sessions can omit the adapter or use a wildcard output. Leave
+  # their move marker, audio follow and monitor wake to the existing path.
+  local pid
+  pid=$(pgrep -U "$U" -x 'gamescope(-wl)?') || return 1
+  [[ $pid =~ ^[0-9]+$ ]] &&
+    grep -zqsE '^VULKAN_ADAPTER=1002:[0-9a-f]{4}$' "/proc/$pid/environ" &&
+    grep -zqsE '^OUTPUT_CONNECTOR=(eDP|DP|HDMI-A)-[0-9]+(-[0-9]+)*(,|$)' "/proc/$pid/environ" || return 1
   device=$(cat "$gpu/device/device" 2>/dev/null) || return 1
   [[ $device =~ ^0x[0-9a-f]{4}$ ]] || return 1
   # The adapter string cannot distinguish two cards with the same PCI IDs.

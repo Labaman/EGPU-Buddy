@@ -59,7 +59,7 @@ switch_stub(){
         printf 'VULKAN_ADAPTER=1002:7590\0OUTPUT_CONNECTOR=%s,eDP-1\0' "$after" > "$ROOT/proc/42/environ"
         ln -sfn /dev/dri/card12 "$ROOT/proc/42/fd/13"
     fi
-    return 0
+    return "${switch_rc:-0}"
 }
 audio(){ echo "audio $1" >&8; }
 wake_stub(){ echo "$*" >&8; }
@@ -226,6 +226,27 @@ egpu_connected_outputs(){ echo "$out"; }
         self.assertEqual(self.decision(manual="1", vendor="intel"), "switch")
         self.write("etc/os-release", "ID=steamos")
         self.assertEqual(self.decision(manual="1"), "switch")
+
+    def test_deferred_switch_drops_marker_without_audio_or_wake(self):
+        self.panel("DP-8")
+        with self.assertRaises(subprocess.CalledProcessError) as error:
+            self.decision(full=True, switch_rc="3")
+        self.assertEqual(error.exception.returncode, 3)
+        self.assertEqual(error.exception.output, "restart\n")
+        self.assertFalse((self.root / "moved").exists())
+
+    def test_unmanaged_session_keeps_stock_audio_and_wake(self):
+        for env in ("", "OUTPUT_CONNECTOR=*,eDP-1\0", "VULKAN_ADAPTER=1002:7590\0",
+                    "VULKAN_ADAPTER=1002:7590\0OUTPUT_CONNECTOR=*,eDP-1\0"):
+            with self.subTest(env=env):
+                self.write("proc/42/environ", env)
+                self.assertEqual(self.decision(full=True), "restart\naudio follow\nwake DP-8")
+
+    def test_manual_unmanaged_session_keeps_move_marker(self):
+        self.write("proc/42/environ", "OUTPUT_CONNECTOR=*,eDP-1\0")
+        (self.root / "moved").touch()
+        self.assertEqual(self.decision(full=True, manual="1", with_marker=True), "")
+        self.assertTrue((self.root / "moved").exists())
 
     def test_scope_and_output(self):
         for changes in [dict(vendor="intel"), dict(vendor="nvidia"), dict(fake_pid="43"), dict(out="DP-1")]:
