@@ -2,6 +2,16 @@
 
 As of 29 December 2026, upstream master was at `fe1291d` (0.7.324). Keep these drafts on the integration branch. Recheck the base, diff and owner approval before submission. Submit each change from its topic branch. Omit the branch and revision metadata from the PR body. No releases have been built.
 
+## Skip redundant KDE logout when a monitor reconnects on Bazzite (Legion Go S + RX 9060 XT)
+
+`Labaman:fix/bazzite-kde-monitor-return` · `67ca8ed` → `denver8989:master` · `fe1291d` · local draft
+
+Reconnecting a monitor can trigger automatic attach and log out Plasma even when KWin is already rendering on the eGPU.
+
+On Bazzite with a Legion Go S (83N6) and RX 9060 XT, skip that logout only when the output is connected and KWin reports both the eGPU first in `KWIN_DRM_DEVICES` and the RX as its renderer. Manual and forced attach keep their existing behavior, as does a failed or timed-out KWin query.
+
+I tested monitor power cycling and DisplayPort reconnection on this hardware with the fix in my integration build. Plasma stayed up in both cases. Safe Detach and USB4 reconnection also worked. The topic branch passed all 18 Python tests. I haven't tested NVIDIA hardware.
+
 ## Fix the modetest package hint on Bazzite
 
 `Labaman:fix/bazzite-modetest` · `55f62d8` → `denver8989:master` · `4ae6d0d` · [merged as PR #14](https://github.com/denver8989/EGPU-Buddy/pull/14) on 29 December 2026

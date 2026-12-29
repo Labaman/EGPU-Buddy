@@ -1,4 +1,6 @@
-# Labaman — handoff as of 2026-12-29T17:02:22+03:00
+# Labaman — handoff as of 2026-12-29T18:03:34+03:00
+
+2026-12-29T18:03:34+03:00 LAB-052 prepared the LAB-048 PR draft using LAB-047 hardware results. Both remote master refs matched fe1291d. Clean topic 67ca8ed passed diff check, bash syntax, 18 Python tests and the modetest shell suite. No code change, live action, push or PR. Ownership released. Integration was 20 commits ahead before this documentation change. Leave untracked .codegraph/ alone. Await permission to push only fix/bazzite-kde-monitor-return and open the PR. T4 and Gamescope are separate.
 
 2026-12-29T17:02:22+03:00 LAB-047 completed all nine scenarios on 83N6. T7 passed with LAB-051 (6ee4ddc). Cold boot c9f2fb19 with AG02 attached and DP unplugged showed the Bazzite logo and Steam on the panel, followed by a successful KDE transition. Gamescope selected Z1 Extreme and eDP-1 at 16:02:13. KWin rendered on Z1 with eDP enabled and on. RX 7590 remained enumerated. T4 remains a separate observation. After DP returned, the external display worked at 1080p144 while KWin continued rendering on Z1. The cause remains unconfirmed. No further cold boot pending. Review T4 independently before changing KDE policy.
 
