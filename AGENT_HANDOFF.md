@@ -1,4 +1,6 @@
-# Labaman — handoff as of 2026-12-30T01:52:52+03:00
+# Labaman — handoff as of 2026-12-30T01:57:24+03:00
+
+2026-12-30T01:57:24+03:00 LAB-064 Horizon Zero Dawn Remastered (2561580) on the handheld display, Legion 83N6 and AG02 RX 9060 XT, Bazzite 45.20261228. Fork integration push verified at 5dcf725 including 2be3b96. Owner approved the session change and ran the game. Gamescope selected Z1 Extreme and eDP-1, DP Off. Horizon inherited VULKAN_ADAPTER=1002:15bf and opened both GPUs. Across 67 DRM fdinfo samples from 01:54:55 to 01:56:38 MSK the game's RX client accumulated 36.49 s gfx and 23.96 s compute. No gfx or compute activity reported on its Z1 client. Separate engine counters are not additive. This confirms RX rendering for this title and configuration only. No routing changes. Automatic restored, KWin on RX at 1080p144 SDR, eDP disabled and Off. Observer stopped. Local evidence egpu-lab069.VZG9ZUyp/renderer. Owner approved publishing this summary to the fork. Raw samples remain local. No further live tests approved. Ownership released.
 
 2026-12-30T01:52:52+03:00 LAB-069 2be3b96 matches the installed helper and Selfheal on Legion. Both direct panel exit and LAB-064 B3 restored normal SDR. 96 tests, modetest hint, attach replay and diff checks passed. Owner requested publication to integration/legion-go-s. Verify origin after push. Next LAB-064 check requires separate permission for a fresh Game Mode session. Measure Horizon GPU engine activity separately from Gamescope on eDP. No release. Ownership released.
 
