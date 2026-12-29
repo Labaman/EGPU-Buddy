@@ -1,6 +1,162 @@
-# Labaman — task ledger as of 2026-12-29T18:18:03+03:00
+# Labaman — task ledger as of 2026-12-30T00:48:52+03:00
+
+2026-12-30T00:48:52+03:00 LAB-068 owner requested fork publication. Decky eb2171c and manual attach 51bb578 passed the recorded Legion checks. Rebuilt plugin, checked types, Python syntax, screen info and route replay. Next LAB-064 B3 requires separate approval. No release.
 
 Each done state covers only the stated result. Owner approval covered local fixes and the listed completed tests. Earlier permissions are exhausted. See LAB-022 for the fork publication. See LAB-038 for the first upstream PR. No release. See LABAMAN.md for measurements and limitations and HISTORY.md for the timeline. Unclaimed tasks have no reserved files.
+
+## LAB-068 — Offer AMD monitor shortcuts from the panel | done | unclaimed | Bazzite AMD
+
+2026-12-30T00:46:54+03:00 LAB-068 passed on Legion Go S with Bazzite and RX 9060 XT. Owner confirmed the external monitor card appeared on the main Buddy page and returned Game Mode to DP without opening Setup. Both directions verified. Automatic restored. Local changes installed, uncommitted and unpublished. Next LAB-064 B3 requires separate approval.
+
+2026-12-30T00:46:07+03:00 LAB-068 installed three local Decky files with 0.7.324 release substitutions. Backup egpu-lab068.Z6XOVeht. Plugin loaded, both switch jobs succeeded on Legion Go S Bazzite AMD. RX DP-1 00:44:26 MSK, Z1 eDP-1 00:44:50 with DP Off a second later, RX DP-1 00:45:15 with panel Off. Await owner confirmation of shortcut use and visual result. KDE RX, monitor audio selected, Automatic restored and installed files verified. No game test, commit or push. Ownership released.
+
+2026-12-30T00:44:03+03:00 Owner approved plugin install, session transition and Automatic restore. Own ledger, history and handoff until UI check.
+
+2026-12-30T00:42:42+03:00 LAB-068 local uncommitted Decky change on 51bb578. Main view offers connected AMD eGPU targets from eDP-1 on Bazzite with the AMD install, using Setup wake filtering. No renderer claims changed. Baseline build matched tracked output. Build, typecheck, AST, screen info, 10 simulated backend and 7 UI cases plus game lock inspection passed. No install or push. Next obtain approval to install and repeat both directions via cards on hardware. Ownership released.
+
+2026-12-30T00:41:14+03:00 Owner requested local fix after LAB-064. Base 51bb578. Own Decky main.py, src/index.tsx, dist, regression checks, ledger, history and handoff. Next build and simulate. No install or publish.
+
+## LAB-066 — Synchronize published fork branches | done | unclaimed | fork only
+
+2026-12-29T22:04:53+03:00 LAB-066 pushed 0e935d9 to Labaman integration/legion-go-s. All 12 published branch tips verified against local refs. Master matches upstream fe1291d. Local notes, replay and review branches remain unpublished. No upstream or live changes. Next LAB-064 with separate approval. Ownership released.
+
+2026-12-29T22:04:38+03:00 Owner requested sync and push. Own local ledger, handoff and history until remote tips verified. Only integration is ahead, by 0e935d9. No upstream or live changes.
+
+## LAB-065 — Unify AMD Gamescope selection and attach | done | unclaimed | Bazzite AMD fork
+
+2026-12-29T22:02:55+03:00 LAB-065 local integration 0e935d9 supersedes both standalone candidates. 90 tests passed and 21 replay cases agreed across two simulated AMD pairs. No install or push. Use LAB-064 for the single combined hardware run, subject to approval. Installed and published integration still 312711f. Local coordination edits remain uncommitted. Ownership released.
+
+2026-12-29T21:59:23+03:00 Owner requested removing model restrictions for routing and reconciling LAB-059 with LAB-063 in the fork. Own local/amd-gamescope-route from 312711f, egpu-generic, session hook, attach and Gamescope tests, integration ledger, replay, scope, handoff and history. Validate before fast-forward. No deployment or remote change.
+
+## LAB-067 — Manual attach while eDP is selected | done | unclaimed | Bazzite AMD
+
+2026-12-30T00:27:26+03:00 LAB-067 implemented in local integration 51bb578. Four regressions reproduced before editing. Passed 19 attach tests, 94 total, syntax, modetest and 28 paired simulations. Normal manual attach skips a verified matching route even with a move marker. Forced recovery still requests restart, avoiding DP wake and audio follow on a panel target. No Decky UI changes. Confirmation text can still predict a restart. No live install or push. Installed and published 0e935d9. EBUSY holder unverified. Next LAB-064 hardware retest requires approval for egpu-generic and Selfheal, then an eDP Game Mode test. Ownership released.
+
+2026-12-30T00:25:12+03:00 Owner authorized local manual attach fix. Own local/amd-manual-attach egpu-generic and attach tests, integration replay, ledger, history and handoff. Verify explicit force, saved target changes and idle panel behavior before local integration. No installation or hardware change.
+
+2026-12-30T00:23:35+03:00 LAB-067 owner confirmed both manual Attach presses. External DP woke but never displayed an image on either attempt. Steam returned on eDP. Both switches reported OUTPUT_CONNECTOR=eDP-1, yet the manual path requested DP wake and audio follow. The panel helper also restores DP on session exit. On the second restart logind returned EBUSY opening card2 (Z1); the next attempt succeeded. Holder unknown. Separate from automatic B2. No live changes. Ownership released. Review intended manual semantics before changing behavior. Keep explicit force and actual route changes distinct.
+
+2026-12-30T00:23:35+03:00 Own ledger, history and handoff through evidence recording only.
+
+## LAB-064 — Verify combined AMD routing on Legion | waiting-user | unclaimed | Bazzite AMD
+
+2026-12-30T00:39:05+03:00 LAB-064 Decky Buddy 0.7.324 screen switch, 51bb578. Started Automatic RX/DP at 00:36:57 MSK. Two successful switch jobs. Z1/eDP at 00:37:17, DP Off 00:37:18. RX/DP again at 00:38:05, panel held Off. Owner confirmed returning to the external monitor required Setup. The main view gates shortcuts on on_egpu or egpu_handheld. Review the AMD panel path separately. No game render test. Back in KDE verified RX, DP On, panel disabled and HDMI sink. Saved explicit DP-1 as lab064-ui-20261230-003803.saved and restored Automatic, hook 1002:7590 DP-1,eDP-1. No push. B3 still pending.
+
+2026-12-30T00:33:37+03:00 LAB-064 / LAB-067 manual Attach retest passed on Bazzite 45.20261228, Legion Go S + RX 9060 XT, Decky Buddy 0.7.324. Installed and verified 51bb578 egpu-generic and Selfheal, backup egpu-lab067.acH1SlD2. Explicit eDP-1 on Z1, DP connected but Off. Owner confirmed four manual presses at 00:32:23–41 MSK without flicker. All four skipped restart with move marker present. Gamescope PID 3008558 unchanged until exit. DP restored at 00:32:51, KDE and Automatic at 00:32:53. Verified RX renderer, DP On, panel disabled, HDMI sink. About 10 s after last press before exit. No game, forced recovery or physical reconnect tested. EBUSY cause unresolved. Next B3 requires separate approval. No push. Ownership released.
+
+2026-12-30T00:31:15+03:00 Owner approved LAB-067 install. Own history, handoff and ledger. Backup egpu-lab067.acH1SlD2. No automated Attach.
+
+2026-12-30T00:27:26+03:00 Next validate 51bb578 manual attach on explicit eDP before B3. No new hardware approvals.
+
+2026-12-30T00:21:48+03:00 LAB-064 B1 measured Z1/eDP at 00:19:16 and DP Off at 00:19:17. B2 one automatic attach 00:19:28 returned 0. Same PID 2823756, eDP On and DP Off after 12 s, no deferred attach. Existing move marker short-circuited the handler. Separate read-only route check matched the panel. Manual attach jobs at 00:20:19 and 00:20:47 restarted Game Mode and requested DP wake. Confirm intent and visuals. DP restored at 00:21:17. KWin RX, DP On, panel Off, monitor audio selected. Automatic restored and hook checked. Test service finished. No further live actions approved. Ownership released.
+
+2026-12-30T00:18:17+03:00 Owner approved temporary eDP-1, KDE exit and one attach. Own ledger, history and handoff through verification. Baseline both preferences absent. Check egpu-lab064-b12.service journal before retry. Restore automatic on KDE return.
+
+2026-12-30T00:16:10+03:00 LAB-064 owner confirmed manual Safe Detach and USB4 reconnection. A1/A2 preceded the Decky update (0.7.322). PluginLoader installed 0.7.324 at 00:09:28 MSK and loaded it at 00:09:29. E1/E2 logged on 0.7.324, including Safe to unplug notice at 00:10:02 and RX/DP return. Visual confirmation of E1/E2 pending. Core and Selfheal version 0.7.324, all four 0e935d9 hashes still match. No new tests or system changes. Ownership released.
+
+2026-12-30T00:16:10+03:00 Own ledger, history and handoff through Decky version attribution only.
+
+2026-12-30T00:13:43+03:00 LAB-064 A1/A2 passed on 0e935d9. Owner confirmed full panel darkness and no visible artifacts. Separate later sequence: detach at 00:09:37, Gamescope Z1/eDP, USB4 disconnect and return, RX/DP at 00:10:29 on card0, panel off. Back in KDE with RX renderer and monitor sink. Confirm user actions before crediting E1/E2. A3 not established. No new live actions. Ownership released.
+
+2026-12-30T00:13:43+03:00 Own ledger, history and handoff through recording visual results only.
+
+2026-12-30T00:09:28+03:00 LAB-064 A1/A2 measured on 0e935d9, Bazzite 45.20261228. Waydroid stopped. At 00:08:44 Gamescope chose RX 9060 XT and DP-1. Buddy held eDP-1 off. At 00:08:59 one automatic egpu-generic attach returned 0 and explicitly skipped restart without a move marker. Same Gamescope PID 2688133 after 12 s. DP enabled On, eDP disabled Off before and after. No pending flags. Monitor audio sink still selected. No matching kernel reset or link loss. Transient test unit exited successfully. Visual confirmation pending. No new action approved. Ownership released.
+
+2026-12-30T00:07:51+03:00 Owner approved stopping Waydroid, closing KDE and A1–A2 once only. Own ledger, history and handoff through verification. Inspect journal for egpu-lab064-a12.service before any retry. No sleep or unplug.
+
+2026-12-29T22:22:38+03:00 LAB-064 installed 0e935d9 on Bazzite Deck 45.20261228, 7.3.9-ogc1.1. Verified 312711f baseline and all four new hashes, syntax, permissions and Selfheal files. Backup ~/.local/state/egpu-lab064.89uPkeOf. Automatic preference. Same KWin PID, Waydroid running. Installation only. A1 and A2 require new approval. Ownership released.
+
+2026-12-29T22:22:01+03:00 Installation and file checks only. Owner explicitly excluded logout. Keep Waydroid running. Baseline 312711f and Selfheal verified, backup ~/.local/state/egpu-lab064.89uPkeOf. No attach test.
+
+2026-12-29T22:21:04+03:00 Requested preflight. Own ledger, history, handoff and private backup staging through validation. Verify four files and preferences before installation or session approval.
+
+2026-12-29T22:02:55+03:00 Use integration 0e935d9 for both routing and saved-output checks. Supersedes the previous candidate below. Verify installed baseline, both scripts and Selfheal, then obtain approval for live actions.
+
+2026-12-29T21:55:23+03:00 Use a verified integration merge of 188f9c8, not the standalone script. Obtain approval before installing or changing sessions. Check Gamescope PID, deferred status, DP blanking, audio choice and real monitor return. No live action authorized.
+
+## LAB-063 — Align automatic attach with saved Game Mode output | done | unclaimed | Bazzite AMD
+
+2026-12-29T21:55:23+03:00 LAB-063 local implementation complete on local/legion-attach-route 188f9c8. See LABAMAN-SCOPE.md for replay and limitations. Temporary merge tests 84 integration and 26 upstream. Integration HEAD and installation unchanged. No publication or hardware action. Local notes and replay remain uncommitted. Ownership released.
+
+2026-12-29T21:52:24+03:00 Owner approved local implementation. Own local/legion-attach-route egpu-generic and test_bazzite_attach.py, integration replay_attach.py, scope notes, ledger, history and handoff. Checkpoint after fixture replay. No live actions or publication.
+
+2026-12-29T21:50:38+03:00 Proposed local fix before LAB-060. Pair explicit eDP, missing and returning saved DP, dual ports and pending-game tests. Preserve anti-loop, manual and forced paths. Await implementation decision.
+
+## LAB-062 — Check explicit panel and multi-output automatic attach | done | unclaimed | Bazzite AMD
+
+2026-12-29T21:50:38+03:00 LAB-062 replayed 20 cases per handler (312711f, 20cba77, fe1291d) with fixed integration hook. Keep LAB-011. Explicit eDP and non-first saved DP expose redundant requests and a false move marker. See LABAMAN-SCOPE.md and replay_attach.py. No runtime edits, live actions, commit or push. Prior local notes preserved. Ownership released.
+
+2026-12-29T21:48:45+03:00 Owner requested simulation. Own agent-context/replay_attach.py, LABAMAN-SCOPE.md, ledger, HISTORY and handoff through isolated replay. No production edits or hardware actions.
+
+2026-12-29T21:42:47+03:00 Replay full marker and route logic with explicit panel vs temporary fallback and non-first saved DP. Check audio and wake side effects before proposing changes. Simulation only.
+
+## LAB-061 — Sync fork branches and check overlapping responsibilities | done | unclaimed | Bazzite
+
+2026-12-29T21:42:47+03:00 LAB-061 synced 12 published tips, verified 312711f and ed7d659. No deployment or upstream changes. Kept LAB-011 after isolated replay and a historical skip. See LABAMAN-SCOPE.md. Local coordination edits remain uncommitted. Review LAB-062 before any LAB-060 live run. Ownership released.
+
+2026-12-29T21:40:44+03:00 Owner requested fork synchronization and duplicate behavior review. Own ledger, HISTORY, handoff and LABAMAN-SCOPE.md. Check existing tracked tips only, compare installed scripts and replay automatic attach with and without the guard. No deployment, new remote branches or upstream writes.
+
+## LAB-060 — Validate generalized automatic attach | deferred | unclaimed | Bazzite AMD
+
+2026-12-29T22:02:55+03:00 Consolidated into LAB-064. Do not schedule a separate installation or claim a hardware result.
+
+2026-12-29T21:35:30+03:00 Prepare an isolated comparison with 312711f. Obtain separate installation and hardware approval before testing automatic skip and real reconnect. No approval pending for a running command.
+
+## LAB-059 — Audit hardware checks and prototype automatic attach | done | unclaimed | local Bazzite AMD
+
+2026-12-29T21:35:30+03:00 Audit and local prototype 20cba77 complete. 23 standalone and 81 combined tests passed. No live validation or publication. See LABAMAN-SCOPE.md. Ownership released.
+
+2026-12-29T21:34:00+03:00 Owner approved phased generalization. Own ledger, handoff, HISTORY, LABAMAN-PR-DRAFTS, LABAMAN-SCOPE.md and isolated local/amd-attach-scope egpu-generic and tests/test_bazzite_attach.py. Checkpoint after fixture replay. Keep open PRs and deployment unchanged pending upstream scope feedback. No live action or publication.
+
+## LAB-058 — Review panel changes for upstream | done | unclaimed | Bazzite
+
+2026-12-29T21:35:30+03:00 Combined panel review complete. Keep ed7d659 after #17. Simulated DP rearm limitation recorded. No split submission. Ownership released.
+
+2026-12-29T20:01:45+03:00 Owner requested review and preparation only. Own ledger, HISTORY, handoff and PR drafts through isolated tests. Own local fix/bazzite-legion-edp and fix/bazzite-legion-dp snapshots through tree verification. No publication or hardware action.
+
+## LAB-057 — Submit Gamescope routing PR | done | unclaimed | Bazzite
+
+2026-12-29T19:12:39+03:00 Owner approved Gamescope topic push and PR. Own ledger, HISTORY, handoff and PR drafts through remote verification. No hardware changes. Codex gm57. 2026-12-29T19:13:19+03:00 LAB-057 published Gamescope routing at 02e7ed3 and verified https://github.com/denver8989/EGPU-Buddy/pull/17 open for review against master with five commits and four files. Repeated 28 Python tests, syntax checks and modetest shell tests on a simulated merge with fe1291d. No panel changes published. Ownership released.
+
+## LAB-056 — External DP blanking | done | unclaimed | Bazzite 83N6
+
+2026-12-29T20:00:27+03:00 Codex confirm56 owns ledger, HISTORY, handoff and PR drafts through visual sign-off. 2026-12-29T20:00:27+03:00 LAB-056 passed. Owner confirmed the external monitor stayed dark in Game Mode and returned correctly in KDE. Installed integration 312711f, panel topic ed7d659. Automatic routing restored. No additional sleep or detach test on this revision. Ownership released.
+
+Codex life56-live. 2026-12-29T19:40:36+03:00 LAB-056 installed 312711f with Selfheal, all four hashes verified. Gamescope Z1 eDP-1 120 Hz at 19:34:20. Independent helper logged DP off 19:34:21 and restore 0 at 19:38:10, before Gamescope service stopped at 19:38:11 and KWin started at 19:38:12. KDE rendered on RX, DP On and eDP Off. Automatic preference restored and verified 1002:7590 DP-1,eDP-1. Visual confirmation pending. No new logout approved. Ownership released.
+
+2026-12-29T19:33:51+03:00 Owner approved installation of 312711f, Selfheal, one KDE exit with eDP and return to automatic. Own four files, ledger, HISTORY and handoff through verification. 2026-12-29T19:34:19+03:00 LAB-056 installed 312711f, all four files verified. Backups ~/.local/state/egpu-lab056-life.Fqy4x9. One authorized Game Mode transition now with temporary eDP-1. Verify egpu-legion-dp-* service off and restore logs and KDE. Restore automatic mode after KDE by backing up temporary game-screen if still eDP-1. Both preference files originally absent.
+
+2026-12-29T19:20:58+03:00 Owner approved lifetime correction. Own session hook, crtc helper and tests on panel topic and integration, ledger, handoff and history through offline checks. Codex life56 released ownership pending approval for hardware validation. 2026-12-29T19:23:02+03:00 LAB-056 ed7d659 integrated in 312711f. A transient user service follows the original Gamescope invocation and PID outside its KillMode=mixed group. Real systemd test with fake DRM and a SIGKILLed dummy session logged off then restore 0. Topic 31 and integration 78 Python tests, shell syntax and modetest checks passed. Hardware still on 658b707. No push.
+
+Codex panel-live56. 2026-12-29T19:19:05+03:00 LAB-056 installed 658b707 on Bazzite 45.20261228. All four hashes verified after KDE return. At 19:16:33 Gamescope used Z1 eDP-1 120 Hz. Helper PID 2281010 logged DP off at 19:16:34, confirmed by owner photo. At 19:17:37 systemd killed that PID with SIGKILL during Gamescope teardown. No helper restore log. KWin started at 19:17:39. RX rendering, DP On and eDP Off confirmed. Automatic preference restored and hook returned 1002:7590 DP-1,eDP-1. Review independent cleanup before claiming guaranteed restore. No additional logout approved. Ownership released.
+
+2026-12-29T19:15:54+03:00 Owner approved four files, temporary eDP choice, one KDE exit and restoration of automatic selection. Own ledger, HISTORY, handoff and installed copies through verification. 2026-12-29T19:16:32+03:00 LAB-056 installed four verified files from 658b707. Backup ~/.local/state/egpu-lab056-install.dGV8ao. Buddy temporarily set eDP-1. Approved one transition now. Check journal for Buddy DP: off and restore, Gamescope and KWin. After KDE return restore automatic selection by backing up the test game-screen only if still eDP-1. Both preference files originally absent.
+
+2026-12-29T19:02:17+03:00 Owner requested permanent fork implementation. Own panel topic and integration session hook, crtc helper, tests, ledger, history and handoff through offline checks. Codex dp56-impl. 2026-12-29T19:05:24+03:00 LAB-056 implementation a2e56ae on fix/bazzite-legion-panel integrated in 658b707. Explicit eDP preference only, single connected DP on removable RX. Checks Gamescope PID and invocation, panel route and DPMS property. Holds RX DRM master while blanked. Restores on session exit or lost panel if the same connector is still connected. No permanent version installed or pushed. 30 topic and 77 integration Python tests, shell syntax and modetest suite passed. Replayed real journal and modetest with mocked writes. Only the earlier temporary prototype ran on hardware. Ownership released. Await approval for installation and a fresh session test.
+
+2026-12-29T18:48:48+03:00 Codex dp56-visual owns ledger, HISTORY and handoff through visual confirmation. Ownership released. 2026-12-29T18:48:48+03:00 LAB-056 trial3 visually confirmed. External monitor dark with Steam visible on the handheld during the 71.45 s hold. Transition flicker unverified. Session-only experiment, no permanent fix. LAB-055 automatic selection still pending. Test eDP-1 pick remains because sudo reported no new privileges. No new session approved.
+
+2026-12-29T18:45:19+03:00 Owner approved session length Game Mode trial. Own temporary trial3.py, ledger, HISTORY and handoff through verification. Codex dp56c. 2026-12-29T18:47:55+03:00 LAB-056 trial3 on 83N6. Gamescope selected Z1 and eDP-1 at 18:45:33. DP turned off at 18:45:39 and stayed off for 71.45 seconds until Gamescope exited. DP restored at 18:46:51 before KWin started at 18:46:52. Both outputs briefly on at 18:46:53. Later KDE DP On and eDP Off. Verify visual behavior during both transitions. No permanent fix installed. Saved eDP-1 remains pending cleanup. Ownership released.
+
+2026-12-29T18:44:07+03:00 Codex dp56-photo owns ledger, HISTORY and handoff through visual verification. Ownership released. 2026-12-29T18:44:07+03:00 LAB-056 owner confirmed monitor went dark and returned showing prior desktop content alongside Game Mode on eDP. Trial explicitly restored DP at 18:37:37. KWin was stopped from 18:37:09 to 18:42:44. Timed DPMS test verified. Session-long blanking and handoff remain untested. Saved eDP-1 still set. No further logout approved.
+
+2026-12-29T18:37:06+03:00 Owner approved one repeat with trial2.py. Own ledger, HISTORY and handoff through verification. Codex dp56b. 2026-12-29T18:43:31+03:00 LAB-056 trial2 verified Z1 and eDP-1 at 1920x1200 120 Hz. DPMS on RX DP-1 changed to Off at 18:37:22 and On at 18:37:37, both calls returned zero. Panel stayed On at both observations. Later KDE DP On, eDP Off. Visual result pending. No persistent DPMS change. Temporary eDP-1 preference still needs restoration after tests. Ownership released.
+
+2026-12-29T18:33:19+03:00 Owner approved one Game Mode transition and a 15 second external DPMS test. Own ledger, HISTORY and handoff through verification. Inspect journalctl --user -u legion-dp56. No permanent display changes. Codex dp-56. 2026-12-29T18:36:17+03:00 LAB-056 first trial stopped before opening DRM. Reading Gamescope environ failed with EACCES. Owner photo confirms desktop frame still visible. User journal verified Z1/card2/eDP-1 for PID 1764784. Prepared ~/.local/state/egpu-dp56.xqdc6Z/trial2.py with journal guard, tested offline. Back in KDE with eDP-1 preference still saved. Another logout requires approval. Ownership released.
+
+## LAB-055 — Saved screen test | done | unclaimed | 83N6
+
+2026-12-29T19:00:38+03:00 Codex confirm55 owns ledger, HISTORY, handoff and PR drafts through visual sign-off. 2026-12-29T19:00:38+03:00 LAB-055 passed. Owner confirmed fast, smooth panel startup and DP return with the saved monitor absent at launch. Hardware evidence applies to integration b1aa317. Automatic selection restored. LAB-056 external blanking remains experimental. Ownership released.
+
+2026-12-29T18:53:09+03:00 Owner approved saved DP test, KDE exit and restoration of automatic selection. Own ledger, HISTORY and handoff through verification. Baseline both game-screen files absent. Wait for physical DP removal before switching.
+
+2026-12-29T18:55:09+03:00 Owner confirmed DP removal. DP-1 and EDID saved via Buddy. RX still attached, DP disconnected, panel enabled. Hook returned 1002:15bf eDP-1. Approved Game Mode transition now. Verify session before requesting DP return. Restore automatic selection after the cycle. Codex dp55. 2026-12-29T18:58:42+03:00 LAB-055 saved DP test verified in logs. With DP-1 saved and unplugged, Gamescope selected Z1 and eDP-1 at 1920x1200 120 Hz at 18:55:12. Buddy detected DP-1 at 18:56:56. A new Gamescope process selected RX 9060 XT and DP-1 at 1080p144 at 18:56:58. Repeated selections at 18:57:09 had the same PID. KDE started at 18:57:20. Both temporary preference files verified and moved to lab055-game-screen and lab055-game-screen.edid under /var/lib/nvegpu. Automatic mode restored. Visual confirmation pending. No new logout approved. Ownership released.
+
+2026-12-29T18:51:22+03:00 Codex auto55 owns ledger, HISTORY and handoff through cleanup verification. Ownership released. 2026-12-29T18:51:22+03:00 LAB-055 restored automatic routing. Codex inherited NoNewPrivs=1 from a ChatGPT child process. The system manager authorized a one-shot move of the temporary game-screen file to /var/lib/nvegpu/lab056-saved-edp via systemd-run --system --wait --collect. No policy changes. Both preference files absent. Hook dry run selected 1002:7590 DP-1,eDP-1. No new login or installation. Missing saved DP test still pending.
+
+2026-12-29T18:30:34+03:00 Codex screen-photo owns ledger, HISTORY and handoff through photo and journal review. Ownership released. 2026-12-29T18:30:34+03:00 LAB-055 partial. KWin and Plasma stopped at 18:24:07. Gamescope selected Z1 and eDP-1 at 1920x1200 120 Hz at 18:24:08. Owner photo confirms Steam on panel but prior desktop contents visible on external DP, both outputs enabled and On. KWin only restarted at 18:25:19. Suspect retained frame, exact mechanism unknown. KDE now DP on, eDP off. Temporary eDP-1 pick still present. Restore automatic selection after tests. No further logout approved.
+
+2026-12-29T18:23:37+03:00 Owner requested start. Own ledger, HISTORY, handoff and two user session hook copies through installation and route check. Baseline no saved pick. Codex screen-55 released ownership. 2026-12-29T18:24:07+03:00 LAB-055 approved Game Mode transition with DP connected. Both user hooks match b1aa317, backup ~/.local/state/egpu-screen-55.dsyeX0. Buddy saved eDP-1 and preflight selected 1002:15bf eDP-1. Verify actual Gamescope route after this timestamp and ask about Steam visibility. Original game-screen and game-screen.edid absent. Restore automatic selection after tests. No approval for another logout.
 
 ## LAB-054 — Combine Gamescope routing and panel fallback | done | unclaimed | Bazzite
 

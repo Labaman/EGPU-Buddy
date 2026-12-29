@@ -69,29 +69,37 @@ On 0.7.323, four of eleven simulated cases failed before the fix. All eleven pas
 
 ## Select a removable GPU for stock Gamescope on Bazzite
 
-`fix/bazzite-amd-gamescope` · `02e7ed3` → `denver8989:master` · `fe1291d`
+`fix/bazzite-amd-gamescope` · `02e7ed3` → `denver8989:master` · `fe1291d` · [submitted as PR #17](https://github.com/denver8989/EGPU-Buddy/pull/17)
 
-On Bazzite, Game Mode can start on the wrong GPU or show a black handheld screen when the dock has no monitor. Install a stock Gamescope session hook for AMD/Intel installs that selects a connected removable GPU. On Legion Go S 83N6 with RX 9060 XT, select the Z1 Extreme for the panel when needed and preserve an absent monitor preference for the next launch. Safe Detach clears the selection.
+On Bazzite, Game Mode can start on the wrong GPU or show a black handheld screen when the dock has no monitor. Install a stock Gamescope session hook for AMD/Intel installs that selects a connected removable GPU. On Legion Go S 83N6 with RX 9060 XT, select the Z1 Extreme for the panel when needed and preserve an absent monitor preference for the next launch. During Safe Detach the hook clears the session overrides.
 
-On my Legion Go S with AG02 and RX 9060 XT, earlier integration builds passed cold boot without DP, monitor return and Safe Detach with reconnect. The final saved-screen changes were tested with simulated devices only. All 28 Python tests passed on the merge with master, including 13 Gamescope tests. No physical NVIDIA or Intel tests.
+On my Legion Go S with AG02 and RX 9060 XT, earlier integration builds passed cold boot without DP, monitor return and Safe Detach with reconnect. I tested both saved choices in the integration build. With the panel selected, Steam appeared on the handheld while DP remained connected. With DP selected but unplugged, Steam started on the Z1 at 120 Hz and switched smoothly to the RX at 144 Hz on reconnect. A connected external monitor can retain the previous desktop frame during panel use. External display blanking is a separate issue. All 28 Python tests passed on the merge with master, including 13 Gamescope tests. No physical NVIDIA or Intel tests.
 
 **Release note** — Select a connected removable GPU for stock Gamescope (Bazzite AMD/Intel session installs only, NVIDIA unchanged).
 
-## Keep the Legion Go S panel off while Gamescope drives the RX 9060 XT
+## Blank the unused display in Game Mode on Legion Go S with RX 9060 XT
 
-`fix/bazzite-legion-panel` · `ec7c706` · depends on `fix/bazzite-amd-gamescope`
+`fix/bazzite-legion-panel` · `ed7d659` · depends on `fix/bazzite-amd-gamescope`
 
 The fix skips the NV GPU Buddy track even when an older AMD vendor file remains. Verified with a simulated installation.
 
 On Legion Go S 83N6, brightness zero can leave a faint glow. Validate the actual Gamescope route, disable the unique eDP CRTC and release DRM master while keeping the descriptor open. Close on session loss, detach, touch picture or monitor loss. Scope wake retries to the active session and restore saved brightness on detach. Only Bazzite AMD installations with 1002:15bf and removable 1002:7590 qualify.
 
-Run `python3 tests/test_legion_panel.py`. Twelve simulated checks passed. The child now checks the installed vendor, platform and APU before opening the device. These latest checks were exercised in fixtures only. In a real Game Mode start with the previous implementation on Bazzite 45, DP was enabled and On, eDP was disabled and Off, and the DRM master release succeeded. A physical Game Mode cycle restored the internal display on Safe Detach and disabled it again after USB4 reconnect. In a short suspend with Horizon Zero Dawn Remastered running, the helper reported eDP off 1.13 s after suspend exit. On the final cold boot with the dock connected, Gamescope selected RX and DP-1 at 1080p144 and Buddy held eDP off. An earlier boot was cut short by the shutdown guard.
+When the handheld panel is explicitly selected, the external monitor can keep showing the previous desktop frame. A separate transient user service checks the Gamescope route, blanks the single connected DP monitor and restores it when Gamescope exits.
 
-**Release note** — Keep eDP off in Game Mode and restore the panel on detach (Bazzite AMD on Legion Go S 83N6 with RX 9060 XT only, other setups unchanged).
+I verified this on Bazzite 45 with a Legion Go S 83N6, AG02 and RX 9060 XT using the integration build. Steam ran on the Z1 at 120 Hz. The monitor stayed dark for 3 minutes 49 seconds and came back on return to KDE. The helper logged a successful restore two seconds before KWin started. KWin rendered on the RX. I did not repeat sleep or Safe Detach with this revision.
+
+Earlier hardware checks for the internal panel follow. In a real Game Mode start with the previous implementation on Bazzite 45, DP was enabled and On, eDP was disabled and Off, and the DRM master release succeeded. A physical Game Mode cycle restored the internal display on Safe Detach and disabled it again after USB4 reconnect. In a short suspend with Horizon Zero Dawn Remastered running, the helper reported eDP off 1.13 s after suspend exit. On the final cold boot with the dock connected, Gamescope selected RX and DP-1 at 1080p144 and Buddy held eDP off. An earlier boot was cut short by the shutdown guard.
+
+The external helper exits if the panel becomes inactive. I have not verified that DP stays dark across suspend with the handheld screen selected.
+
+**Release note** — Blank the unused screen in Game Mode and restore it on exit or detach (Bazzite AMD on Legion Go S 83N6 with RX 9060 XT only, other setups unchanged).
 
 ## Avoid restarting a running Gamescope session on a redundant DRM attach
 
 `fix/bazzite-repeated-attach` · `b977a73`
+
+Local review note (omit from PR). The broader prototype 20cba77 is separate and simulated only. See LABAMAN-SCOPE.md. The draft below covers b977a73.
 
 The fix skips the NV GPU Buddy track even when an older AMD vendor file remains. Verified with a simulated installation.
 
