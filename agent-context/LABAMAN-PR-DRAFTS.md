@@ -1,6 +1,6 @@
 # Local EGPU Buddy PR drafts
 
-As of 29 December 2026, upstream master was at `e40f89e` (0.7.323). Keep these drafts on the integration branch. Recheck the base, diff and owner approval before submission. Submit each change from its topic branch. Omit the branch and revision metadata from the PR body. No releases have been built.
+As of 29 December 2026, upstream master was at `fe1291d` (0.7.324). Keep these drafts on the integration branch. Recheck the base, diff and owner approval before submission. Submit each change from its topic branch. Omit the branch and revision metadata from the PR body. No releases have been built.
 
 ## Fix the modetest package hint on Bazzite
 
@@ -49,7 +49,7 @@ Run `python3 tests/test_bazzite_recorder.py`. Two of four fixtures reproduced pr
 
 ## Recompute KWin routing after Safe Detach on Bazzite
 
-`Labaman:fix/bazzite-kwin-env` · `ad84b77` → `denver8989:master` · `e40f89e` · submitted as [PR #15](https://github.com/denver8989/EGPU-Buddy/pull/15)
+`Labaman:fix/bazzite-kwin-env` · `ad84b77` → `denver8989:master` · `e40f89e` · merged as [PR #15](https://github.com/denver8989/EGPU-Buddy/pull/15)
 
 After Safe Detach, KWin can inherit the internal GPU render node when the eGPU reconnects. On Bazzite AMD/Intel installs, clear only routing values matching the previous generated file before recomputing them. An identical manual override is indistinguishable from an inherited value.
 

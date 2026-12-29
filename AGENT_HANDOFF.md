@@ -1,4 +1,6 @@
-# Labaman — handoff as of 2026-12-29T11:57:42+03:00
+# Labaman — handoff as of 2026-12-29T15:06:07+03:00
+
+2026-12-29T15:06:07+03:00 LAB-048 integrated upstream fe1291d and separate KDE monitor return fix 67ca8ed in 8812673. Offline checks passed. The live predicate matched the active RX desktop. Hardware cycle pending under LAB-047. Ownership released. PR #15 merged. See LABAMAN for exact helper comparison. Next check monitor return with a fresh docked login before a detach creates the moved marker. Require saved work and separate approval for deployment and live cycles.
 
 2026-12-29T11:57:42+03:00 LAB-047 paused after a confirmed unintended Buddy logout on monitor return in KDE. Owner reported Konsole blocked logout and no manual exit. Save work before any further display test. Next reproduce the redundant KDE attach offline. No runtime edits or installation. The temporary read-only display monitor expires around 12:19 MSK. No further live tests authorized.
 

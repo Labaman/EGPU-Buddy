@@ -1,10 +1,10 @@
-# Labaman — task ledger as of 2026-12-29T15:03:51+03:00
+# Labaman — task ledger as of 2026-12-29T15:06:07+03:00
 
 Each done state covers only the stated result. Owner approval covered local fixes and the listed completed tests. Earlier permissions are exhausted. See LAB-022 for the fork publication. See LAB-038 for the first upstream PR. No release. See LABAMAN.md for measurements and limitations and HISTORY.md for the timeline. Unclaimed tasks have no reserved files.
 
-## LAB-048 — Monitor return on an active RX desktop | active | Codex kde-48 | Bazzite 83N6 AMD
+## LAB-048 — Monitor return on an active RX desktop | done | unclaimed | Bazzite 83N6 AMD
 
-2026-12-29T15:03:51+03:00 Own local upstream sync, integration handoff, ledger, HISTORY, LABAMAN, PR drafts and integration_eGPU.md. Own egpu-generic and tests/test_bazzite_kde_attach.py on fix/bazzite-kde-monitor-return from fe1291d. Checkpoint after offline regression checks. Record the PR #15 hardware scope separately.
+2026-12-29T15:03:51+03:00 Own local upstream sync, integration handoff, ledger, HISTORY, LABAMAN, PR drafts and integration_eGPU.md. Own egpu-generic and tests/test_bazzite_kde_attach.py on fix/bazzite-kde-monitor-return from fe1291d. Codex kde-48. 2026-12-29T15:06:07+03:00 LAB-048 integrated upstream fe1291d and separate KDE monitor return fix 67ca8ed in 8812673. Offline checks passed. The live predicate matched the active RX desktop. Hardware cycle pending under LAB-047. Ownership released.
 
 ## LAB-047 — Monitor loss and unintended KDE logout | deferred | unclaimed | Bazzite AMD 83N6
 

@@ -1,5 +1,15 @@
 # Labaman fork — Legion Go S
 
+## LAB-048
+
+2026-12-29T15:06:07+03:00 LAB-048 integrated upstream fe1291d and separate KDE monitor return fix 67ca8ed in 8812673. Offline checks passed. The live predicate matched the active RX desktop. Hardware cycle pending under LAB-047. Ownership released.
+
+The installed KWin helper, Selfheal copy, hardware build 51c711b and PR #15 merge dae96b4 all have blob 7763b3ee274f937969532e083c4a157b5e3d0b4e. Earlier LAB-007 exercised this helper in a fork build. The later upstream fe1291d adds a separate Bazzite NVIDIA check at startup. No complete 0.7.324 hardware cycle yet.
+
+On a simulated 83N6 a returning monitor caused logout on fe1291d. The dedicated topic passed three regression tests and 15 upstream KWin tests. Integration passed 68 Python tests and the installer suite. A read-only evaluation against live KWin reported card1 and DP-1 and selected the skip. The check requires a connected output, KWin routing to this card first and the RX 9060 XT renderer. Missing or unexpected support information falls back to existing behavior. The simulated tests do not establish the timing of a real reconnect.
+
+For LAB-047 capture the first monitor return after a fresh login with the RX attached and no moved marker. Check the same KWin PID, no logout request, active external mode and panel state for over two minutes. Separately verify real KDE Safe Detach, internal rendering and USB4 reconnect. Record the exact build for each run.
+
 ## LAB-047
 
 2026-12-29T11:57:42+03:00 LAB-047 paused after a confirmed unintended Buddy logout on monitor return in KDE. Owner reported Konsole blocked logout and no manual exit. Save work before any further display test. Next reproduce the redundant KDE attach offline. No runtime edits or installation.

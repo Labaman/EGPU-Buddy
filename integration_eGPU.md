@@ -1,10 +1,14 @@
 # EGPU Buddy integration plan
 
-## Upstream sync — 29 December 2026
+## Integration 8812673 — 0.7.324
+
+Upstream now includes PRs #14 and #15. Keep the NVIDIA monitor fallback from fe1291d. For Bazzite 83N6 with RX 9060 XT, topic 67ca8ed handles automatic monitor return in a running KDE session. See [LAB-048](agent-context/LABAMAN.md#lab-048) for evidence and pending checks. Keep this change separate from the Gamescope attach topic.
+
+## Historical upstream sync — 29 December 2026
 
 Integration c907d23 includes upstream 0.7.323 at e40f89e. The installer hint is now upstream via [PR #14](https://github.com/denver8989/EGPU-Buddy/pull/14). The eight fixes remain in the build. Seven are still separate upstream candidates. KWin is next. Runtime and tests match 7a01921.
 
-## Current integration — 29 December 2026
+## Historical integration — 29 December 2026
 
 LAB-041 selected `local/legion-base` (7a01921). Integration c6c2035 has the same
 runtime and tests. Retain the installer hint, KWin and Gamescope routing,
