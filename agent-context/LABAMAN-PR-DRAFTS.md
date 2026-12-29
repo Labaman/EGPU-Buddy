@@ -4,7 +4,7 @@ As of 29 December 2026, upstream master was at `fe1291d` (0.7.324). Keep these d
 
 ## Skip redundant KDE logout when a monitor reconnects on Bazzite (Legion Go S + RX 9060 XT)
 
-`Labaman:fix/bazzite-kde-monitor-return` · `67ca8ed` → `denver8989:master` · `fe1291d` · local draft
+`Labaman:fix/bazzite-kde-monitor-return` · `67ca8ed` → `denver8989:master` · `fe1291d` · [submitted as PR #16](https://github.com/denver8989/EGPU-Buddy/pull/16)
 
 Reconnecting a monitor can trigger automatic attach and log out Plasma even when KWin is already rendering on the eGPU.
 

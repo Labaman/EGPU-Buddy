@@ -1,6 +1,10 @@
-# Labaman — task ledger as of 2026-12-29T18:03:34+03:00
+# Labaman — task ledger as of 2026-12-29T18:10:49+03:00
 
 Each done state covers only the stated result. Owner approval covered local fixes and the listed completed tests. Earlier permissions are exhausted. See LAB-022 for the fork publication. See LAB-038 for the first upstream PR. No release. See LABAMAN.md for measurements and limitations and HISTORY.md for the timeline. Unclaimed tasks have no reserved files.
+
+## LAB-053 — Submit KDE monitor return PR | done | unclaimed | Bazzite 83N6 AMD
+
+2026-12-29T18:09:34+03:00 Owner approved topic push and PR. Own ledger, HISTORY, PR drafts and handoff through verification of the published PR for 67ca8ed. Codex kde-submit-53. 2026-12-29T18:10:49+03:00 LAB-053 published only fix/bazzite-kde-monitor-return at 67ca8ed. Verified https://github.com/denver8989/EGPU-Buddy/pull/16 open for review against master with two files. No system changes. Ownership released.
 
 ## LAB-052 — Prepare KDE monitor return PR | done | unclaimed | Bazzite 83N6 AMD
 
