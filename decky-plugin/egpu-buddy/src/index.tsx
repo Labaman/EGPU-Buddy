@@ -8,6 +8,7 @@ import qrcode from "qrcode-generator";
 type Status = {
   track?: string;   // "nv-gpu-buddy": NV GPU Buddy mode (built-in NVIDIA card, experimental)
   present: boolean; bdf: string; driver_loaded: boolean; game_mode: boolean; game_running: boolean; ogui?: boolean;
+  amd_panel?: boolean;
   attach_pending: boolean; on_egpu: boolean; ally_xgm?: boolean; dock?: string; xgm?: { intro_seen_plugin?: boolean; fan?: string; curve?: number[]; light?: boolean | null; effect?: string; color?: string; speed?: string; brightness?: number; offset?: number[]; power_target?: number | null; live?: { target?: number; cap?: number; draw?: number } }; egpu_handheld?: boolean; handheld_displays?: { name: string; model: string; detail: string; xr?: boolean; brand?: string }[]; output: string;
   gm_status: { state?: string; message?: string }; desktop_status: { state?: string; message?: string };
   link: { speed: string; width: string }; displays: { name: string; enabled: boolean; model: string; detail: string; state: string }[]; audio_sink: string;
@@ -924,7 +925,8 @@ function Content() {
           {s?.game_mode && (s.on_egpu || s.egpu_handheld) && !s.output.startsWith("eDP") && su?.installed_vendor !== "amd" && (
             <PanelSectionRow><Focusable flow-children="row" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: "13px" }}>
               <span>Game Mode is on {screenName(s)}</span>{gear(s.output.split(",")[0], screenName(s))}</Focusable></PanelSectionRow>)}
-          {s?.game_mode && (s.on_egpu || s.egpu_handheld) && screenTargets(s, tvWakes).filter((t) => t.name !== s.output).map((t) => (
+          {s?.game_mode && (s.on_egpu || s.egpu_handheld || s.amd_panel) && screenTargets(s, tvWakes)
+            .filter((t) => t.name !== s.output && (!s.amd_panel || s.displays.some((d) => d.name === t.name))).map((t) => (
             <PanelSectionRow key={t.name}><Focusable flow-children="row" style={{ position: "relative" }}><ButtonItem layout="below" disabled={busy || gameUp}
               onClick={() => showModal(<ConfirmModal strTitle={`Show Game Mode on ${t.label}`} strDescription={`${t.detail}\n\nGame Mode restarts on that screen (the current one goes dark for a few seconds). Switch back the same way.`}
                 strOKButtonText="Switch" onOK={() => run(() => setGameScreen(t.name))} />)}>

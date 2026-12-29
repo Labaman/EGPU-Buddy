@@ -2792,6 +2792,10 @@ class Plugin:
             "track": "nv-gpu-buddy" if _track() else "",
             "ts": time.time(),
         }
+        # Gamescope can run on the panel GPU while a monitor on the AMD eGPU is available.
+        if (IS_BAZZITE and game_mode and output == "eDP-1" and not hh and not status["track"]
+                and status["vendor"] == "amd" and status["displays"] and _installed_vendor() == "amd"):
+            status["amd_panel"] = True
         return status
 
     # Setup > Screen settings: the resolution and refresh for one screen (its own EDID modes the kernel offers) and
