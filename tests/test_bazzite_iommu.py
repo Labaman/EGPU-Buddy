@@ -19,7 +19,7 @@ class KernelArgs(unittest.TestCase):
         self.args = source.split('WANT="')[1].split('"')[0].replace(PT, "")
         self.blacklist = " rd.driver.blacklist=nouveau modprobe.blacklist=nouveau"
         for path in ("/proc/cmdline", "/etc/os-release", "/etc/nv-egpu-buddy",
-                     "/sys/bus/pci/devices"):
+                     "/sys/bus/pci/devices", "/sys/class/dmi/id/product_name"):
             source = source.replace(path, str(self.root / Path(path).name))
         (self.root / "helper").write_text(source)
         (self.root / "nv-egpu-buddy").mkdir()
@@ -38,6 +38,88 @@ class KernelArgs(unittest.TestCase):
         (self.root / "config").write_text(base + " " + config)
         return subprocess.run(["bash", "helper", mode, "--dry-run"], cwd=self.root, text=True,
                               env={"bazzite_dma": "1", "PATH": f"{self.root}:/usr/bin:/bin"}, capture_output=True)
+
+    def legion(self):
+        (self.root / "product_name").write_text("83N6\n")
+        self.args = "nvidia-drm.modeset=1"
+        return "pci=realloc=on,hpmemsize=512M,hpmemprefsize=16G"
+
+    def test_legion_clean_install(self):
+        pci = self.legion()
+        p = self.invoke("--apply")
+        self.assertEqual(p.returncode, 0, p.stderr)
+        self.assertEqual(p.stdout.split(), ["would", "run:", "rpm-ostree", "kargs"] + [
+            "--append-if-missing=" + t for t in
+            ["nvidia-drm.modeset=1", pci + ",noaer", "thunderbolt.host_reset=0",
+             "pcie_ports=native", *self.blacklist.split()]])
+        self.assertIn("--append-if-missing=" + PT, self.invoke("--apply", config="quiet").stdout)
+
+    def test_legion_existing_install(self):
+        pci = self.legion()
+        for token in (pci, pci + ",noaer"):
+            with self.subTest(token=token):
+                args = f"{DMA} {token} thunderbolt.host_reset=0 pcie_ports=native"
+                for mode in ("--check", "--written", "--apply"):
+                    p = self.invoke(mode, running=args, config=args)
+                    self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+                self.assertIn("--append-if-missing=" + token, p.stdout.split())
+                self.assertNotIn("--delete", p.stdout)
+                self.assertNotIn(PT, p.stdout)
+                self.assertEqual(self.invoke("--pending", config=args).returncode, 0)
+                for required in args.split()[1:]:
+                    incomplete = args.replace(required, "")
+                    self.assertEqual(self.invoke("--check", running=incomplete).returncode, 1)
+                    self.assertEqual(self.invoke("--written", config=incomplete).returncode, 1)
+
+    def test_legion_running_and_next_are_independent(self):
+        pci = self.legion()
+        for running, saved in [(pci, pci + ",noaer"), (pci + ",noaer", pci)]:
+            config = f"{DMA} {saved} thunderbolt.host_reset=0 pcie_ports=native"
+            self.assertEqual(self.invoke("--pending", running=running, config=config).returncode, 0)
+            p = self.invoke("--apply", running=running, config=config)
+            self.assertIn("--append-if-missing=" + saved, p.stdout.split())
+
+    def test_legion_custom_pci_preserved(self):
+        pci = self.legion()
+        for token in ("pci=custom", pci + ",custom", "pci=custom " + pci, pci + " " + pci + ",noaer"):
+            p = self.invoke("--apply", config=f"{DMA} {token}")
+            self.assertEqual(p.returncode, 1)
+            self.assertNotIn("would run", p.stdout)
+
+    def test_legion_reapply_to_staged_deployment(self):
+        pci = self.legion()
+        # Run the write path against a stand-in that only updates a temp file.
+        (self.root / "rpm-ostree").write_text("""#!/bin/sh
+set -eu
+[ "$1" = kargs ]
+shift
+if [ "$#" = 0 ]; then cat config; exit 0; fi
+for arg do
+    case "$arg" in --append-if-missing=*) t=${arg#*=} ;; *) exit 2 ;; esac
+    case " $(cat config) " in *" $t "*) ;; *) printf ' %s' "$t" >>config ;; esac
+done
+""")
+        self.invoke("--check")
+        for initial in ("", pci, pci + ",noaer"):
+            cfg = self.root / "config"
+            cfg.write_text(f"quiet {DMA} {initial}")
+            expected = initial or pci + ",noaer"
+            for mode in ("--apply", "--written", "--pending", "--apply", "--written"):
+                p = subprocess.run(["bash", "helper", mode], cwd=self.root, timeout=5,
+                                   env={"PATH": f"{self.root}:/usr/bin:/bin"}, capture_output=True)
+                self.assertEqual(p.returncode, 0, (mode, p.stderr, p.stdout))
+            self.assertCountEqual(cfg.read_text().split(), (
+                f"quiet {DMA} {expected} nvidia-drm.modeset=1 thunderbolt.host_reset=0 "
+                f"pcie_ports=native{self.blacklist}").split())
+
+    def test_legion_scope(self):
+        self.legion()
+        for case in (dict(vendor="nvidia"), dict(vendor=""), dict(track="nv-gpu-buddy"),
+                     dict(os_id="steamos"), dict(os_id="cachyos")):
+            with self.subTest(case=case):
+                args = self.invoke("--apply", **case).stdout
+                for token in ("pcie_aspm=off", "thunderbolt.clx=0", PT):
+                    self.assertIn("--append-if-missing=" + token, args.split())
 
     def test_selfheal(self):
         for mode in ("--check", "--written", "--apply"):
