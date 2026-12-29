@@ -1,5 +1,7 @@
 # Labaman fork — Legion Go S
 
+2026-12-29T16:00:57+03:00 LAB-047 T5 and T6 passed on 6ee4ddc. Owner confirmed Steam appeared quickly on the panel and backlight went fully off after DP returned. T7 cold start authorized after the fix. Pre-poweroff checkpoint, boot 623f77b0. Ownership released.
+
 ## LAB-051
 
 29 December 2026 MSK, Bazzite 45, 83N6, RX 9060 XT. Owner confirmed manual return to KDE after the original T6. Prioritized correction before T7. Regression reproduced with empty route on the previous hook. Local 6ee4ddc passed 70 Python tests and shell syntax. With approval, updated the user hook and Selfheal copy, verified both against source. Backup ~/.local/state/egpu-lab051.hxfC06BV.

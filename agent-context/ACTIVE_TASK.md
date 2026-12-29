@@ -1,4 +1,4 @@
-# Labaman — task ledger as of 2026-12-29T15:59:50+03:00
+# Labaman — task ledger as of 2026-12-29T16:00:57+03:00
 
 Each done state covers only the stated result. Owner approval covered local fixes and the listed completed tests. Earlier permissions are exhausted. See LAB-022 for the fork publication. See LAB-038 for the first upstream PR. No release. See LABAMAN.md for measurements and limitations and HISTORY.md for the timeline. Unclaimed tasks have no reserved files.
 
@@ -19,6 +19,8 @@ Each done state covers only the stated result. Owner approval covered local fixe
 2026-12-29T15:03:51+03:00 Own local upstream sync, integration handoff, ledger, HISTORY, LABAMAN, PR drafts and integration_eGPU.md. Own egpu-generic and tests/test_bazzite_kde_attach.py on fix/bazzite-kde-monitor-return from fe1291d. Codex kde-48. 2026-12-29T15:06:07+03:00 LAB-048 integrated upstream fe1291d and separate KDE monitor return fix 67ca8ed in 8812673. Offline checks passed. The live predicate matched the active RX desktop. Hardware cycle pending under LAB-047. Ownership released.
 
 ## LAB-047 — Monitor loss and unintended KDE logout | deferred | unclaimed | Bazzite AMD 83N6
+
+2026-12-29T16:00:57+03:00 Own ledger, HISTORY, LABAMAN and handoff through pre-poweroff checkpoint. Codex cold-47. 2026-12-29T16:00:57+03:00 LAB-047 T5 and T6 passed on 6ee4ddc. Owner confirmed Steam appeared quickly on the panel and backlight went fully off after DP returned. T7 cold start authorized after the fix. Pre-poweroff checkpoint, boot 623f77b0. Ownership released.
 
 2026-12-29T15:55:09+03:00 Own ledger, handoff, HISTORY and LABAMAN for the T5/T6 visual report. Codex visual-47. 2026-12-29T15:55:09+03:00 LAB-047 owner confirmed T5 failed (black backlit panel, no Steam UI) and T6 partially recovered (external image, black panel still lit). T7 pending separate poweroff consent. Ownership released.
 

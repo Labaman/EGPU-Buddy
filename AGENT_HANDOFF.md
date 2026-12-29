@@ -1,4 +1,6 @@
-# Labaman — handoff as of 2026-12-29T15:59:50+03:00
+# Labaman — handoff as of 2026-12-29T16:00:57+03:00
+
+2026-12-29T16:00:57+03:00 LAB-047 T5 and T6 passed on 6ee4ddc. Owner confirmed Steam appeared quickly on the panel and backlight went fully off after DP returned. T7 cold start authorized after the fix. Pre-poweroff checkpoint, boot 623f77b0. Ownership released. Owner will unplug only DP after poweroff. Verify new boot, first session and its DRM and renderer before assessing T7. Check the Plasma login drop-in and report actual startup mode.
 
 2026-12-29T15:59:50+03:00 LAB-051 installed 6ee4ddc. T5/T6 telemetry confirmed Z1 eDP then RX DP and eDP Off. Await visual feedback before T7. Ownership released.
 
