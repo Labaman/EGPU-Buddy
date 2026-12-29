@@ -1,5 +1,21 @@
 # Coordination history
 
+2026-12-29T11:12:51+03:00 LAB-041 adopted local/legion-base 7a01921 in integration commit c6c2035. Keep all eight fixes including Flight Recorder. Retired the profile switches. Offline validation only. No installation or publication. Ownership released.
+
+2026-12-29T10:41:59+03:00 LAB-040 checked mixed detector versions offline. Keep 7a01921 as the daily candidate. Leave 72028e3 isolated. No installation or publication. Ownership released.
+
+2026-12-29T10:37:59+03:00 LAB-038 submitted [PR #14](https://github.com/denver8989/EGPU-Buddy/pull/14) from Labaman:fix/bazzite-modetest at 55f62d8 against master at 4ae6d0d. Verified open, ready for review, four files and approved text. No attachment, branch push or merge. Ownership released.
+
+2026-12-29T10:35:35+03:00 LAB-038 prepared the first PR locally. See LABAMAN-PR-DRAFTS.md. Verified 55f62d8 against 4ae6d0d, 42 simulated checks, Zenity on Xvfb and package ownership. No installation, push or GitHub submission. Ownership released.
+
+2026-12-29T10:32:03+03:00 LAB-039 completed the device audit. Prototype local/legion-detect 72028e3 on c632257. Detector selftests, 57 Python tests, shell syntax and installer tests passed. Real detection only. No installation, merge or publication. Ownership released.
+
+2026-12-29T10:26:25+03:00 LAB-037 completed local/legion-minimal c632257 on 4ae6d0d. Reduced build passed 57 Python tests and the installer suite. Two separate desktop recorder cases require the optional fix retained in 7a01921. See LABAMAN.md. No deployment or publication. Ownership released.
+
+2026-12-29T10:21:54+03:00 LAB-036 completed the local candidate at local/legion-base 7a01921 from 6170121. 61 Python tests and the modetest shell suite passed. Read-only checks on the Legion passed. No install, merge, reboot, push or PR. Ownership released.
+
+2026-12-29T01:06:29+03:00 LAB-035 recorded the December 29 primary Legion configuration and cold start. See integration_eGPU.md and LABAMAN.md. Local documentation only. No installation, repeat hardware cycle or publication.
+
 2026-12-28T20:30:36+03:00 LAB-034 reviewed six omissions. Retain all six for the stated scope. See integration_eGPU.md for results, local installation and upstream boundaries. Private D archive restored and verified, 56 tests passed. No hardware installation or publication. Ownership released.
 
 2026-12-28T20:27:20+03:00 LAB-033 scoped the smallest candidate evaluated so far against 4ae6d0d. See integration_eGPU.md. Core passed 51 tests, core plus local profiles 56. Only full integration was hardware tested. No deployment, publication or further experiments authorized. Ownership released.

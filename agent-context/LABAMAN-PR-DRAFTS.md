@@ -4,15 +4,18 @@ As of 28 December 2026, upstream master was at `4ae6d0d` (0.7.322). Keep these d
 
 ## Fix the modetest package hint on Bazzite
 
-`fix/bazzite-modetest` · `55f62d8` · first candidate
+`Labaman:fix/bazzite-modetest` · `55f62d8` → `denver8989:master` · `4ae6d0d` · [submitted as PR #14](https://github.com/denver8989/EGPU-Buddy/pull/14) on 29 December 2026
 
-On Bazzite 45, `rpm -qf /usr/bin/modetest` confirmed that `drm-utils` ships the tool. The installer suggests `libdrm`, and the progress window can hide the warning.
+Fixes #13
 
-**Release note** — Show how to install `drm-utils` and when to reboot if `modetest` is missing (Bazzite only, SteamOS and CachyOS unchanged).
+On Bazzite, the installer suggests `libdrm` when `modetest` is missing. The graphical installer can hide that warning behind its progress window.
 
-**Tests** — `bash tests/test_modetest_hint.sh` passed 42 simulated cases including recorded and requested NV GPU Buddy modes. Verified the Zenity dialog separately on Xvfb. No full installation run.
+This change points Bazzite users to `drm-utils` and shows the install command and reboot reminder after a successful graphical core install. It also updates the terminal instructions and documentation. SteamOS and CachyOS keep the existing hint.
 
-<!-- Attach modetest-bazzite.png here. -->
+**Testing**
+- On my Legion Go S with Bazzite 45, an AG02 and an RX 9060 XT, I confirmed that `rpm -qf /usr/bin/modetest` reports `drm-utils`.
+- All 42 simulated checks in `bash tests/test_modetest_hint.sh` passed. I also checked the Zenity warning on Xvfb.
+- I haven't run a full installation from this branch or tested it on SteamOS or CachyOS hardware.
 
 ## Respect explicit translated DMA on Bazzite AMD and Intel installs
 

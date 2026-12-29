@@ -1,5 +1,134 @@
 # Labaman fork — Legion Go S
 
+## LAB-041
+
+2026-12-29T11:12:51+03:00 LAB-041 adopted local/legion-base 7a01921 in integration commit c6c2035. Keep all eight fixes including Flight Recorder. Retired the profile switches. Offline validation only. No installation or publication. Ownership released.
+
+Only documentation and coordination differ from 7a01921. Recorder and tests match a1f5e9b. Both modified shell scripts passed syntax checks. All 61 Python tests and the installer hint suite passed. No active profile references in runtime or tests. The installed 51c711b baseline and its Selfheal payload remain unchanged. No new hardware validation.
+
+2026-12-29T10:41:59+03:00 LAB-040 checked mixed detector versions offline. Keep 7a01921 as the daily candidate. Leave 72028e3 isolated. No installation or publication. Ownership released.
+
+Temporary archive of 7a01921 with the c632257..72028e3 delta passed 61 Python tests, detector selftests and the installer hint suite. Restoring only the base detector broke three tests covering wake, brightness restoration on detach and duplicate attach suppression. The old detector returns generic for 83N6. The reverse combination passed 61 base tests. Selfheal checks version and sentinel executables, so a same-version partial replacement may go unnoticed. This is a simulated risk. Both live scripts matched the 51c711b Selfheal sources after installer substitutions on Bazzite. The installed generic script still checks 83N6 directly. No hardware cycle needed for this comparison.
+
+2026-12-29T10:37:59+03:00 LAB-038 submitted [PR #14](https://github.com/denver8989/EGPU-Buddy/pull/14) from Labaman:fix/bazzite-modetest at 55f62d8 against master at 4ae6d0d. Verified open, ready for review, four files and approved text. No attachment, branch push or merge. Ownership released.
+
+## LAB-038
+
+29 December 2026. Issue 13 requests a single modetest PR against master.
+The GitHub comparison matched the local refs, three commits ahead, zero
+behind. Only install.sh, installer/steamos-egpu-buddy, docs/TECHNICAL.md
+and tests/test_modetest_hint.sh changed. No matching PR found at review.
+Bash syntax and whitespace passed. Ran the topic archive with eight preflight
+and 34 completion checks including two NV track cases. Captured the actual
+warning alone on Xvfb. Verified drm-utils-2.4.134-2.fc45.x86_64 on the
+Legion. No full install or cross-platform hardware validation. Standalone
+body and screenshot are outside Git in Pictures/EGPU-Buddy-4oy4_ehw under
+modetest-55f62d8.md and modetest-55f62d8.png. No publication.
+
+## LAB-039
+
+29 December 2026. Audited direct and indirect --device consumers at c632257.
+Most routing checks compare rog-ally or legion-go-2 explicitly. The handheld
+test treats a non-generic profile as a match, but the existing family regex
+already matches this unit. Hardware repair records the label for diagnostics.
+The app and plugin already have a separate Legion Go S display name.
+
+The prototype requires product_name 83N6 and product_family Legion Go S 8APU1.
+Read-only comparison on the owner's hardware changed --device from generic
+to legion-go-s. Both versions reported handheld and usb4. The independent
+--untested warnings for host and GPU stayed intact. The dockless case used
+fake sysfs. No other machine was physically tested.
+
+Six direct 83N6 gates in five files covered three scenarios. Two in
+egpu-generic now reuse its sourced detector for wake and duplicate attach.
+Keep both scripts at matching revisions. A missing or changed family string
+can suppress these two paths. The panel launcher, panel helper, DRM helper
+and kernel command line helper retain direct DMI checks. The installer runs
+the kernel preflight before a matching detector is guaranteed on disk.
+Do not expand RX-specific behavior, infer a disconnected GPU vendor from
+the host, or declare new hardware tested. Review cross-version consistency
+before considering adoption. Keep this prototype outside independent PRs.
+
+## LAB-037
+
+29 December 2026. Reassembled the six functional topics, Bazzite modetest
+hint and local boot policy in two ways. Applying their deltas to 4ae6d0d
+produced the same tree as removing the recorder delta from 7a01921.
+The resulting local/legion-minimal tip c632257 differs from 7a01921 only
+in egpu-flight-recorder and tests/test_bazzite_recorder.py. The recorder
+itself matches upstream exactly. No experimental profiles were added.
+
+- Six fixes plus local policy passed 57 Python tests. Adding the installer
+  hint kept all 57 green and passed the modetest shell suite. The first
+  commit has the same tree as the modetest topic 55f62d8.
+- Running the four recorder tests separately against the reduced tree
+  exposed two known KDE failures. The old recorder samples stale process
+  data after exit and attempts to open /proc//environ without Gamescope.
+  Reapplying a1f5e9b relative to 4ae6d0d restored all 61 passing tests.
+  Keep that fix on the diagnostic branch. No evidence of a graphics failure
+  from these two tests.
+- Verified every cumulative step with the applicable installer and Python
+  tests. Checked shell syntax, Python parsing, final tree and whitespace.
+  No installation or hardware test on this build. No publication.
+- The hardware record stores the host, integrated GPU and dock type.
+  The shared AMD/Intel marker cannot identify an absent RX. Avoid making
+  policy depend on hotplug timing. Keep c632257 local and exclude it from
+  upstream submissions. The existing LAB-035 system remains in use.
+
+## LAB-036
+
+29 December 2026. Local candidate `7a01921` on Bazzite rpm-ostree, model
+83N6, installed AMD/Intel path, excluding NV GPU Buddy. The gate works before
+USB4 enumeration and without a dock. The vendor marker is shared with Intel.
+It cannot distinguish a different enclosure on this model. Hardware evidence
+is limited to the owner's AG02 and RX 9060 XT. Keep this policy local.
+
+- Keep host_reset=0, native PCIe services and the original reservation with
+  noaer on a fresh install. Preserve the exact existing reservation without
+  noaer on the diagnostic setup. Refuse custom or multiple pci= tokens on apply.
+- Stop requesting pcie_aspm=off and thunderbolt.clx=0. Existing flags are
+  left in place. Explicit iommu.passthrough=0 still prevents adding iommu=pt.
+  Review existing conflicting arguments separately before migration.
+- The owner reported unreliable starts with host reset enabled on SteamOS.
+  This motivates retaining the flag. The Bazzite cold start changed several
+  arguments together. No SteamOS changes or causal attribution.
+- Passed bash syntax, git diff --check, 61 Python tests including repeated
+  simulated rpm-ostree writes, and tests/test_modetest_hint.sh. Verified
+  egpu-generic matches 6170121. Real --check and --written accepted the
+  live LAB-035 configuration. No real writes, installer or full Selfheal
+  cycle, NVIDIA hardware test or candidate boot. No publication.
+
+## LAB-035
+
+29 December 2026, MSK. Primary local baseline for Legion Go S 83N6, Z1 Extreme,
+AG02 over USB4 and RX 9060 XT. Bazzite Deck 45.20261228, kernel
+7.3.9-ogc1.1, Buddy 0.7.322 AMD. Full integration runtime from 51c711b
+with the prior recorder update. Changes through e332a60 after 51c711b
+were documentation only. [Profile and boot arguments](../docs/LEGION-PROFILES.md#primary-configuration-on-29-december-2026).
+
+| Configuration | Evidence on this unit |
+|---|---|
+| A, 27 Dec | Upstream tuning and Buddy arguments except iommu=pt after LAB-013. BDM load, KDE detach and docked power cycle passed. |
+| C, 28 Dec | Upstream tuning without the five Buddy PCIe and Thunderbolt arguments. Both idle detach cycles, short sleep, Horizon resume and docked start passed. Early link loss recovered before Gamescope. |
+| D, 28 Dec | Same kernel policy as C with automatic RX tuning. Both detach cycles, Horizon resume, BDM and powered-dock startup passed. Later, after reseating the GPU and removing power, the dock disappeared around +12 s. USB4 reconnection restored output. |
+| Primary, 29 Dec | C settings plus three explicit arguments. Reboot and one fully unpowered start passed. The owner waited for the red AG02 light to go out, restored dock power, connected USB4 and powered on the Legion. No cable retry. |
+
+On the cold start the kernel detected the dock at +1.63 s and initialized RX
+at +5.17 s. Gamescope selected RX and external DP at +18.10 s (1080p144).
+The owner saw boot output on both panels, then only the monitor in Game Mode.
+DRM showed DP enabled/On and eDP disabled/Off. RX used manual DPM and
+3D_FULL_SCREEN. Horizon used RX during a short KDE sample. AER bound to
+the RX root port. All three root error counters remained zero at review.
+The kernel repeated 12 allocation failures for a 512 MiB bridge window on
+a different, empty port. No Link Down was found on this boot.
+
+Read-only recheck confirmed matching selected boot arguments in the running
+and persisted configurations, successful Selfheal, both Buddy command line
+checks and EAC readiness 10/10. No EAC game validation or battery measurement.
+One cold start does not isolate a causal flag. Detach and resume results
+above belong to earlier configurations. No repeat matrix or reduced-build
+hardware run was performed for this record.
+
 2026-12-28T20:30:36+03:00 LAB-034 reviewed six omissions. Retain all six for the stated scope. See integration_eGPU.md for results, local installation and upstream boundaries. Private D archive restored and verified, 56 tests passed. No hardware installation or publication. Ownership released.
 
 2026-12-28T20:27:20+03:00 LAB-033 scoped the smallest candidate evaluated so far against 4ae6d0d. See integration_eGPU.md. Core passed 51 tests, core plus local profiles 56. Only full integration was hardware tested. No deployment, publication or further experiments authorized. Ownership released.

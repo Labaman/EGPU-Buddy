@@ -1,8 +1,82 @@
 # EGPU Buddy integration plan
 
-## Current priority — reproduce the working Legion configuration
+## Current integration — 29 December 2026
 
-28 December 2026. This scope supersedes the earlier eight-topic submission plan for the Legion baseline. The original plan below remains historical. Target Bazzite Deck 45.20261228, 83N6, AG02 with RX 9060 XT. Upstream reference 0.7.322 at 4ae6d0d. Preserve NVIDIA paths. Keep the working installation on D with C available for rollback.
+LAB-041 selected `local/legion-base` (7a01921). Integration c6c2035 has the same
+runtime and tests. Retain the installer hint, KWin and Gamescope routing,
+panel handling, duplicate attach guard, shutdown guard, explicit DMA policy
+and Flight Recorder correction. Keep the 83N6 boot policy local to the fork.
+The recorder-free comparison and detector prototype are historical only.
+
+On Bazzite rpm-ostree with the AMD/Intel installation marker on 83N6, Buddy
+keeps the upstream AMD tuning flow and requires the PCI reservation,
+`pcie_ports=native` and `thunderbolt.host_reset=0`. It skips adding
+`pcie_aspm=off` and `thunderbolt.clx=0`. Existing flags are not purged.
+A fresh PCI token includes `noaer`. The recognized diagnostic token below
+stays intact without it. Explicit `iommu.passthrough=0` suppresses adding
+`iommu=pt`. Check for pre-existing conflicts before migration.
+
+The profile file is ignored. Keep it with the older scripts for rollback.
+Before deployment compare the installed and Selfheal copies with the candidate
+after installer substitutions. Review update and removal paths. Hardware
+coverage below belongs to the older build.
+
+## Installed baseline — 29 December 2026
+
+Use the [December 29 configuration](docs/LEGION-PROFILES.md#primary-configuration-on-29-december-2026)
+on the full integration build. Retain upstream RX tuning and the distribution
+kernel policy with three explicit arguments. Keep D as the previous rollback
+pair. The private D archive and its installation example below target D only.
+
+[LAB-035 evidence](agent-context/LABAMAN.md#lab-035) separates this boot
+from earlier functional coverage. Reuse those results when reviewing the
+profile layer. Retest affected behavior after a relevant change or regression.
+The reduced patches have only been exercised offline.
+
+## Historical comparison without the recorder fix — 29 December 2026
+
+LAB-037 assembled `local/legion-minimal` from the verified upstream master
+`4ae6d0d` (0.7.322). This is an offline comparison build. The installed
+configuration above remains the hardware baseline.
+
+| Local commit | Original topic delta | Purpose |
+|---|---|---|
+| be27a9b | 55f62d8 | Explain drm-utils on Bazzite when modetest is missing |
+| 061871b | ad84b77 | KWin routing |
+| d8f0d35 | 021711a | Game Mode routing |
+| 63996dc | 021711a..ec7c706 | Panel handling after Game Mode routing |
+| 4c5e50e | b977a73 | Repeated attach |
+| 93f6bd1 | 1439385 | Shutdown guard |
+| b1ebfb9 | 6944fb0 | Explicit translated DMA |
+| c632257 | 6170121..7a01921 | Local 83N6 boot policy only |
+
+Single hashes in the second column are relative to 4ae6d0d. Use the original
+reviewed topics for individual upstream PRs. The cumulative branch includes
+local policy and must stay separate. Verify current upstream again before
+submission. The first installer change gives instructions only.
+
+The recorder correction is part of the selected build. [Omission results](agent-context/LABAMAN.md#lab-037) cover the
+known tradeoff. Neither branch reads the experimental profile file. Keep
+the current integration for rollback. No new UI or persistent device marker.
+
+## Historical local candidate — 29 December 2026
+
+LAB-036 keeps the installed LAB-035 system intact. The separate branch
+`local/legion-base` at `7a01921` starts from `6170121` with eight fixes and
+no profile layer. It keeps the original AMD tuning flow and the independent
+DMA fix. Only the command line helper and its tests differ from that base.
+The candidate ignores the experimental profile file. Keep the previous
+integration scripts and configuration together for rollback.
+
+See [scope and validation](agent-context/LABAMAN.md#lab-036). For LAB-037
+compare the resulting tree with the six-topic baseline and assess the installer
+hint and recorder independently. Do not merge this branch over integration
+to remove profiles. Their additions are absent from its base and would survive
+an ordinary merge. Keep tuning options and plugin controls deferred.
+
+## Historical candidate review — 28 December 2026
+
+28 December 2026. This scope supersedes the earlier eight-topic submission plan for the Legion baseline. The original plan below remains historical. Target Bazzite Deck 45.20261228, 83N6, AG02 with RX 9060 XT. Upstream reference 0.7.322 at 4ae6d0d. Preserve NVIDIA paths. At that checkpoint D was active with C available for rollback.
 
 | Candidate | Reason to retain | Scope |
 |---|---|---|
@@ -58,7 +132,7 @@ The reduced tree has only been tested offline. Compare future upstream changes a
 
 Method: start from 01-core.patch on 4ae6d0d. Reverse each topic's runtime delta only (system, packaging, install.sh and uninstall.sh), run the same 51 discovery tests in a disposable tree and restore before the next case. For panel use 021711a..ec7c706. Removing the entire Gamescope and panel stack together produced four failures and 18 fixture errors. For the separate routing check replace only the session hook with a shell no-op and run test_bazzite_gamescope.py. Missing fixture interfaces are not device failures. No physical rollback was performed.
 
-### Local installation on an existing Bazzite Buddy 0.7.322 AMD system
+### Historical D installation on an existing Bazzite Buddy 0.7.322 AMD system
 
 The local archive already includes both patches and a copy of the matching local prebuilt directory. Do not reapply the patches or distribute this private bundle. Check SHA256SUMS in the archive directory with `sha256sum -c SHA256SUMS`, then extract into a new directory with `tar -xzf legion-D.tar.gz` and enter `legion-D`. The current machine already has the working integration. Install only when rebuilding. This procedure is for the same release, not an upgrade or a fresh OS.
 
@@ -161,7 +235,6 @@ python3 -B tests/test_bazzite_kwin.py
 python3 -B tests/test_bazzite_gamescope.py
 python3 -B tests/test_legion_panel.py
 python3 -B tests/test_bazzite_attach.py
-python3 -B tests/test_legion_profiles.py
 ```
 
 4. Before each commit inspect git diff, run git diff --check and bash -n on every changed shell script including extensionless helpers. Parse changed Python files with ast.parse. If the Decky plugin changes, run npm run build in decky-plugin/egpu-buddy. Verify non-target output against the baseline. Stage explicit owned paths only and inspect the staged patch. Name the affected scenario and unchanged platforms in commit messages and release-note drafts.

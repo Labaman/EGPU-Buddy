@@ -1,4 +1,20 @@
-# Labaman — handoff as of 2026-12-28T20:30:36+03:00
+# Labaman — handoff as of 2026-12-29T11:12:51+03:00
+
+2026-12-29T11:12:51+03:00 LAB-041 adopted local/legion-base 7a01921 in integration commit c6c2035. Keep all eight fixes including Flight Recorder. Retired the profile switches. Offline validation only. No installation or publication. Ownership released. No running jobs. Next review installation, update, Selfheal and removal offline. Keep the installed configuration and both historical worktrees intact.
+
+2026-12-29T10:41:59+03:00 LAB-040 checked mixed detector versions offline. Keep 7a01921 as the daily candidate. Leave 72028e3 isolated. No installation or publication. Ownership released. No running jobs. If revisiting device detection, test partial upgrades before changing either consumer.
+
+2026-12-29T10:37:59+03:00 LAB-038 submitted [PR #14](https://github.com/denver8989/EGPU-Buddy/pull/14) from Labaman:fix/bazzite-modetest at 55f62d8 against master at 4ae6d0d. Verified open, ready for review, four files and approved text. No attachment, branch push or merge. Ownership released. No jobs running. Await review. No other PRs authorized. Coordination notes remain local.
+
+2026-12-29T10:35:35+03:00 LAB-038 prepared the first PR locally. See LABAMAN-PR-DRAFTS.md. Verified 55f62d8 against 4ae6d0d, 42 simulated checks, Zenity on Xvfb and package ownership. No installation, push or GitHub submission. Ownership released. Await explicit submission instructions. Recheck refs before sending. Integration notes remain uncommitted. No running jobs.
+
+2026-12-29T10:32:03+03:00 LAB-039 completed the device audit. Prototype local/legion-detect 72028e3 on c632257. Detector selftests, 57 Python tests, shell syntax and installer tests passed. Real detection only. No installation, merge or publication. Ownership released. Keep the two detector consumers together with their matching helper. See LABAMAN.md for four remaining direct gates and caveats. Local coordination notes remain uncommitted. No running jobs. LAB-038 remains available for modetest.
+
+2026-12-29T10:26:25+03:00 LAB-037 completed local/legion-minimal c632257 on 4ae6d0d. Reduced build passed 57 Python tests and the installer suite. Two separate desktop recorder cases require the optional fix retained in 7a01921. See LABAMAN.md. No deployment or publication. Ownership released. Local worktrees for both candidates are clean. LAB-035 through LAB-037 integration notes remain uncommitted. No jobs running. Next review the independent modetest topic against current upstream before any submission. No publication or hardware action authorized.
+
+2026-12-29T10:21:54+03:00 LAB-036 completed the local candidate at local/legion-base 7a01921 from 6170121. 61 Python tests and the modetest shell suite passed. Read-only checks on the Legion passed. No install, merge, reboot, push or PR. Ownership released. Candidate worktree EGPU-Buddy-legion-base is clean. LAB-035/036 integration notes remain local and uncommitted. No jobs running. Next proposed step is LAB-037 per integration_eGPU.md.
+
+2026-12-29T01:06:29+03:00 LAB-035 recorded the December 29 primary Legion configuration and cold start. See integration_eGPU.md and LABAMAN.md. Local documentation only. No installation, repeat hardware cycle or publication. Six local files remain uncommitted. No known breakage or running jobs. Next proposed review is LAB-036 on the profile layer. No further actions authorized. Ownership released.
 
 2026-12-28T20:30:36+03:00 LAB-034 reviewed six omissions. Retain all six for the stated scope. See integration_eGPU.md for results, local installation and upstream boundaries. Private D archive restored and verified, 56 tests passed. No hardware installation or publication. Ownership released.
 

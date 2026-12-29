@@ -1,6 +1,36 @@
-# Labaman — task ledger as of 2026-12-28T20:30:36+03:00
+# Labaman — task ledger as of 2026-12-29T11:12:51+03:00
 
-Each done state covers only the stated result. Owner approval covered local fixes and the listed completed tests. Earlier permissions are exhausted. See LAB-022 for the fork publication. No upstream submission or release. See LABAMAN.md for measurements and limitations and HISTORY.md for the timeline. Unclaimed tasks have no reserved files.
+Each done state covers only the stated result. Owner approval covered local fixes and the listed completed tests. Earlier permissions are exhausted. See LAB-022 for the fork publication. See LAB-038 for the first upstream PR. No release. See LABAMAN.md for measurements and limitations and HISTORY.md for the timeline. Unclaimed tasks have no reserved files.
+
+## LAB-041 — Adopt the eight fixes and local boot policy | done | unclaimed | Bazzite Legion integration
+
+2026-12-29T11:11:43+03:00 Owner chose local/legion-base including the recorder. Own system/usr/local/sbin/egpu-generic and egpu-kernel-cmdline, tests/test_bazzite_iommu.py and tests/test_legion_profiles.py, integration_eGPU.md, docs/LEGION-PROFILES.md, AGENT_HANDOFF and agent-context ACTIVE_TASK, LABAMAN and HISTORY. 2026-12-29T11:12:51+03:00 LAB-041 adopted local/legion-base 7a01921 in integration commit c6c2035. Keep all eight fixes including Flight Recorder. Retired the profile switches. Offline validation only. No installation or publication. Ownership released.
+
+## LAB-040 — Check mixed Legion detector versions | done | unclaimed | integration only
+
+2026-12-29T10:41:03+03:00 Resume fork review. Own ACTIVE_TASK, HISTORY, LABAMAN and AGENT_HANDOFF Markdown files only. 2026-12-29T10:41:59+03:00 LAB-040 checked mixed detector versions offline. Keep 7a01921 as the daily candidate. Leave 72028e3 isolated. No installation or publication. Ownership released.
+
+## LAB-038 — Submit the modetest PR | done | unclaimed | integration only
+
+2026-12-29T10:37:01+03:00 Owner authorized the prepared PR only. Own ledger, history, LABAMAN, PR draft status and handoff. Codex modetest-submit-29. 2026-12-29T10:37:59+03:00 LAB-038 submitted [PR #14](https://github.com/denver8989/EGPU-Buddy/pull/14) from Labaman:fix/bazzite-modetest at 55f62d8 against master at 4ae6d0d. Verified open, ready for review, four files and approved text. No attachment, branch push or merge. Ownership released.
+
+2026-12-29T10:34:10+03:00 Owner requested preparation only. Own the ledger, history, LABAMAN, LABAMAN-PR-DRAFTS and handoff. Codex modetest-291034. 2026-12-29T10:35:35+03:00 LAB-038 prepared the first PR locally. See LABAMAN-PR-DRAFTS.md. Verified 55f62d8 against 4ae6d0d, 42 simulated checks, Zenity on Xvfb and package ownership. No installation, push or GitHub submission. Ownership released.
+
+## LAB-039 — Audit Legion Go S device detection | done | unclaimed | integration only
+
+2026-12-29T10:30:13+03:00 Owner agreed to review model-specific gates. Own the ledger, history, LABAMAN and handoff here. Prototype system/usr/local/sbin/egpu-detect with selftests and two existing egpu-generic consumers, tests/test_bazzite_attach.py and tests/test_legion_panel.py in local/legion-detect from c632257. Codex legion-291030 checked consumers, DMI boundaries and dock independence. 2026-12-29T10:32:03+03:00 LAB-039 completed the device audit. Prototype local/legion-detect 72028e3 on c632257. Detector selftests, 57 Python tests, shell syntax and installer tests passed. Real detection only. No installation, merge or publication. Ownership released. Leave LAB-038 for upstream work. No deployment or publication.
+
+## LAB-037 — Assemble the reduced Legion build | done | unclaimed | integration only
+
+2026-12-29T10:23:30+03:00 Owner requested the next step. Own the ledger, history, LABAMAN, handoff and integration_eGPU.md here. Local build local/legion-minimal uses a separate worktree. Codex legion-291023 reviewed the shared gate and isolated the local policy. 2026-12-29T10:26:25+03:00 LAB-037 completed local/legion-minimal c632257 on 4ae6d0d. Reduced build passed 57 Python tests and the installer suite. Two separate desktop recorder cases require the optional fix retained in 7a01921. See LABAMAN.md. No deployment or publication. Ownership released.
+
+## LAB-036 — Reduce the local Legion policy | done | unclaimed | integration only
+
+2026-12-29T10:18:44+03:00 Owner requested the next fork step. Own the ledger, history, LABAMAN, handoff and integration_eGPU.md here. Local candidate local/legion-base from 6170121 owns system/usr/local/sbin/egpu-kernel-cmdline and tests/test_bazzite_iommu.py. Codex legion-291018. 2026-12-29T10:21:54+03:00 LAB-036 completed the local candidate at local/legion-base 7a01921 from 6170121. 61 Python tests and the modetest shell suite passed. Read-only checks on the Legion passed. No install, merge, reboot, push or PR. Ownership released. See LABAMAN.md for test limits.
+
+## LAB-035 — Record the primary Legion configuration | done | unclaimed | integration only
+
+2026-12-29T01:04:33+03:00 Owner requested the baseline record. Own agent-context/ACTIVE_TASK.md, agent-context/HISTORY.md, agent-context/LABAMAN.md, AGENT_HANDOFF.md, integration_eGPU.md and docs/LEGION-PROFILES.md. Codex lab035-290104 compared A, C and D with the current boot and checked the profile links and whitespace. 2026-12-29T01:06:29+03:00 LAB-035 recorded the December 29 primary Legion configuration and cold start. See integration_eGPU.md and LABAMAN.md. Local documentation only. No installation, repeat hardware cycle or publication. Hardware coverage limits are in LABAMAN.md. Ownership released.
 
 ## LAB-034 — Review individual removals | done | unclaimed | integration only
 
