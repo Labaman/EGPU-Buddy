@@ -120,6 +120,12 @@ def legion_panel_session():
     if os.geteuid() == 0:
         raise SystemExit("Run in the unprivileged Gamescope session")
     invocation = os.environ.get("INVOCATION_ID", "")
+    if sys.argv[1:] == ["--legion-external"]:
+        # A transient service gets its own INVOCATION_ID. Match the compositor.
+        source = os.environ.get("EGPU_GAMESCOPE_INVOCATION", "")
+        if not re.fullmatch("[a-f0-9]{32}", invocation) or source == invocation:
+            return
+        invocation = source
     if not re.fullmatch("[a-f0-9]{32}", invocation):
         return
     if not os.environ.get("XDG_RUNTIME_DIR") or not os.access("/usr/bin/modetest", os.X_OK):

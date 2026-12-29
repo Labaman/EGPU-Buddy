@@ -67,8 +67,14 @@ _egpu_bz_generic() {
       # Only explicit handheld play can leave a stale desktop on a connected RX.
       local dp_helper=/usr/local/sbin/egpu-crtc-off.py
       if [[ $pick == "$panel" && ${INVOCATION_ID:-} =~ ^[a-f0-9]{32}$ ]] &&
-         grep -qs -- '--legion-external' "$dp_helper"; then
-        /usr/bin/python3 -I -u "$dp_helper" --legion-external </dev/null &
+         [[ -x /usr/bin/systemd-run ]] &&
+         grep -qs -- 'EGPU_GAMESCOPE_INVOCATION' "$dp_helper"; then
+        # Gamescope's KillMode=mixed can kill children before they restore DP.
+        # Keep the watcher independent and pass the original journal identity.
+        /usr/bin/timeout 3 /usr/bin/systemd-run --user --no-block --collect --quiet \
+          --unit="egpu-legion-dp-$INVOCATION_ID" \
+          --setenv="EGPU_GAMESCOPE_INVOCATION=$INVOCATION_ID" \
+          /usr/bin/python3 -I -u "$dp_helper" --legion-external </dev/null &
       fi
     fi
     return 0
