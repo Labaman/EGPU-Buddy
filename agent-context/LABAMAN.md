@@ -1,5 +1,11 @@
 # Labaman fork — Legion Go S
 
+## LAB-049
+
+2026-12-29T15:09:53+03:00 LAB-049 installed local integration 089ddf4 (0.7.324) with owner approval. Verified ten SHA-256 matches and the backup, running and saved kernel arguments, active recorder and RX renderer. Ownership released.
+
+Bazzite 45 AMD 83N6. Updated egpu-generic, egpu-kernel-cmdline, egpu-kwin-env, Plasma environment script, version and matching Selfheal sources. Private rollback archive ~/.local/state/egpu-lab049.R9KOsBK9 contains paths, before and candidate trees and checksums. The existing session still uses its original startup environment. Monitor return and the requested KDE detach cycle on the updated build remain pending.
+
 ## LAB-048
 
 2026-12-29T15:06:07+03:00 LAB-048 integrated upstream fe1291d and separate KDE monitor return fix 67ca8ed in 8812673. Offline checks passed. The live predicate matched the active RX desktop. Hardware cycle pending under LAB-047. Ownership released.

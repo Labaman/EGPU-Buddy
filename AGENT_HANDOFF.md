@@ -1,4 +1,6 @@
-# Labaman — handoff as of 2026-12-29T15:06:07+03:00
+# Labaman — handoff as of 2026-12-29T15:09:53+03:00
+
+2026-12-29T15:09:53+03:00 LAB-049 installed local integration 089ddf4 (0.7.324) with owner approval. Verified ten SHA-256 matches and the backup, running and saved kernel arguments, active recorder and RX renderer. Ownership released. Next LAB-047 with a fresh docked boot and absent moved marker. Obtain approval before reboot or session tests. Test monitor return before Safe Detach. No jobs running.
 
 2026-12-29T15:06:07+03:00 LAB-048 integrated upstream fe1291d and separate KDE monitor return fix 67ca8ed in 8812673. Offline checks passed. The live predicate matched the active RX desktop. Hardware cycle pending under LAB-047. Ownership released. PR #15 merged. See LABAMAN for exact helper comparison. Next check monitor return with a fresh docked login before a detach creates the moved marker. Require saved work and separate approval for deployment and live cycles.
 

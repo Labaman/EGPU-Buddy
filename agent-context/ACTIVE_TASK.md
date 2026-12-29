@@ -1,6 +1,10 @@
-# Labaman — task ledger as of 2026-12-29T15:06:07+03:00
+# Labaman — task ledger as of 2026-12-29T15:09:53+03:00
 
 Each done state covers only the stated result. Owner approval covered local fixes and the listed completed tests. Earlier permissions are exhausted. See LAB-022 for the fork publication. See LAB-038 for the first upstream PR. No release. See LABAMAN.md for measurements and limitations and HISTORY.md for the timeline. Unclaimed tasks have no reserved files.
+
+## LAB-049 — Stage and verify the integrated 0.7.324 build | done | unclaimed | local Bazzite 83N6
+
+2026-12-29T15:08:19+03:00 Own local handoff, ledger, LABAMAN and HISTORY. Prepared four runtime scripts and version plus their Selfheal copies from 089ddf4. Codex deploy-49. 2026-12-29T15:09:53+03:00 LAB-049 installed local integration 089ddf4 (0.7.324) with owner approval. Verified ten SHA-256 matches and the backup, running and saved kernel arguments, active recorder and RX renderer. Ownership released. Require separate consent for live session tests.
 
 ## LAB-048 — Monitor return on an active RX desktop | done | unclaimed | Bazzite 83N6 AMD
 
