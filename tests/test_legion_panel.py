@@ -187,6 +187,87 @@ panel(){ echo "$1" >> "$HOME/calls"; }
         self.assertIn("panel-watch", self.generic("resume"))
         self.assertEqual((self.root / "calls").read_text().strip(), "off")
 
+    def external(self, event="exit", master=True, error=0, log=None, modes=None):
+        self.write(self.ext + "/connector_id", "103")
+        self.write(self.panel + "/status", "connected")
+        self.write("var/lib/nvegpu/game-screen", "eDP-2")
+        route = ("selecting physical device 'AMD Ryzen Z1 Extreme (RADV PHOENIX)'\n"
+                 "opening DRM node '/dev/dri/card13'\nselecting connector eDP-2")
+        props = ("70 0 disconnected DP-1 0x0\n   3 DPMS:\n"
+                 "103 82 connected DP-8 530x300\n   17 DPMS:\n"
+                 "       enums: On=0 Standby=1 Suspend=2 Off=3\n")
+        def command(args, **kw):
+            if args[0].endswith("pgrep"):
+                return "432"
+            if args[0].endswith("modetest"):
+                self.assertIn("/dev/dri/card7", args)
+                return props if modes is None else modes
+            self.assertIn("_PID=432", args)
+            self.assertIn("_SYSTEMD_INVOCATION_ID=" + "a"*32, args)
+            return route if log is None else log
+
+        lib = Mock()
+        lib.drmIsMaster.return_value = int(master)
+        lib.drmModeConnectorSetProperty.return_value = error
+        poll = Mock()
+        def wake(delay):
+            if not delay:
+                return []
+            if event == "exit":
+                return [(52, 1)]
+            if event == "detach":
+                self.write("egpu-detach-mode", "")
+            elif event == "lost":
+                self.write(self.ext + "/status", "disconnected")
+            elif event == "panel":
+                self.power(self.panel, False)
+            else:
+                raise OSError("poll error")
+            return []
+        poll.poll.side_effect = wake
+        env = dict(XDG_RUNTIME_DIR=str(self.root), INVOCATION_ID="a"*32)
+        code = self.redirect(HELPER.read_text()).replace("/var/lib/nvegpu/", str(self.root)+"/var/lib/nvegpu/")
+        with (patch.dict(os.environ, env, clear=True), patch.object(sys, "argv", ["test", "--legion-external"]),
+              patch("os.geteuid", return_value=1000), patch("os.access", return_value=True),
+              patch("os.getppid", return_value=45), patch("time.sleep"), patch("signal.signal"),
+              patch("os.pidfd_open", return_value=52), patch("select.poll", return_value=poll),
+              patch("ctypes.CDLL", return_value=lib), patch("os.open", return_value=53) as op,
+              patch("os.close") as close, patch("subprocess.check_output", side_effect=command),
+              contextlib.redirect_stdout(io.StringIO()), self.assertRaises(SystemExit) as stopped):
+            exec(code, {"__file__": str(HELPER)})
+        self.assertEqual(stopped.exception.code, 0)
+        if op.called:
+            self.assertEqual(op.call_args.args[0], "/dev/dri/card7")
+            self.assertEqual([x.args[0] for x in close.call_args_list], [53, 52])
+        return [c.args for c in lib.drmModeConnectorSetProperty.call_args_list]
+
+    def test_external_restore(self):
+        for event in ("exit", "error", "panel", "detach"):
+            with self.subTest(event=event):
+                self.assertEqual(self.external(event), [(53, 103, 17, 3), (53, 103, 17, 0)])
+                self.power(self.panel, True)
+
+    def test_external_unplug(self):
+        self.assertEqual(self.external("lost"), [(53, 103, 17, 3)])
+
+    def test_external_fail_closed(self):
+        self.assertEqual(self.external(master=False), [])
+        self.assertEqual(self.external(error=-1), [(53, 103, 17, 3)])
+        self.assertEqual(self.external(modes="103 82 connected DP-8 0x0\n"), [])
+        self.assertEqual(self.external(log="selecting connector eDP-2"), [])
+        self.write(self.dock + "-HDMI-A-1/status", "connected")
+        self.assertEqual(self.external(), [])
+
+    def test_external_scope(self):
+        for path, value in [("etc/nv-egpu-buddy/track", "nv-gpu-buddy"),
+                            ("etc/os-release", "ID=steamos"), ("sys/class/dmi/id/product_name", "other"),
+                            ("etc/nv-egpu-buddy/gpu-vendor", "nvidia"), (self.dock+"/device/removable", "fixed"),
+                            (self.ext+"/dpms", "Off"), (self.dock+"/device/device", "0x1234")]:
+            old = (self.root / path).read_text()
+            self.write(path, value)
+            self.assertEqual(self.external(), [])
+            self.write(path, old.strip())
+
     def test_suspend_resume_detach(self):
         self.simulate("sleep")
         self.assertEqual(len(self.children), 2)

@@ -62,6 +62,20 @@ bash -c 'echo "${VULKAN_ADAPTER:-}|${OUTPUT_CONNECTOR:-}"'
         self.write("sys/class/drm/card12/device/vendor", "0x1002")
         self.write("sys/class/drm/card12/device/device", "0x15bf")
 
+    def test_external_helper_requires_explicit_panel_and_current_helper(self):
+        self.legion()
+        self.dock()
+        helper = self.root / "stub.py"
+        self.script = self.script.replace("/usr/local/sbin/egpu-crtc-off.py", str(helper))
+        self.write("stub.py", "# --legion-external\nimport sys\nprint(sys.argv[-1])")
+        def run():
+            return self.shell(self.script + "\nwait", INVOCATION_ID="a"*32)
+        self.assertEqual(run(), "")
+        self.write("var/lib/nvegpu/game-screen", "eDP-2")
+        self.assertEqual(run(), "--legion-external")
+        self.write("stub.py", "print('old helper')")
+        self.assertEqual(run(), "")
+
     def test_legion_saved_screen(self):
         self.legion()
         self.dock()
