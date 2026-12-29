@@ -184,6 +184,76 @@ navi48_cmdline(){
     '/usr/local/sbin/egpu-kernel-cmdline --apply 2>&1 | sed "s/^/$(date "+%F %T") navi48-cmdline: /" >> /var/log/egpu-generic.log' >/dev/null 2>&1 || true; }
 session_on_card(){ local p; for p in $(pgrep -x 'gamescope(-wl)?') $(pgrep -U "$U" -x kwin_wayland); do
     ls -l "/proc/$p/fd" 2>/dev/null | grep -qE "/dev/dri/$1\$" && return 0; done; return 1; }
+# Resolve an attach using the saved Gamescope preference. Never
+# source the user's session hook here: this worker runs as root.
+bazzite_attach_target(){
+  local gpu=/sys/class/drm/$1 pick panel node device other
+  [ "$(cat /etc/nv-egpu-buddy/track 2>/dev/null)" != nv-gpu-buddy ] &&
+    grep -qsiE '^(ID|NAME)="?bazzite' /etc/os-release &&
+    grep -qsx 0x1002 "$gpu/device/vendor" &&
+    grep -qsx removable "$gpu/device/removable" || return 1
+  # Stock sessions can omit the adapter or use a wildcard output. Leave
+  # their move marker, audio follow and monitor wake to the existing path.
+  local pid
+  pid=$(pgrep -U "$U" -x 'gamescope(-wl)?') || return 1
+  [[ $pid =~ ^[0-9]+$ ]] &&
+    grep -zqsE '^VULKAN_ADAPTER=1002:[0-9a-f]{4}$' "/proc/$pid/environ" &&
+    grep -zqsE '^OUTPUT_CONNECTOR=(eDP|DP|HDMI-A)-[0-9]+(-[0-9]+)*(,|$)' "/proc/$pid/environ" || return 1
+  device=$(cat "$gpu/device/device" 2>/dev/null) || return 1
+  [[ $device =~ ^0x[0-9a-f]{4}$ ]] || return 1
+  # The adapter string cannot distinguish two cards with the same PCI IDs.
+  local -A ids=()
+  for node in /sys/class/drm/card[0-9]*; do
+    [[ ${node##*/} =~ ^card[0-9]+$ && $node != "$gpu" ]] || continue
+    grep -qsx removable "$node/device/removable" && return 1
+    [[ -r $node/device/vendor ]] || return 1
+    grep -qsx 0x1002 "$node/device/vendor" || continue
+    other=$(cat "$node/device/device" 2>/dev/null) || return 1
+    [[ $other =~ ^0x[0-9a-f]{4}$ && $other != "$device" ]] || return 1
+    ids[$other]=$((${ids[$other]:-0} + 1))
+  done
+  pick=$(cat /var/lib/nvegpu/game-screen 2>/dev/null)
+  if [[ -z $pick ]]; then
+    [[ $2 =~ ^(DP|HDMI-A)-[0-9]+(-[0-9]+)*$ ]] || return 1
+    echo "$1 $2 1002:${device#0x}"
+    return 0
+  fi
+  if [[ $pick =~ ^(DP|HDMI-A)-[0-9]+(-[0-9]+)*$ ]]; then
+    if grep -qsx connected "$gpu-$pick/status"; then
+      echo "$1 $pick 1002:${device#0x}"
+      return 0
+    fi
+    # A saved port on another GPU belongs to the stock session.
+    for node in /sys/class/drm/card[0-9]*-"$pick"; do
+      grep -qsx connected "$node/status" && return 1
+    done
+  elif [[ ! $pick =~ ^eDP-[0-9]+$ ]]; then
+    return 1
+  fi
+  local panels=(/sys/class/drm/card[0-9]*-eDP-*)
+  [ "${#panels[@]}" = 1 ] || return 1
+  node=${panels[0]%-eDP-*}
+  panel=${panels[0]#"$node"-}
+  [[ $panel =~ ^eDP-[0-9]+$ && ( $pick != eDP-* || $pick == "$panel" ) ]] &&
+    grep -qsx connected "${panels[0]}/status" &&
+    grep -qsx 0x1002 "$node/device/vendor" &&
+    [[ $node != "$gpu" ]] || return 1
+  other=$(cat "$node/device/device" 2>/dev/null) || return 1
+  [[ $other =~ ^0x[0-9a-f]{4}$ && ${ids[$other]:-0} == 1 ]] || return 1
+  echo "${node##*/} $panel 1002:${other#0x}"
+}
+
+gamescope_on_target(){
+  local port=/sys/class/drm/$1-$2 pid
+  pid=$(pgrep -U "$U" -x 'gamescope(-wl)?') || return 1
+  [[ $pid =~ ^[0-9]+$ ]] || return 1
+  # A render node alone can just mean Mesa enumerated the GPU.
+  grep -zqsxF "VULKAN_ADAPTER=$3" "/proc/$pid/environ" &&
+    grep -zqsE "^OUTPUT_CONNECTOR=$2(,|$)" "/proc/$pid/environ" &&
+    find "/proc/$pid/fd" -maxdepth 1 -lname "/dev/dri/$1" -print -quit 2>/dev/null | grep -q . &&
+    grep -qsx connected "$port/status" && grep -qsx enabled "$port/enabled" &&
+    grep -qsx On "$port/dpms"
+}
 # The NVIDIA path's dock bring-up (egpu-hotplug-mount.sh / egpu-boot-enumerate.sh), minus everything NVIDIA: authorize a
 # dock boltd left waiting, keep the tunnel ports awake, then plain rescans until the card is on the bus. NEVER the NVIDIA
 # path's last resort (de-authorize + re-authorize = a cable pull in software): that dropped a working RX 6800 XT mid-attach.
@@ -229,7 +299,17 @@ bringup|attach)
   # events land here too; treating those as stale would restart Game Mode in a loop)
   # (not while "Show Game Mode on the handheld screen" is picked: then the session is on the handheld GPU on purpose)
   if [ -e $MOVED ] && [ -n "$card" ] && [ $(( $(date +%s) - $(stat -c %Y $MOVED 2>/dev/null || date +%s) )) -gt 90 ] && ! session_on_card "$card" && [ "$(cat /var/lib/nvegpu/game-screen 2>/dev/null)" != "$PANEL" ]; then log "stale attach mark (the session is not on $card): attaching again"; rm -f $MOVED $MARK; fi
-  # a press of Attach always tries again unless the session really is on the card
+  # An open dock fd alone does not establish that the saved output is in use.
+  # Keep the automatic anti-loop marker, but allow a requested move or recovery.
+  if [[ $verb == attach && $vendor == amd && -n $card && -e $MOVED &&
+        ( $manual == 1 || -n $force ) && ! -e $PENDING ]] && game_mode &&
+     read -r target_card target_out adapter < <(bazzite_attach_target "$card" "$(egpu_connected_outputs "$card" | head -1)"); then
+    if [[ -z $force ]] && gamescope_on_target "$target_card" "$target_out" "$adapter"; then
+      log "Gamescope already on $target_card $target_out, skipping manual session restart"
+      exit 0
+    fi
+    rm -f "$MOVED"
+  fi
   [ "$manual" = 1 ] && [ -e $MOVED ] && ! session_on_card "$card" && rm -f $MOVED
   [ -e $MOVED ] && exit 0
   # A dock that keeps dropping off the bus (Legion Go 1 + Thunderbolt 3 enclosure, RX 6750 XT: "thunderbolt device
@@ -264,10 +344,28 @@ bringup|attach)
   log "$vendor eGPU $bdf ($card) link x$(cat /sys/bus/pci/devices/$bdf/current_link_width 2>/dev/null) output=${out:-none}"
   echo "$bdf" > $MARK; mkdir -p /var/lib/nvegpu; : > $SEEN
   [ -n "$out" ] || { log "no display on the eGPU: it stays available for rendering (DRI_PRIME), session untouched"; exit 0; }
+  target_card=
+  if [ "$verb" = attach ] && [ "$vendor" = amd ] && game_mode &&
+     read -r target_card target_out adapter < <(bazzite_attach_target "$card" "$out"); then
+    if [ -z "$force" ] && gamescope_on_target "$target_card" "$target_out" "$adapter"; then
+      kind=automatic
+      [ "$manual" = 1 ] && kind=manual
+      log "Gamescope already on $target_card $target_out, skipping $kind session restart"
+      exit 0
+    fi
+  fi
   if game_mode; then touch $MOVED; exec 9>&-
     # as on NVIDIA: sound follows the picture and the monitor is asked to wake (DDC/CI / CEC). A deferred switch (a game
     # is running) leaves no "moved" mark behind, or the later Attach would be skipped as already done.
     /usr/local/sbin/egpu-gamemode-switch $force >/dev/null 2>&1; rc=$?; log "gamemode-switch rc=$rc"
+    # A successful restart alone does not establish which port came up.
+    if [ "$rc" = 0 ] && [ -n "$target_card" ]; then
+      if [ "$target_card" != "$card" ] || ! gamescope_on_target "$target_card" "$target_out" "$adapter"; then
+        log "No verified external Gamescope route on $target_out, leaving audio and monitor alone"
+        exit 0
+      fi
+      out=$target_out
+    fi
     if [ $rc = 0 ]; then audio follow; /usr/local/sbin/egpu-screen wake "$out" 2>/dev/null | while read -r l; do log "screen $l"; done
     else rm -f $MOVED; fi
     exit $rc; fi
