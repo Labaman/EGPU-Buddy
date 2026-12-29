@@ -15,9 +15,11 @@ _egpu_bz_generic() {
     failures=$(timeout 1 wc -l /tmp/chimeraos-short-session-tracker 2>/dev/null) || return 0
     [[ $failures =~ ^[[:space:]]*[0-3][[:space:]] ]] || return 0
   fi
+  local panel_card="" docks=0 rx_present=0
   for port in /sys/class/drm/card[0-9]*-eDP-*; do
     [[ -r $port/status && $(<"$port/status") == connected ]] || continue
     [[ -z $panel ]] || return 0
+    panel_card=${port%-eDP-*}
     panel=${port##*/}
     panel=${panel#*-}
   done
@@ -32,6 +34,8 @@ _egpu_bz_generic() {
     device=$(<"$card/device/device")
     [[ $vendor == 0x1002 || $vendor == 0x8086 ]] || continue
     [[ $device =~ ^0x[[:xdigit:]]{4}$ ]] || continue
+    docks=$((docks + 1))
+    if [[ $vendor == 0x1002 && $device == 0x7590 ]]; then rx_present=1; fi
     for port in "$card"-DP-* "$card"-HDMI-A-*; do
       [[ -r $port/status && $(<"$port/status") == connected ]] || continue
       name=${port#"$card"-}
@@ -43,7 +47,18 @@ _egpu_bz_generic() {
       break
     done
   done
-  [[ -n $adapter ]] || return 0
+  if [[ -z $adapter ]]; then
+    # Gamescope can otherwise select a headless RX and create a virtual screen.
+    if [[ $docks == 1 && $rx_present == 1 && -z $pick ]] &&
+       grep -qsx 83N6 /sys/class/dmi/id/product_name &&
+       grep -qsx 0x1002 "$panel_card/device/vendor" &&
+       grep -qsx 0x15bf "$panel_card/device/device" &&
+       [[ -r /dev/dri/${panel_card##*/} && -w /dev/dri/${panel_card##*/} ]]; then
+      VULKAN_ADAPTER=1002:15bf
+      OUTPUT_CONNECTOR=$panel
+    fi
+    return 0
+  fi
   VULKAN_ADAPTER=$adapter
   OUTPUT_CONNECTOR="$out,$panel"
   # Only the tested Legion Go S + RX 9060 XT pair. A session-only install

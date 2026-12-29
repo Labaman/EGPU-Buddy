@@ -57,6 +57,40 @@ bash -c 'echo "${VULKAN_ADAPTER:-}|${OUTPUT_CONNECTOR:-}"'
         self.dock(card="card14", vendor="0x8086", device="0x56a0", port="HDMI-A-3")
         self.assertEqual(self.route(), "8086:56a0|HDMI-A-3,eDP-2")
 
+    def test_legion_without_monitor_then_reconnect(self):
+        self.write("sys/class/dmi/id/product_name", "83N6")
+        self.write("sys/class/drm/card12/device/vendor", "0x1002")
+        self.write("sys/class/drm/card12/device/device", "0x15bf")
+        self.assertEqual(self.route(), "|")
+        self.dock()
+        status = "sys/class/drm/card7-DP-8/status"
+        self.write(status, "disconnected")
+        self.assertEqual(self.route(), "1002:15bf|eDP-2")
+        self.assertEqual(self.route(VULKAN_ADAPTER="custom"), "custom|")
+        self.write(status, "connected")
+        self.assertEqual(self.route(), "1002:7590|DP-8,eDP-2")
+
+    def test_legion_fallback_scope(self):
+        self.dock()
+        self.write("sys/class/drm/card7-DP-8/status", "disconnected")
+        values = {
+            "sys/class/dmi/id/product_name": "83N6",
+            "sys/class/drm/card12/device/vendor": "0x1002",
+            "sys/class/drm/card12/device/device": "0x15bf",
+            "sys/class/drm/card7/device/device": "0x7590",
+            "etc/nv-egpu-buddy/gpu-vendor": "amd",
+            "etc/os-release": "ID=bazzite",
+        }
+        for path, value in values.items():
+            self.write(path, value)
+        for path, value in values.items():
+            with self.subTest(path=path):
+                self.write(path, "other")
+                self.assertEqual(self.route(), "|")
+                self.write(path, value)
+        self.write("etc/nv-egpu-buddy/track", "nv-gpu-buddy")
+        self.assertEqual(self.route(), "|")
+
     def test_missing_node_or_panel(self):
         self.dock()
         (self.root / "dev/dri/card7").unlink()
