@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+flag=/etc/nv-egpu-buddy/amd-display-test
+command -v steamos-readonly >/dev/null && grep -Eq '^ID="?steamos"?$' /etc/os-release || { echo "SteamOS only"; exit 1; }
+case "${1:-status}" in
+  install)
+    [ "$EUID" != 0 ] && [ -t 0 ] || { echo "Run interactively as your desktop user"; exit 1; }
+    [ ! -e "$flag" ] && [ ! -e /etc/nv-egpu-buddy/gpu-vendor ] || { echo "Existing Buddy installation. Check status first."; exit 1; }
+    for tool in python3 modetest git; do command -v "$tool" || exit 1; done
+    git diff --exit-code HEAD -- .
+    echo 'Stock Buddy boot policy. Selfheal can reapply these arguments:'
+    grep '^WANT=' system/usr/local/sbin/egpu-kernel-cmdline
+    read -rp 'Dock disconnected and stock boot changes accepted? Type INSTALL: ' answer
+    [[ $answer == INSTALL ]] || exit 1
+    unset EGPU_AUTO_YES EGPU_ACCEPT_UNTESTED EGPU_COMPONENTS EGPU_TARGET_USER
+    EGPU_GPU_VENDOR=amd bash install.sh --amd
+    ;;
+  on|off)
+    grep -qx amd /etc/nv-egpu-buddy/gpu-vendor
+    if [[ $1 == on ]]; then
+      sudo install -m644 /dev/null "$flag"
+    else
+      sudo rm -f -- "$flag"
+    fi
+    echo "Switch takes effect on the next Game Mode session."
+    ;;
+  status)
+    git rev-parse HEAD
+    uname -r
+    cat /etc/nv-egpu-buddy/{version,gpu-vendor}
+    if [[ -f $flag ]]; then echo "B: trial enabled"; else echo "A: stock display path"; fi
+    for f in system/usr/local/sbin/egpu-{crtc-off.py,generic,panel} user/.local/bin/nv-egpu-gamescope-session; do
+      cmp "$f" "$HOME/.local/share/steamos-egpu-buddy/$f"
+    done
+    grep -q 'Labaman SteamOS trial' "$HOME/.local/bin/nv-egpu-gamescope-session"
+    grep -q 'amd-display-test' /usr/local/sbin/egpu-crtc-off.py
+    EGPU_GPU_VENDOR=amd bash install.sh --amd --check
+    /usr/local/sbin/egpu-kernel-cmdline --check
+    ;;
+  *) echo "Use install, status, on or off"; exit 2 ;;
+esac

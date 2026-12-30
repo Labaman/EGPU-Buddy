@@ -52,7 +52,8 @@ SEEN=/var/lib/nvegpu/egpu-seen; DROPS=/var/lib/nvegpu/generic-drops; TB3N22=/var
 # eDP can be off with nonzero brightness while the session helper holds it.
 amd_pair(){
   local helper=/usr/local/sbin/egpu-crtc-off.py
-  grep -qsiE '^(ID|NAME)="?bazzite' /etc/os-release &&
+  { grep -qsiE '^(ID|NAME)="?bazzite' /etc/os-release ||
+          { command -v steamos-readonly >/dev/null && [ -f /etc/nv-egpu-buddy/amd-display-test ]; }; } &&
     [ "$(cat /etc/nv-egpu-buddy/track 2>/dev/null)" != nv-gpu-buddy ] &&
     grep -qs -- '--amd-pair' "$helper" &&
     timeout 2 /usr/bin/python3 -I "$helper" --amd-pair dock "$1"

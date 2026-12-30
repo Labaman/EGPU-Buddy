@@ -1,3 +1,7 @@
+# Labaman SteamOS test branch
+
+Read [STEAMOS.md](STEAMOS.md) first, especially "Resume with Codex". This is an experimental Labaman fork. Use Russian in chat and English in the repository. Treat upstream handoff tasks below as historical context. Do not act on them. Check the fork integration ledger via origin/integration/legion-go-s if available. Ask before installation, kernel or display changes, closing sessions, suspend, detach or reboot. Agree exact wording with the owner before posting anything. No pushes, PRs or releases without permission.
+
 # Shared agent contract
 
 Read `AGENT_HANDOFF.md` FIRST, then `agent-context/ACTIVE_TASK.md`, then `CLAUDE.md` before substantive work. These files apply to Codex, Claude, local sessions, and remote sessions alike.

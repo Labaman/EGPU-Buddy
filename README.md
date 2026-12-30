@@ -1,3 +1,5 @@
+**Labaman SteamOS AMD test branch** — [Installation, A/B tests and Codex handoff](STEAMOS.md). The release links below install upstream builds.
+
 <p align="center">
   <img src="docs/assets/gear-playground.gif" alt="EGPU Buddy — tested handhelds and docks, SteamOS, CachyOS and Bazzite, plus Desktop and Game Mode previews" width="100%">
 </p>

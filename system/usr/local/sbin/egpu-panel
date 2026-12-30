@@ -45,7 +45,8 @@ case "$want" in
     # eDP off. Do not overwrite it or leave a second CRTC job behind.
     amd_watch_requested(){
       local helper=/usr/local/sbin/egpu-crtc-off.py output
-      grep -qsiE '^(ID|NAME)="?bazzite' /etc/os-release &&
+      { grep -qsiE '^(ID|NAME)="?bazzite' /etc/os-release ||
+          { command -v steamos-readonly >/dev/null && [ -f /etc/nv-egpu-buddy/amd-display-test ]; }; } &&
         [ "$(cat /etc/nv-egpu-buddy/gpu-vendor 2>/dev/null)" = amd ] &&
         [ "$(cat /etc/nv-egpu-buddy/track 2>/dev/null)" != nv-gpu-buddy ] &&
         grep -qs -- '--amd-pair' "$helper" &&

@@ -40,10 +40,13 @@ def amd_install():
     from pathlib import Path
     try:
         config = Path("/etc/nv-egpu-buddy")
+        release = Path("/etc/os-release").read_text()
+        steam_test = ((config / "amd-display-test").is_file()
+                      and re.search(r'^ID="?steamos"?$', release, re.I | re.M))
         return ((config / "gpu-vendor").read_text().strip() == "amd"
                 and (not (config / "track").exists()
                      or (config / "track").read_text().strip() != "nv-gpu-buddy")
-                and re.search(r'^(ID|NAME)="?bazzite', Path("/etc/os-release").read_text(), re.I | re.M))
+                and (steam_test or re.search(r'^(ID|NAME)="?bazzite', release, re.I | re.M)))
     except OSError:
         return False
 
