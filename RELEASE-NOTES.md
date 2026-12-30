@@ -1,3 +1,15 @@
+0.7.328 — Updates ask before changing startup settings, and a DisplayPort monitor wakes more reliably.
+
+- New: an update no longer adds startup settings without asking. A window lists them, each with a switch, and your choice is remembered. Change it later under "Startup settings" in Setup & updates. Not tried on a real device yet. (AMD and Intel eGPUs, every system.)
+- Improved: a DisplayPort monitor could stay dark after waking when the PC was busy. The app now waits for the desktop and tries once more if needed. Not confirmed on a real wake yet. (NVIDIA eGPUs, desktop.)
+- Fixed: on systems that start with systemd-boot, the app could not save the startup settings the eGPU needs. After this update a restart may be needed. (All eGPUs.)
+- Thank you to [Labaman](https://github.com/Labaman) for reporting the startup settings ([#19](https://github.com/denver8989/EGPU-Buddy/issues/19)).
+
+0.7.327 — Bazzite with an AMD or Intel eGPU: your own memory protection setting is kept.
+
+- Fixed: updates added `iommu=pt` even when you had set `iommu.passthrough=0`, which made Bazzite's anti-cheat check fail. If an earlier update already added it, it has to be removed once by hand. (Bazzite, AMD and Intel eGPUs; everything else unchanged.)
+- Contributor: thank you to [Labaman](https://github.com/Labaman), who found and fixed this ([PR #18](https://github.com/denver8989/EGPU-Buddy/pull/18)).
+
 0.7.326 — Bazzite: the current NVIDIA drivers, and NVIDIA settings that work in Game Mode.
 
 - New: the main driver 620.73.04 and the beta 620.85.02 are now available on Bazzite. A device on 615 is offered the switch in Game Mode; if the new driver does not come up, the previous one is put back. Tested in a Bazzite container, not yet on a Bazzite handheld. (Bazzite, NVIDIA eGPUs.)
