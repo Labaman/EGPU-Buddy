@@ -1,6 +1,6 @@
 # Legion Go S · SteamOS AMD display trial
 
-Labaman fork, branch `test/steamos-amd`. Experimental. Base Buddy 0.7.326 (8feb51b), display changes through 49f39a9. This branch is for a clean SteamOS installation. No SteamOS hardware result yet. Do not install a release over this checkout.
+Experimental Labaman fork based on Buddy 0.7.328 (51752af). Use a clean SteamOS installation. The Legion Go S hardware tests used 0.7.326 with local patches. This 0.7.328 build has only been tested in simulation. Do not install a release over this checkout.
 
 ## Before installation
 
@@ -16,6 +16,7 @@ Avoid all-ways-egpu, legacy Nix graphics overrides, custom panel services and Ca
 cd "$HOME" &&
 git clone --branch test/steamos-amd --single-branch https://github.com/Labaman/EGPU-Buddy.git EGPU-Buddy-steam &&
 cd EGPU-Buddy-steam &&
+git merge-base --is-ancestor 51752af HEAD &&
 git rev-parse HEAD &&
 bash steam-trial install
 ```
@@ -34,7 +35,7 @@ Expected AMD install, mode A, no missing kernel parameters and no unexpected DIF
 2. With the dock attached, select the internal screen in Buddy. Check whether the monitor goes dark. Return directly to KDE and inspect SDR colors. Record whether HDR was actually active in Game Mode. Retain the same monitor, HDR settings, cables and boot parameters for B.
 3. In KDE run `cd ~/EGPU-Buddy-steam && bash steam-trial on && bash steam-trial status`. Choose the same starting screen as in A and repeat in a fresh Game Mode session. The marker /etc/nv-egpu-buddy/amd-display-test enables the trial. It persists across boots. The original eight-second fallback stays in place. Check for double actions at that point. A missing helper log does not count as a successful B test.
 4. After confirming display recovery, test short sleep on external output, then Horizon resume. Check which GPU actually renders the game on the handheld. Test Safe Detach separately in KDE and Game Mode. Save work first. Never unplug live USB4 before Safe to unplug.
-5. Return to A with `cd ~/EGPU-Buddy-steam && bash steam-trial off` in KDE, then start a fresh session. This only disables the display experiment. It does not roll back boot arguments. If a screen stays dark, try a TTY, sign in and disable the trial there. Shut down before disconnecting the dock. For full removal inspect `uninstall.sh` and saved boot configuration first.
+5. Return to A with `cd ~/EGPU-Buddy-steam && bash steam-trial off` in KDE, then start a fresh session. This disables the display experiment and the trial KDE logout and reconnect fixes. It does not roll back boot arguments. If a screen stays dark, try a TTY, sign in and disable the trial there. Shut down before disconnecting the dock. For full removal inspect `uninstall.sh` and saved boot configuration first.
 
 ## Resume with Codex
 
