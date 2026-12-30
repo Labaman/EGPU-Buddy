@@ -142,6 +142,11 @@ fi
 # What counts is whether the parameters are PERSISTED in the bootloader configuration (the running kernel can have them
 # from hand-edited entries that the next kernel update regenerates without them). Written but not active = just reboot.
 KC="$ROOT/system/usr/local/sbin/egpu-kernel-cmdline"
+export EGPU_KC_VENDOR=$GPU_VENDOR   # this install's card; the saved one is only written further down
+# AMD / Intel, an update: only parameters the user already has (or agreed to) are written; the plugin asks about new ones (#19)
+if [ "$GPU_VENDOR" = amd ] && [ "$MODE" = install ] && [ -s /etc/nv-egpu-buddy/version ] && [ "$(cat /etc/nv-egpu-buddy/gpu-vendor 2>/dev/null)" = amd ]; then
+  sudo env EGPU_KC_VENDOR=amd bash "$KC" --adopt || echo "warning: could not read the kernel parameters in use"
+fi
 if bash "$KC" --written >/dev/null 2>&1; then
   bash "$KC" --check >/dev/null 2>&1 || echo "note: the kernel parameters are written; they become active with the next reboot (before plugging the eGPU in)"
 else
@@ -240,6 +245,11 @@ fi
 # on 610 or 615 keep it until they take the plugin's switch (Safe Detach, build, health check, automatic return).
 if [ "$GPU_VENDOR" != amd ] && [ "$IS_BAZZITE" != 1 ] && [ ! -e /etc/nv-egpu-buddy/driver-dir ] && [ ! -d /home/.egpu-buddy/sysext ] \
    && ! pacman -Q nvidia-open-egpu-dkms >/dev/null 2>&1 && [ -f "$ROOT/packaging/nvidia-open-egpu-620/PKGBUILD" ] && want driver; then
+  sudo mkdir -p /etc/nv-egpu-buddy && echo nvidia-open-egpu-620 | sudo tee /etc/nv-egpu-buddy/driver-dir >/dev/null && say "== new install: the NVIDIA driver 620 (the main driver)"
+fi
+# Bazzite likewise since 0.7.326 (absent = 615 there). An image that carries NVIDIA's own driver keeps the matching 615.
+if [ "$GPU_VENDOR" != amd ] && [ "$IS_BAZZITE" = 1 ] && [ ! -e /etc/nv-egpu-buddy/driver-dir ] && [ ! -d /var/lib/nvegpu/bazzite/ext ] \
+   && ! rpm -q nvidia-driver >/dev/null 2>&1 && want driver; then
   sudo mkdir -p /etc/nv-egpu-buddy && echo nvidia-open-egpu-620 | sudo tee /etc/nv-egpu-buddy/driver-dir >/dev/null && say "== new install: the NVIDIA driver 620 (the main driver)"
 fi
 # the kept driver's tool: the 610 one re-linked the 610 image on exit, so a kept 615 trial fell back to 610 after every update
@@ -450,9 +460,8 @@ if [ "$IS_BAZZITE" = 1 ] && [ "$GPU_VENDOR" = amd ] && want session; then
   # Accept the previous AMD and NVIDIA hooks. Preserve personal files and links.
   if [ -L "$HK" ] || { [ -e "$HK" ] && { [ ! -f "$HK" ] ||
        ! grep -qsE '^(_egpu_bz_generic\(\) \{|_egpu_bz\(\)\{)' "$HK"; }; }; then
-    echo "Cannot install the Bazzite session hook over a custom file or link: $HK" >&2
-    exit 1
-  fi
+    echo "note: $HK is your own file or link: kept, Game Mode's eGPU choice is not installed"
+  else
   # Selfheal runs as root. Create and replace files as the session user.
   write_session_file(){
     local tmp
@@ -475,6 +484,7 @@ if [ "$IS_BAZZITE" = 1 ] && [ "$GPU_VENDOR" = amd ] && want session; then
     fi
   done
   unset -f write_session_file
+  fi
 fi
 if want gamescope && [ "$IS_BAZZITE" = 1 ]; then
   # Bazzite only. Its Game Mode is gamescope-session-plus, not SteamOS's gamescope-session: our session wrapper and
@@ -674,11 +684,11 @@ if want driver; then
     # built on the device in a Fedora container and merged over the read-only /usr as a system extension
     # (packaging/bazzite/egpu-bazzite-driver). Bazzite's handheld image has no NVIDIA driver of its own.
     BZ=$ROOT/packaging/bazzite
-    sudo bash -c 'set -e; L=/usr/local/lib/egpu-buddy/bazzite; mkdir -p "$L/nvidia-open-egpu-615"
+    sudo bash -c 'set -e; L=/usr/local/lib/egpu-buddy/bazzite; mkdir -p "$L"
       install -m755 "$1/egpu-bazzite-driver" /usr/local/sbin/egpu-bazzite-driver
       install -m644 "$1/fetch-kernel-devel.py" "$1/build-modules.sh" "$1/build-userspace.sh" "$L/"
-      install -m644 "$2"/PKGBUILD "$2"/*.patch "$L/nvidia-open-egpu-615/"
-      rm -rf "$L/nvidia-open-egpu-615/userspace"; cp -r "$2/userspace" "$L/nvidia-open-egpu-615/userspace"
+      for d in "$2" "$3"; do n=${d##*/}; rm -rf "$L/$n"; mkdir -p "$L/$n"   # both: the main driver and the one before it
+        install -m644 "$d"/PKGBUILD "$d"/*.patch "$L/$n/"; cp -r "$d/userspace" "$L/$n/userspace"; done
       # nouveau must never take the eGPU before the patched driver (the driver extension blacklists it once merged;
       # this covers the boot before that, and the kernel parameter the initramfs)
       printf "blacklist nouveau\nblacklist nova_core\nblacklist nova_drm\n" > /etc/modprobe.d/egpu-bazzite-no-nouveau.conf
@@ -695,7 +705,7 @@ if want driver; then
       command -v restorecon >/dev/null && restorecon /usr/local/sbin/egpu-bazzite-driver /usr/local/sbin/nvidia-egpu-hotplug.sh /etc/udev/rules.d/90-nvidia-egpu-hotplug.rules /etc/modprobe.d/egpu-nvidia-open.conf /etc/systemd/system/egpu-bazzite-driver-guard.service /etc/systemd/system/egpu-bazzite-boot-ok.service 2>/dev/null || true
       # a link left by 0.7.146 (merged LIVE under the session) is kept; the counter starts clean
       [ -L /etc/extensions/egpu-nvidia ] && { systemctl enable egpu-bazzite-driver-guard.service egpu-bazzite-boot-ok.service >/dev/null 2>&1; mkdir -p /var/lib/nvegpu/bazzite; echo 0 > /var/lib/nvegpu/bazzite/boot-attempts; } || true
-      udevadm control --reload 2>/dev/null || true' _ "$BZ" "$ROOT/packaging/nvidia-open-egpu-615"
+      udevadm control --reload 2>/dev/null || true' _ "$BZ" "$ROOT/packaging/nvidia-open-egpu-620" "$ROOT/packaging/nvidia-open-egpu-615"
     say "== Bazzite: building the patched NVIDIA driver (10-20 minutes the first time: about 1 GB of downloads)"
     sudo env EGPU_DRIVER_FORCE="${EGPU_DRIVER_FORCE:-0}" /usr/local/sbin/egpu-bazzite-driver --build; brc=$?
     case $brc in
@@ -747,6 +757,12 @@ if [ "$GPU_VENDOR" != amd ] && [ "$IS_BAZZITE" != 1 ] && [ "${DRIVER_FAILED:-0}"
   elif [ ! -e /var/lib/nvegpu/driver-switch-620-done ]; then sudo mkdir -p /var/lib/nvegpu && sudo touch /var/lib/nvegpu/driver-switch-620 && say "== driver 620 is now the main driver: the plugin offers the switch in Game Mode (eGPU on, no game running)"; fi
 fi
 
+# Bazzite: the same offer since 0.7.326, for a machine on 615 with our driver in place
+if [ "$GPU_VENDOR" != amd ] && [ "$IS_BAZZITE" = 1 ] && [ "${DRIVER_FAILED:-0}" != 1 ] && [ -d /var/lib/nvegpu/bazzite/ext ] && ! rpm -q nvidia-driver >/dev/null 2>&1; then
+  if grep -qxE 'nvidia-open-egpu-620|/.*' /etc/nv-egpu-buddy/driver-dir 2>/dev/null; then sudo rm -f /var/lib/nvegpu/driver-switch-620
+  elif [ ! -e /var/lib/nvegpu/driver-switch-620-done ]; then sudo mkdir -p /var/lib/nvegpu && sudo touch /var/lib/nvegpu/driver-switch-620 && say "== driver 620 is now the main driver: the plugin offers the switch in Game Mode (eGPU on, no game running)"; fi
+fi
+
 # ---- gamescope built on the device (only when no shipped build runs here; needs the SteamOS build root from the driver step)
 if [ "${NEED_GAMESCOPE_BUILD:-0}" = 1 ]; then
   if [ "${EGPU_DEFER_GAMESCOPE_BUILD:-0}" = 1 ]; then
@@ -781,7 +797,11 @@ fi
 uown "$PERSIST"
 if [ "${CMDLINE_MISSING:-0}" = 1 ]; then
   yes=${EGPU_AUTO_YES:-}; if [ -z "$yes" ] && [ -t 0 ]; then read -rp "Write the missing kernel parameters into the bootloader configuration now? (backup kept) [y/N] " r; [ "${r,,}" = y ] && yes=1; fi
-  if [ "$yes" = 1 ]; then say "== writing the kernel parameters"; sudo /usr/local/sbin/egpu-kernel-cmdline --apply || echo "warning: could not write the kernel parameters; see docs/TECHNICAL.md 'Kernel command line'"; fi
+  if [ "$yes" = 1 ]; then say "== writing the kernel parameters"; sudo env EGPU_KC_VENDOR="$GPU_VENDOR" /usr/local/sbin/egpu-kernel-cmdline --apply || echo "warning: could not write the kernel parameters; see docs/TECHNICAL.md 'Kernel command line'"; fi
+fi
+if [ "$GPU_VENDOR" = amd ]; then   # a first install agreed to all of them; from here on a new one is asked about
+  [ -e /etc/nv-egpu-buddy/kernel-choice ] || sudo env EGPU_KC_VENDOR=amd /usr/local/sbin/egpu-kernel-cmdline --adopt || true
+  if /usr/local/sbin/egpu-kernel-cmdline --choices 2>/dev/null | grep -q ' ask$'; then echo "note: some startup settings were left as they are; the plugin asks about them (Setup & updates)"; fi
 fi
 # SteamOS has no NVIDIA driver of its own: without the extension the eGPU cannot work at all, so this is not a "done"
 if [ "${DRIVER_FAILED:-0}" = 1 ]; then say "== NOT finished: the NVIDIA driver was not built. Keep the eGPU unplugged and run the install again (needs internet)."; exit 20; fi

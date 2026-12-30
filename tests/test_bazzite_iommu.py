@@ -37,7 +37,7 @@ class KernelArgs(unittest.TestCase):
         (self.root / "cmdline").write_text(base + " " + running)
         (self.root / "config").write_text(base + " " + config)
         return subprocess.run(["bash", "helper", mode, "--dry-run"], cwd=self.root, text=True,
-                              env={"bazzite_dma": "1", "PATH": f"{self.root}:/usr/bin:/bin"}, capture_output=True)
+                              env={"PATH": f"{self.root}:/usr/bin:/bin"}, capture_output=True)
 
     def legion(self):
         (self.root / "product_name").write_text("83N6\n")
@@ -50,8 +50,8 @@ class KernelArgs(unittest.TestCase):
         self.assertEqual(p.returncode, 0, p.stderr)
         self.assertEqual(p.stdout.split(), ["would", "run:", "rpm-ostree", "kargs"] + [
             "--append-if-missing=" + t for t in
-            ["nvidia-drm.modeset=1", pci + ",noaer", "thunderbolt.host_reset=0",
-             "pcie_ports=native", *self.blacklist.split()]])
+            [pci + ",noaer", "thunderbolt.host_reset=0",
+             "pcie_ports=native"]])
         self.assertIn("--append-if-missing=" + PT, self.invoke("--apply", config="quiet").stdout)
 
     def test_legion_existing_install(self):
@@ -109,8 +109,8 @@ done
                                    env={"PATH": f"{self.root}:/usr/bin:/bin"}, capture_output=True)
                 self.assertEqual(p.returncode, 0, (mode, p.stderr, p.stdout))
             self.assertCountEqual(cfg.read_text().split(), (
-                f"quiet {DMA} {expected} nvidia-drm.modeset=1 thunderbolt.host_reset=0 "
-                f"pcie_ports=native{self.blacklist}").split())
+                f"quiet {DMA} {expected} thunderbolt.host_reset=0 "
+                "pcie_ports=native").split())
 
     def test_legion_scope(self):
         self.legion()
@@ -132,6 +132,20 @@ done
         self.assertEqual(self.invoke("--pending", running="").returncode, 0)
         self.assertEqual(self.invoke("--written", config="").returncode, 1)
         self.assertNotIn(PT, self.invoke("--apply", running="").stdout)
+
+    def test_existing_arguments_are_not_removed(self):
+        both = DMA + " " + PT
+        p = self.invoke("--apply", config=both)
+        self.assertEqual(p.returncode, 0)
+        self.assertNotIn(PT, p.stdout)
+        self.assertNotIn(DMA, p.stdout)
+        self.assertIn("--append-if-missing=" + PT, self.invoke("--apply", config="iommu.passthrough=1").stdout)
+
+    def test_empty_config(self):
+        (self.root / "rpm-ostree").write_text("#!/bin/sh\nexit 0\n")
+        p = self.invoke("--apply")
+        self.assertEqual(p.returncode, 1)
+        self.assertNotIn("would run", p.stdout)
 
     def test_unreadable_config(self):
         (self.root / "rpm-ostree").write_text("#!/bin/sh\nexit 1\n")

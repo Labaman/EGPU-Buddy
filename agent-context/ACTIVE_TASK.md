@@ -483,6 +483,29 @@ Owner requested English throughout the fork. Codex lab-20261228-015449-msk updat
 - Outlines handhelds/msi-claw-8-ex.svg + acer-predator-atlas-8.svg drawn by us from review photos (upstream glyph repo has neither): UNCOMMITTED, waiting for the owner's OK on the preview. Then add a CREDITS line and release.
 - Disk cleanup on owner's LG2: 0.2 -> 87 GB free; orphan game prefixes + Desktop voice/motion folders moved to /mnt/7c84.../Moved-from-CachyOS-20261215.
 
+## 2026-12-30 — 0.7.328 (owner OK'd the release; hardware tests later)
+- #19: egpu-kernel-cmdline --adopt / --choices / --choose, /etc/nv-egpu-buddy/kernel-choice (AMD / Intel only); KernelModal in the plugin. NVIDIA writes what it wrote before.
+- systemd-boot: any one entries folder is enough (was: all three); an entry with iommu.passthrough=0 (CachyOS EAC) gets no iommu=pt; entries without an options line are left alone.
+- dp-replug waits for KWin and goes once more (NVIDIA, DisplayPort, desktop); logs as egpu-dp-replug.
+- Not on hardware: the window, systemd-boot, a real monitor wake. Labaman is preparing a general AMD eGPU PR (parameters too): check it against kernel-choice.
+
+## 2026-12-30 — 0.7.327: PR #18 (Labaman) merged: Bazzite + AMD / Intel, no iommu=pt when iommu.passthrough=0 is set. Owner OK'd the release.
+- Not covered: CachyOS (its eac-setup sets iommu.passthrough=0 only in its own EAC boot entry). Issue #19 open: plugin updates write kernel parameters without asking (EGPU_AUTO_YES=1); show the changes first, preview to the owner before building.
+
+## 2026-12-30 — 0.7.326: Bazzite + NVIDIA (report by SilverplayerX: Acer Predator Atlas 8, Bazzite 45 Testing, XG Mobile). Owner OK'd the release.
+- egpu-bazzite-driver follows /etc/nv-egpu-buddy/driver-dir (absent = 615); --save / --put-back for the way back; egpu-driver-trial has a Bazzite path; new installs start on 620; Driver Lab builds betas in the container.
+- egpu-session-env loads the NVIDIA settings on both eGPU routes; panel off after a start straight onto the eGPU. main.py: one broken byte no longer stops the support report (everyone).
+- Checked: 620.73.04 and 620.85.02 built for 7.3.9-ogc2.1.fc45; 620.73.04 installed inside the bazzite-deck:testing image. NOT on hardware: live driver switch, 620 in Game Mode, panel off, Smooth Motion in a game.
+- Open, not in this release: the owner's DP monitor stayed dark once when KWin stalled during the wake guard's replug (12-30 14:15).
+
+## 2026-12-30 — 0.7.325 RELEASED: PRs #16 + #17 (Labaman) merged, with follow-ups.
+- egpu-generic: no logout when KWin already draws on the eGPU, every AMD / Intel eGPU, all systems (was 83N6 + RX 9060 XT).
+- egpu-screen watch, class OneScreen: that logout also re-applied "one screen"; now done on monitor return / swap. Several screens turned on in KDE are kept and logged. AMD / Intel only.
+- Bazzite Game Mode hook: a saved screen that is not connected no longer hides a connected one; a custom hook file no longer stops the install.
+- Game Mode without a monitor on the eGPU: gamescope is told to use the handheld's card, every AMD / Intel eGPU (Bazzite hook; nv-egpu-gamescope-session on SteamOS / CachyOS).
+- RX 9070 / 9070 XT on Bazzite: the hook runs egpu-generic rebar before gamescope and sets the empty DXVK / VKD3D config (it only ever existed in the SteamOS / CachyOS session script; PR #17 removed nothing).
+- Not on hardware yet. Open: OCuLink on Bazzite (hook needs the kernel's "removable" mark); the DXVK / VKD3D buffer settings other AMD cards get on SteamOS / CachyOS are not set on Bazzite.
+
 ## 2026-12-29 — 0.7.324 prepared (PR #15 merged + two follow-ups), publish needs the owner's OK
 - egpu-kwin-env (Bazzite, NVIDIA eGPU): result names only an NVIDIA card with no connected screen -> pinned to the handheld (KWin + mesa). Monitor returning: egpu-hotplug-mount's crosstalk check re-logs onto the eGPU.
 - 00-egpu-free-nvidia-modeset.sh (SteamOS / CachyOS, AMD / Intel branch): drops a leftover KWIN_RENDER_NODES equal to the handheld's node from the user session.

@@ -1,3 +1,32 @@
+0.7.328 — Updates ask before changing startup settings, and a DisplayPort monitor wakes more reliably.
+
+- New: an update no longer adds startup settings without asking. A window lists them, each with a switch, and your choice is remembered. Change it later under "Startup settings" in Setup & updates. Not tried on a real device yet. (AMD and Intel eGPUs, every system.)
+- Improved: a DisplayPort monitor could stay dark after waking when the PC was busy. The app now waits for the desktop and tries once more if needed. Not confirmed on a real wake yet. (NVIDIA eGPUs, desktop.)
+- Fixed: on systems that start with systemd-boot, the app could not save the startup settings the eGPU needs. After this update a restart may be needed. (All eGPUs.)
+- Thank you to [Labaman](https://github.com/Labaman) for reporting the startup settings ([#19](https://github.com/denver8989/EGPU-Buddy/issues/19)).
+
+0.7.327 — Bazzite with an AMD or Intel eGPU: your own memory protection setting is kept.
+
+- Fixed: updates added `iommu=pt` even when you had set `iommu.passthrough=0`, which made Bazzite's anti-cheat check fail. If an earlier update already added it, it has to be removed once by hand. (Bazzite, AMD and Intel eGPUs; everything else unchanged.)
+- Contributor: thank you to [Labaman](https://github.com/Labaman), who found and fixed this ([PR #18](https://github.com/denver8989/EGPU-Buddy/pull/18)).
+
+0.7.326 — Bazzite: the current NVIDIA drivers, and NVIDIA settings that work in Game Mode.
+
+- New: the main driver 620.73.04 and the beta 620.85.02 are now available on Bazzite. A device on 615 is offered the switch in Game Mode; if the new driver does not come up, the previous one is put back. Tested in a Bazzite container, not yet on a Bazzite handheld. (Bazzite, NVIDIA eGPUs.)
+- Fixed: Smooth Motion, Reflex and the other NVIDIA settings did nothing in Game Mode. Reflex is for Vulkan games. (Bazzite, NVIDIA eGPUs.)
+- Fixed: the handheld's screen could stay lit but black while Game Mode ran on the TV. (Bazzite, NVIDIA eGPUs.)
+- Fixed: a support report could stop halfway because of one unreadable character in a log. (Everyone.)
+- Thank you to SilverplayerX for the report.
+
+0.7.325 — AMD and Intel eGPUs: no more needless desktop restart, and one screen at a time stays the rule.
+
+- Fixed: turning the monitor off and on, or reconnecting it, could log you out of the desktop although it was already running on the eGPU. (AMD and Intel eGPUs.)
+- Fixed: after reconnecting or swapping the monitor, the handheld's screen could stay on beside it and cost performance. Only the monitor stays on now. If you turned on both screens in KDE's settings, they stay on. (AMD and Intel eGPUs.)
+- Fixed: Game Mode could start on the wrong graphics card. (Bazzite, AMD and Intel eGPUs over USB4.)
+- Fixed: Game Mode could start with a black screen when the dock had no monitor. (AMD and Intel eGPUs.)
+- Fixed: the RX 9070 and 9070 XT now get the same protection against freezes in Game Mode as on SteamOS and CachyOS. (Bazzite.)
+- Contributor: thank you to [Labaman](https://github.com/Labaman), who found and fixed the needless logout ([PR #16](https://github.com/denver8989/EGPU-Buddy/pull/16)) and both Game Mode problems ([PR #17](https://github.com/denver8989/EGPU-Buddy/pull/17)).
+
 0.7.324 — The desktop picks the right graphics card and screen after a detach, a crash or a missing monitor.
 
 - Fixed: after a Safe Detach and plugging the eGPU back in, the desktop could still be drawn by the handheld's graphics. (Bazzite, AMD and Intel eGPUs.)
