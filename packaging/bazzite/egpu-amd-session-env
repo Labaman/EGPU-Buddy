@@ -84,6 +84,13 @@ _egpu_bz_generic() {
   fi
   VULKAN_ADAPTER=$adapter
   OUTPUT_CONNECTOR="$out,$panel"
+  # The helper verifies the driver, topology and actual Gamescope route.
+  local helper=/usr/local/sbin/egpu-crtc-off.py
+  if [[ $docks == 1 && $adapter == 1002:* && ${INVOCATION_ID:-} =~ ^[a-f0-9]{32}$ ]] &&
+     grep -qsx 0x1002 "$panel_card/device/vendor" &&
+     grep -qs -- '--amd-session' "$helper"; then
+    /usr/bin/python3 -I -u "$helper" --amd-session </dev/null &
+  fi
   # RX 9070 / 9070 XT: Proton's own buffer placement, set but empty as on SteamOS / CachyOS; a value the user set is kept
   if [[ $adapter == 1002:7550 ]]; then
     VKD3D_CONFIG=${VKD3D_CONFIG-}

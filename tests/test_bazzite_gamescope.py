@@ -67,6 +67,33 @@ bash -c 'echo "${VULKAN_ADAPTER:-}|${OUTPUT_CONNECTOR:-}"'
         self.write("sys/class/drm/card12/device/vendor", "0x1002")
         self.write("sys/class/drm/card12/device/device", "0x15bf")
 
+    def test_amd_panel_helper_follows_upstream_external_route(self):
+        self.legion()
+        self.dock()
+        helper = self.root / "stub.py"
+        self.script = self.script.replace("/usr/local/sbin/egpu-crtc-off.py", str(helper))
+        self.write("stub.py", 'import sys\nassert sys.argv[1:] == ["--amd-session"]\nprint("hold")')
+        def run():
+            return self.shell(self.script + '\nwait\necho "$VULKAN_ADAPTER|$OUTPUT_CONNECTOR"',
+                              INVOCATION_ID="a"*32)
+        self.assertEqual(run(), "hold\n1002:7590|DP-8,eDP-2")
+        self.write("var/lib/nvegpu/game-screen", "DP-99")
+        self.assertEqual(run(), "hold\n1002:7590|DP-8,eDP-2")
+        (self.root / "sys/class/dmi/id/product_name").unlink()
+        self.handheld(device="0x150e")
+        self.dock(device="0x73bf")
+        self.assertEqual(run(), "hold\n1002:73bf|DP-8,eDP-2")
+        self.dock(vendor="0x8086", device="0xe20b")
+        self.assertEqual(run(), "8086:e20b|DP-8,eDP-2")
+        self.handheld(vendor="0x8086", device="0x64a0")
+        self.dock()
+        self.assertEqual(run(), "1002:7590|DP-8,eDP-2")
+        self.handheld()
+        self.write("stub.py", "# previous helper")
+        self.assertEqual(run(), "1002:7590|DP-8,eDP-2")
+        self.write("sys/class/drm/card7-DP-8/status", "disconnected")
+        self.assertEqual(run(), "1002:15bf|*,eDP-2")
+
     def test_legion_saved_screen(self):
         self.legion()
         self.dock()
