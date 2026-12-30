@@ -1,5 +1,6 @@
 """Simulate the AMD session, DRM calls and pipe lifetime. Never open a GPU."""
 import contextlib
+import ctypes
 import io
 import os
 from pathlib import Path
@@ -201,7 +202,7 @@ panel(){ echo "$1" >> "$HOME/calls"; }
         self.assertEqual((self.root / "calls").read_text().strip(), "off")
 
     def external(self, event="exit", master=True, error=0, log=None, modes=None, source="a"*32,
-                 state="", result=(0, 0)):
+                 state="", result=(0, 0), dock=None):
         self.write(self.ext + "/connector_id", "103")
         self.write(self.panel + "/status", "connected")
         self.write("var/lib/nvegpu/game-screen", "eDP-2")
@@ -217,6 +218,7 @@ panel(){ echo "$1" >> "$HOME/calls"; }
                 self.assertIn("/dev/dri/card7", args)
                 if "-p" in args:
                     return state
+                self.assertIsNone(dock, "SteamOS must query DPMS on the dock fd")
                 return props if modes is None else modes
             self.assertIn("_PID=432", args)
             self.assertIn("_SYSTEMD_INVOCATION_ID=" + "a"*32, args)
@@ -224,6 +226,38 @@ panel(){ echo "$1" >> "$HOME/calls"; }
 
         lib = Mock()
         self.lib = lib
+        if dock is not None:
+            def connector(fd, conn):
+                self.assertEqual((fd, conn), (53, 103))
+                if dock == "missing":
+                    return None
+                c = lib.drmModeGetConnectorCurrent.restype._type_()
+                c.id, c.kind, c.number, c.connection = 103, 10, 8, 1
+                c.count = 2
+                c.props = (ctypes.c_uint32 * 2)(3, 17)
+                c.values = (ctypes.c_uint64 * 2)(0, int(dock == "off") * 3)
+                if dock == "wrong-port":
+                    c.number = 1
+                if dock == "unplugged":
+                    c.connection = 2
+                return ctypes.pointer(c)
+
+            def get_property(fd, pid):
+                self.assertEqual(fd, 53)
+                if dock == "unreadable":
+                    return None
+                p = lib.drmModeGetProperty.restype._type_()
+                p.id, p.flags, p.count = pid, 8, 4
+                p.name = b"DPMS" if pid == 17 or dock == "duplicate" else b"OTHER"
+                enum = p.enums._type_
+                p.enums = (enum * 4)(*(enum(i, name) for i, name in enumerate(
+                    [b"On", b"Standby", b"Suspend", b"Off"])))
+                if dock == "bad-enum":
+                    p.enums[3].value = 4
+                return ctypes.pointer(p)
+
+            lib.drmModeGetConnectorCurrent.side_effect = connector
+            lib.drmModeGetProperty.side_effect = get_property
         if state:
             def set_dpms(fd, conn, prop, value):
                 self.write(self.ext + "/dpms", "Off" if value else "On")
@@ -280,6 +314,23 @@ panel(){ echo "$1" >> "$HOME/calls"; }
                 "  74 AMD_PLANE_BLEND_TF:\n    value: 3\n"
                 "  75 AMD_PLANE_SHAPER_LUT:\n    value:\n" + "      0123456789abcdef\n"*4096 +
                 "  76 AMD_PLANE_LUT3D:\n    value:\n" + "      fedcba9876543210\n"*4913)
+
+    def test_steam_dock_dpms(self):
+        self.write("etc/os-release", 'ID="steamos"')
+        self.write("etc/nv-egpu-buddy/amd-display-test", "")
+        self.assertEqual(self.external(dock="ok"), [(53, 103, 17, 3), (53, 103, 17, 0)])
+        self.lib.drmModeFreeConnector.assert_called_once()
+        self.assertEqual(self.lib.drmModeFreeProperty.call_count, 2)
+        self.assertEqual(self.external(dock="ok", event="lost"), [(53, 103, 17, 3)])
+
+    def test_steam_dock_guards(self):
+        self.write("etc/os-release", "ID=steamos")
+        self.assertEqual(self.external(dock="ok"), [])
+        self.write("etc/nv-egpu-buddy/amd-display-test", "")
+        self.assertEqual(self.external(dock="ok", master=False), [])
+        for fault in ("missing", "wrong-port", "off", "unplugged", "unreadable", "duplicate", "bad-enum"):
+            with self.subTest(fault=fault):
+                self.assertEqual(self.external(dock=fault), [])
 
     def test_external_pq_reset(self):
         for result in ((0, 0), (-1, 0), (0, -1)):

@@ -280,6 +280,12 @@ bringup|attach)
   [ "$vendor" != nvidia ] || exit 0                       # NVIDIA has its own path
   for _ in $(seq 1 30); do [ -n "$card" ] && break; sleep 1; read -r bdf vendor card < <(egpu_find) || exit 0; done
   [ -n "$card" ] || { log "$vendor $bdf: no kernel driver bound a DRM card within 30s — leaving it alone"; exit 0; }
+  if [ "$vendor" = amd ] && command -v steamos-readonly >/dev/null 2>&1 &&
+     [ -f /etc/nv-egpu-buddy/amd-display-test ] && [ ! -e "$PENDING" ] &&
+     grep -qsE '"state"[[:space:]]*:[[:space:]]*"SAFE_COMPLETE"' "$ST/gm-status.json" &&
+     amd_pair "$card"; then
+    status ATTACHED "eGPU reconnected. Use Safe Detach before unplugging."
+  fi
   navi48_cmdline "$bdf"
   [ -e $MOVED ] && { log "session already moved to $bdf"; exit 0; }   # display hotplug events re-enter here: never relogin twice
   echo on > "/sys/bus/pci/devices/$bdf/power/control" 2>/dev/null     # no runtime suspend across the tunnel
@@ -306,6 +312,11 @@ bringup|attach)
      grep -qsx connected "/sys/class/drm/$card-$out/status" && kwin_renders_on "$card"; then
     log "KWin already rendering on $card, skipping logout for $out"
     exit 0
+  fi
+  # Keep the pin for Buddy’s own logout only.
+  if command -v steamos-readonly >/dev/null 2>&1 &&
+     [ -f /etc/nv-egpu-buddy/amd-display-test ] && amd_pair "$card"; then
+    loginctl show-seat seat0 -p ActiveSession --value > "$ST/amd-attach-session"
   fi
   touch $MOVED; set_boot_vga "$bdf"; pin_plasma
   # eGPU first = KWin renders on it; the built-in GPU stays in the list so kscreen can switch the panel off properly

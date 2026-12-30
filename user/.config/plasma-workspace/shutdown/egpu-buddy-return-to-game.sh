@@ -1,7 +1,7 @@
 #!/bin/bash
 # EGPU Buddy: Plasma runs this when the desktop session ends, before the login manager picks the next session.
 # SteamOS with the NVIDIA install only (ROG Ally / XG Mobile first, every SteamOS machine since 0.7.197 at the owner's
-# request), and CachyOS with any eGPU (below); everywhere else (Bazzite, AMD / Intel on SteamOS) it exits at once and changes nothing.
+# request), the opt-in SteamOS AMD trial, and CachyOS with any eGPU (below).
 # Why: on the desktop with the eGPU attached, EGPU Buddy pins the next login to the desktop (zzs-egpu-buddy-session.conf),
 # so a cable pull that kills the desktop brings the desktop back instead of Game Mode. SteamOS 3.9.5's "Return to Gaming
 # Mode" writes no login setting at all: it just logs out and lets the system default (Game Mode) apply - which the pin
@@ -26,7 +26,26 @@ if ! command -v steamos-readonly >/dev/null 2>&1; then
     logger -t egpu-buddy "Return to Gaming Mode: the desktop login pin was released" 2>/dev/null
   exit 0
 fi
-[ "$(cat /etc/nv-egpu-buddy/gpu-vendor 2>/dev/null)" = amd ] && exit 0
+if [ "$(cat /etc/nv-egpu-buddy/gpu-vendor 2>/dev/null)" = amd ]; then
+  [ -f /etc/nv-egpu-buddy/amd-display-test ] || exit 0
+  [ ! -e /etc/nv-egpu-buddy/boot-desktop ] || exit 0
+  grep -qsx 'Session=plasma.desktop' /etc/sddm.conf.d/zzz-egpu-buddy-session.conf || exit 0
+  [ ! -e /run/nvegpu/gm-detach-pending ] || exit 0
+  read -r previous < /run/nvegpu/amd-attach-session || exit 0
+  [ -n "$previous" ] && [ -n "${XDG_SESSION_ID:-}" ] && [ "$previous" != "$XDG_SESSION_ID" ] || exit 0
+  read -r bdf < /run/nvegpu/generic-attached || exit 0
+  [[ $bdf =~ ^[[:xdigit:]]{4}:[[:xdigit:]]{2}:[[:xdigit:]]{2}\.[0-7]$ ]] || exit 0
+  dock=/sys/bus/pci/devices/$bdf
+  for card in "$dock"/drm/card[0-9]*; do
+    timeout 2 /usr/bin/python3 -I /usr/local/sbin/egpu-crtc-off.py --amd-pair dock "${card##*/}" || continue
+    [ "$(od -An -tx2 -N2 "$dock/config" 2>/dev/null | tr -d ' ')" = 1002 ] || exit 0
+    [ ! -e /run/nvegpu/gm-detach-pending ] || exit 0
+    timeout 5 sudo -n /usr/local/sbin/nv-egpu-buddy-privileged session-fallback game >/dev/null 2>&1 &&
+      logger -t egpu-buddy "SteamOS AMD: released the desktop login pin on logout" 2>/dev/null
+    break
+  done
+  exit 0
+fi
 # the pin's name: zzs- on a ROG Ally / XG Mobile, zzz- on every other SteamOS machine (egpu-dm-session)
 [ -f /etc/sddm.conf.d/zzs-egpu-buddy-session.conf ] || [ -f /etc/sddm.conf.d/zzz-egpu-buddy-session.conf ] || exit 0
 pgrep -f '/usr/local/sbin/(egpu-hotplug-mount\.sh|egpu-safe-detach|egpu-desktop-detach|egpu-surprise-recover|egpu-gamemode-switch)' >/dev/null 2>&1 && exit 0

@@ -128,6 +128,63 @@ def amd_clear_pq(lib, fd, changes):
         lib.drmSetClientCap(fd, atomic, 0)  # restore legacy DPMS on this file descriptor
 
 
+def steam_dpms_property(lib, fd, conn, port):
+    """Read DPMS on the exact dock fd. SteamOS modetest can select the APU instead."""
+    u32, u64, integer = ctypes.c_uint32, ctypes.c_uint64, ctypes.c_int
+    ptr = ctypes.POINTER
+
+    # Public libdrm structure prefixes, through the last field used.
+    class Connector(ctypes.Structure):
+        _fields_ = [("id", u32), ("encoder", u32), ("kind", u32), ("number", u32),
+                    ("connection", integer), ("width", u32), ("height", u32),
+                    ("subpixel", integer), ("mode_count", integer), ("modes", ctypes.c_void_p),
+                    ("count", integer), ("props", ptr(u32)), ("values", ptr(u64))]
+
+    class Enum(ctypes.Structure):
+        _fields_ = [("value", u64), ("name", ctypes.c_char * 32)]
+
+    class Property(ctypes.Structure):
+        _fields_ = [("id", u32), ("flags", u32), ("name", ctypes.c_char * 32),
+                    ("value_count", integer), ("values", ptr(u64)),
+                    ("count", integer), ("enums", ptr(Enum))]
+
+    for get, free, kind in ((lib.drmModeGetConnectorCurrent, lib.drmModeFreeConnector, Connector),
+                            (lib.drmModeGetProperty, lib.drmModeFreeProperty, Property)):
+        get.argtypes, get.restype = [integer, u32], ptr(kind)
+        free.argtypes, free.restype = [ptr(kind)], None
+
+    connector = lib.drmModeGetConnectorCurrent(fd, conn)
+    if not connector:
+        return
+    try:
+        c = connector.contents
+        # DRM_MODE_CONNECTOR_DisplayPort = 10, DRM_MODE_CONNECTED = 1.
+        if (c.id != conn or c.kind != 10 or f"DP-{c.number}" != port or c.connection != 1
+                or not c.props or not c.values):
+            return
+        found = None
+        for i in range(c.count):
+            prop = lib.drmModeGetProperty(fd, c.props[i])
+            if not prop:
+                return
+            try:
+                p = prop.contents
+                if p.name != b"DPMS":
+                    continue
+                if (found is not None or p.id != c.props[i] or c.values[i] != 0
+                        or not p.flags & 8 or p.count != 4 or not p.enums):
+                    return
+                if {e.value: e.name for e in p.enums[:4]} != {
+                        0: b"On", 1: b"Standby", 2: b"Suspend", 3: b"Off"}:
+                    return
+                found = p.id
+            finally:
+                lib.drmModeFreeProperty(prop)
+        return found
+    finally:
+        lib.drmModeFreeConnector(connector)
+
+
 def amd_external_session(drm, panel, rx, invocation, read, cmd, active):
     """Blank one retained DP frame only while this Gamescope owns the panel."""
     import re, select, signal, subprocess, time
@@ -148,16 +205,19 @@ def amd_external_session(drm, panel, rx, invocation, read, cmd, active):
     if not re.fullmatch(r"DP-[0-9]+", port) or not conn.isdigit() or not active(ext):
         return
     node = "/dev/dri/" + rx.name
-    modes = cmd("/usr/bin/modetest", "-M", "amdgpu", "-D", node, "-c")
-    # Property IDs belong to this card. Never use an ID from another connector.
-    block = re.search(r"(?ms)^"+conn+r"[ \t]+\d+[ \t]+connected[ \t]+"+port+
-                      r"[ \t].*?(?=^\d+[ \t]+\d+[ \t]|\Z)", modes)
-    if not block or "On=0 Standby=1 Suspend=2 Off=3" not in block[0]:
-        return
-    prop = re.search(r"(?m)^[ \t]*(\d+) DPMS:$", block[0])
-    if not prop:
-        return
-    prop_id = int(prop[1])
+    # amd_pair already requires the opt-in marker on SteamOS.
+    steam = re.search(r'^ID="?steamos"?$', read(Path("/etc/os-release")), re.I | re.M)
+    if not steam:
+        modes = cmd("/usr/bin/modetest", "-M", "amdgpu", "-D", node, "-c")
+        # Property IDs belong to this card. Never use an ID from another connector.
+        block = re.search(r"(?ms)^"+conn+r"[ \t]+\d+[ \t]+connected[ \t]+"+port+
+                          r"[ \t].*?(?=^\d+[ \t]+\d+[ \t]|\Z)", modes)
+        if not block or "On=0 Standby=1 Suspend=2 Off=3" not in block[0]:
+            return
+        prop = re.search(r"(?m)^[ \t]*(\d+) DPMS:$", block[0])
+        if not prop:
+            return
+        prop_id = int(prop[1])
     for _ in range(40):
         if not active(ext):
             return
@@ -197,6 +257,11 @@ def amd_external_session(drm, panel, rx, invocation, read, cmd, active):
     try:
         fd = os.open(node, os.O_RDWR | os.O_CLOEXEC)
         try:
+            if steam:
+                prop_id = steam_dpms_property(lib, fd, int(conn), port)
+                if not prop_id:
+                    print("Buddy DP: skipped (dock DPMS not verified)", flush=True)
+                    return
             if (lib.drmIsMaster(fd) != 1 or stopped or not active(panel) or not active(ext)
                     or amd_pair() != (panel, rx) or connected() != [ext] or read(ext/"connector_id") != conn
                     or read(pick) != name or pending.exists() or watch.poll(0)):
