@@ -200,6 +200,158 @@ panel(){ echo "$1" >> "$HOME/calls"; }
         self.assertIn("panel-watch", self.generic("resume"))
         self.assertEqual((self.root / "calls").read_text().strip(), "off")
 
+    def external(self, event="exit", master=True, error=0, log=None, modes=None, source="a"*32,
+                 state="", result=(0, 0)):
+        self.write(self.ext + "/connector_id", "103")
+        self.write(self.panel + "/status", "connected")
+        self.write("var/lib/nvegpu/game-screen", "eDP-2")
+        route = ("selecting physical device 'AMD Ryzen Z1 Extreme (RADV PHOENIX)'\n"
+                 "opening DRM node '/dev/dri/card13'\nselecting connector eDP-2")
+        props = ("70 0 disconnected DP-1 0x0\n   3 DPMS:\n"
+                 "103 82 connected DP-8 530x300\n   17 DPMS:\n"
+                 "       enums: On=0 Standby=1 Suspend=2 Off=3\n")
+        def command(args, **kw):
+            if args[0].endswith("pgrep"):
+                return "432"
+            if args[0].endswith("modetest"):
+                self.assertIn("/dev/dri/card7", args)
+                if "-p" in args:
+                    return state
+                return props if modes is None else modes
+            self.assertIn("_PID=432", args)
+            self.assertIn("_SYSTEMD_INVOCATION_ID=" + "a"*32, args)
+            return route if log is None else log
+
+        lib = Mock()
+        self.lib = lib
+        if state:
+            def set_dpms(fd, conn, prop, value):
+                self.write(self.ext + "/dpms", "Off" if value else "On")
+                return error
+            lib.drmModeConnectorSetProperty.side_effect = set_dpms
+            lib.drmSetClientCap.return_value = 0
+            lib.drmModeAtomicAlloc.return_value = 777
+            lib.drmModeAtomicAddProperty.return_value = 0
+            lib.drmModeAtomicCommit.side_effect = result
+        lib.drmIsMaster.return_value = int(master)
+        lib.drmModeConnectorSetProperty.return_value = error
+        poll = Mock()
+        def wake(delay):
+            if not delay:
+                return []
+            if event == "exit":
+                return [(52, 1)]
+            if event == "detach":
+                self.write("egpu-detach-mode", "")
+            elif event == "lost":
+                self.write(self.ext + "/status", "disconnected")
+            elif event == "panel":
+                self.power(self.panel, False)
+            else:
+                raise OSError("poll error")
+            return []
+        poll.poll.side_effect = wake
+        env = dict(XDG_RUNTIME_DIR=str(self.root), INVOCATION_ID="b"*32,
+                   EGPU_GAMESCOPE_INVOCATION=source)
+        code = self.redirect(HELPER.read_text()).replace("/var/lib/nvegpu/", str(self.root)+"/var/lib/nvegpu/")
+        with (patch.dict(os.environ, env, clear=True), patch.object(sys, "argv", ["test", "--amd-external"]),
+              patch("os.geteuid", return_value=1000), patch("os.access", return_value=True),
+              patch("os.getppid", return_value=45), patch("time.sleep"), patch("signal.signal"),
+              patch("os.pidfd_open", return_value=52), patch("select.poll", return_value=poll),
+              patch("ctypes.CDLL", return_value=lib), patch("os.open", return_value=53) as op,
+              patch("os.close") as close, patch("subprocess.check_output", side_effect=command),
+              contextlib.redirect_stdout(io.StringIO()), self.assertRaises(SystemExit) as stopped):
+            exec(code, {"__file__": str(HELPER)})
+        self.assertEqual(stopped.exception.code, 0)
+        if op.called:
+            self.assertEqual(op.call_args.args[0], "/dev/dri/card7")
+            self.assertEqual([x.args[0] for x in close.call_args_list], [53, 52])
+        return [c.args for c in lib.drmModeConnectorSetProperty.call_args_list]
+
+    @staticmethod
+    def pq_frame():
+        return ("Encoders:\n82 41 TMDS\nConnectors:\n103 82 connected DP-8 530x300\n"
+                "  7 Colorspace:\n    value: 9\n"
+                "  8 HDR_OUTPUT_METADATA:\n    value:\n      0000000002" + "01"*27 + "\n"
+                "CRTCs:\n41 61 (0,0)\n  71 AMD_CRTC_REGAMMA_TF:\n    value: 10\n"
+                "Planes:\n90 0 0\n91 41 61\n  12 type:\n    value: 1\n"
+                "  72 AMD_PLANE_DEGAMMA_TF:\n    value: 1\n"
+                "  73 AMD_PLANE_SHAPER_TF:\n    value: 8\n"
+                "  74 AMD_PLANE_BLEND_TF:\n    value: 3\n"
+                "  75 AMD_PLANE_SHAPER_LUT:\n    value:\n" + "      0123456789abcdef\n"*4096 +
+                "  76 AMD_PLANE_LUT3D:\n    value:\n" + "      fedcba9876543210\n"*4913)
+
+    def test_external_pq_reset(self):
+        for result in ((0, 0), (-1, 0), (0, -1)):
+            with self.subTest(result=result):
+                self.assertEqual(self.external(state=self.pq_frame(), result=result),
+                                 [(53, 103, 17, 3), (53, 103, 17, 0)])
+                lib = self.lib
+                self.assertEqual([x.args for x in lib.drmModeAtomicAddProperty.call_args_list],
+                                 [(777, 41, 71, 0)] + [(777, 91, i, 0) for i in range(72, 77)])
+                commits = [(53, 777, 256, None)]
+                if result[0] == 0:
+                    commits.append((53, 777, 0, None))
+                self.assertEqual([x.args for x in lib.drmModeAtomicCommit.call_args_list], commits)
+                lib.drmModeAtomicFree.assert_called_once_with(777)
+                self.assertEqual([x.args for x in lib.drmSetClientCap.call_args_list],
+                                 [(53, 3, 1), (53, 3, 0)])
+
+    def test_external_pq_skips_ambiguous_frames(self):
+        for before, after in (("connected", "disconnected"), ("DP-8", "DP-9"),
+                              ("82 41", "82 42"), ("0000000002", "0000000000"),
+                              ("value: 9", "value: 0"), ("value: 10", "value: 0"),
+                              ("91 41 61", "92 41 40\n91 41 61"), ("91 41 61", "91 41 60"),
+                              ("type:", "unknown:"), ("0123456789abcdef", "01"),
+                              ("AMD_PLANE_LUT3D:", "unknown:")):
+            with self.subTest(before=before, after=after):
+                state = self.pq_frame().replace(before, after, 1)
+                self.assertEqual(self.external(state=state), [(53, 103, 17, 3), (53, 103, 17, 0)])
+                self.lib.drmSetClientCap.assert_not_called()
+                self.lib.drmModeAtomicCommit.assert_not_called()
+
+    def test_external_other_amd_pair(self):
+        self.write(self.apu + "/device/device", "0x150e")
+        self.write(self.dock + "/device/device", "0x73bf")
+        log = ("selecting physical device 'AMD Radeon Graphics (RADV)'\n"
+               "opening DRM node '/dev/dri/card13'\nselecting connector eDP-2")
+        self.assertEqual(self.external(log=log), [(53, 103, 17, 3), (53, 103, 17, 0)])
+        self.assertEqual(self.external(log=log.replace("card13", "card7")), [])
+        self.write("sys/class/drm/card8/device/removable", "removable")
+        self.assertEqual(self.external(log=log), [])
+
+    def test_external_restore(self):
+        for event in ("exit", "error", "panel", "detach"):
+            with self.subTest(event=event):
+                self.assertEqual(self.external(event), [(53, 103, 17, 3), (53, 103, 17, 0)])
+                self.power(self.panel, True)
+
+    def test_external_unplug(self):
+        self.assertEqual(self.external("lost"), [(53, 103, 17, 3)])
+
+    def test_external_requires_separate_session_identity(self):
+        for source in ("", "bad", "b"*32):
+            with self.subTest(source=source):
+                self.assertEqual(self.external(source=source), [])
+
+    def test_external_fail_closed(self):
+        self.assertEqual(self.external(master=False), [])
+        self.assertEqual(self.external(error=-1), [(53, 103, 17, 3)])
+        self.assertEqual(self.external(modes="103 82 connected DP-8 0x0\n"), [])
+        self.assertEqual(self.external(log="selecting connector eDP-2"), [])
+        self.write(self.dock + "-HDMI-A-1/status", "connected")
+        self.assertEqual(self.external(), [])
+
+    def test_external_scope(self):
+        for path, value in [("etc/nv-egpu-buddy/track", "nv-gpu-buddy"),
+                            ("etc/os-release", "ID=steamos"), (self.apu + "/device/uevent", "DRIVER=radeon"),
+                            ("etc/nv-egpu-buddy/gpu-vendor", "nvidia"), (self.dock+"/device/removable", "fixed"),
+                            (self.ext+"/dpms", "Off"), (self.dock+"/device/vendor", "0x8086")]:
+            old = (self.root / path).read_text()
+            self.write(path, value)
+            self.assertEqual(self.external(), [])
+            self.write(path, old.strip())
+
     def test_other_amd_pair_without_dmi(self):
         self.write(self.apu + "/device/device", "0x150e")
         self.write(self.dock + "/device/device", "0x73bf")

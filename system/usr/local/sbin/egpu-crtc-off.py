@@ -47,12 +47,199 @@ def amd_install():
     except OSError:
         return False
 
+def amd_pq_properties(modes, conn, port):
+    """Match the retained Gamescope HDR frame, never an unused plane or another CRTC."""
+    import re
+    def rows(section):
+        return re.split(r"(?m)(?=^\d+[ \t]+\d+[ \t]+)", section)[1:]
+
+    def prop(row, key):
+        m = re.search(r"(?m)^\s*(\d+) "+key+r":\n(?:[ \t]+(?:flags|enums|values|blobs):.*\n)*"
+                      r"\n?[ \t]+value:([^\n]*)\n((?:[ \t]+[0-9a-fA-F]+\n)*)", row)
+        if not m:
+            return None, None
+        return int(m[1]), m[2].strip() or "".join(m[3].split())
+
+    try:
+        enc, rest = modes.split("Connectors:\n")
+        outputs, rest = rest.split("CRTCs:\n")
+        crtcs, planes = rest.split("Planes:\n")
+        output, = [r for r in rows(outputs) if r.split(None, 4)[0] == conn
+                   and r.split(None, 4)[2:4] == ["connected", port]]
+        hdr = prop(output, "HDR_OUTPUT_METADATA")[1]
+        if prop(output, "Colorspace")[1] != "9" or not hdr or not re.fullmatch(r"0000000002[0-9a-fA-F]{54}", hdr):
+            return []
+        crtc_id, = [r.split(None, 4)[1] for r in rows(enc) if r.split(None, 4)[0] == output.split(None, 4)[1]]
+        crtc, = [r for r in rows(crtcs) if r.split(None, 4)[0] == crtc_id and r.split(None, 4)[1] != "0"]
+        plane, = [r for r in rows(planes) if r.split(None, 4)[1] == crtc_id and r.split(None, 4)[2] != "0"]
+        if prop(plane, "type")[1] != "1" or plane.split(None, 4)[2] != crtc.split(None, 4)[1]:
+            return []
+        changes = []
+        for row, name, expected in (
+                (crtc, "AMD_CRTC_REGAMMA_TF", "10"),  # PQ
+                (plane, "AMD_PLANE_DEGAMMA_TF", "1"),
+                (plane, "AMD_PLANE_SHAPER_TF", "8"),
+                (plane, "AMD_PLANE_BLEND_TF", "3"),
+                (plane, "AMD_PLANE_SHAPER_LUT", 32768),
+                (plane, "AMD_PLANE_LUT3D", 39304)):
+            pid, value = prop(row, name)
+            if not pid or not value:
+                return []
+            if isinstance(expected, int):  # modetest prints two hex digits per byte
+                if len(value) != 2 * expected or not re.fullmatch("[0-9a-fA-F]+", value):
+                    return []
+            elif value != expected:
+                return []
+            changes.append((int(row.split(None, 4)[0]), pid))
+        return changes
+    except (ValueError, IndexError):
+        return []
+
+
+def amd_clear_pq(lib, fd, changes):
+    """Only update AMD color properties, with no modeset or connector changes."""
+    ptr, u32 = ctypes.c_void_p, ctypes.c_uint32
+    lib.drmModeAtomicAlloc.restype = ptr
+    lib.drmModeAtomicFree.argtypes = [ptr]
+    lib.drmModeAtomicFree.restype = None
+    lib.drmModeAtomicAddProperty.argtypes = [ptr, u32, u32, ctypes.c_uint64]
+    lib.drmModeAtomicCommit.argtypes = [ctypes.c_int, ptr, u32, ptr]
+    lib.drmSetClientCap.argtypes = [ctypes.c_int, ctypes.c_uint64, ctypes.c_uint64]
+    atomic, test_only = 3, 0x0100  # DRM_CLIENT_CAP_ATOMIC, DRM_MODE_ATOMIC_TEST_ONLY
+    if lib.drmIsMaster(fd) != 1 or lib.drmSetClientCap(fd, atomic, 1):
+        return False
+    try:
+        req = lib.drmModeAtomicAlloc()
+        if not req:
+            return False
+        try:
+            for obj, pid in changes:
+                if lib.drmModeAtomicAddProperty(req, obj, pid, 0) < 0:
+                    return False
+            if lib.drmModeAtomicCommit(fd, req, test_only, None):
+                return False
+            return lib.drmModeAtomicCommit(fd, req, 0, None) == 0
+        finally:
+            lib.drmModeAtomicFree(req)
+    finally:
+        lib.drmSetClientCap(fd, atomic, 0)  # restore legacy DPMS on this file descriptor
+
+
+def amd_external_session(drm, panel, rx, invocation, read, cmd, active):
+    """Blank one retained DP frame only while this Gamescope owns the panel."""
+    import re, select, signal, subprocess, time
+    from pathlib import Path
+    name = panel.name.split("-", 1)[1]
+    pick = Path("/var/lib/nvegpu/game-screen")
+    pending = Path("/run/nvegpu/gm-detach-pending")
+    if read(pick) != name or not hasattr(os, "pidfd_open") or pending.exists():
+        return
+    def connected():
+        return [p.parent for p in drm.glob(rx.name+"-*/status") if read(p) == "connected"]
+    outputs = connected()
+    if len(outputs) != 1:
+        return
+    ext = outputs[0]
+    port = ext.name.split("-", 1)[1]
+    conn = read(ext/"connector_id")
+    if not re.fullmatch(r"DP-[0-9]+", port) or not conn.isdigit() or not active(ext):
+        return
+    node = "/dev/dri/" + rx.name
+    modes = cmd("/usr/bin/modetest", "-M", "amdgpu", "-D", node, "-c")
+    # Property IDs belong to this card. Never use an ID from another connector.
+    block = re.search(r"(?ms)^"+conn+r"[ \t]+\d+[ \t]+connected[ \t]+"+port+
+                      r"[ \t].*?(?=^\d+[ \t]+\d+[ \t]|\Z)", modes)
+    if not block or "On=0 Standby=1 Suspend=2 Off=3" not in block[0]:
+        return
+    prop = re.search(r"(?m)^[ \t]*(\d+) DPMS:$", block[0])
+    if not prop:
+        return
+    prop_id = int(prop[1])
+    for _ in range(40):
+        if not active(ext):
+            return
+        time.sleep(.5)
+        try:
+            pid = cmd("/usr/bin/pgrep", "-u", str(os.getuid()), "-x", "gamescope(-wl)?").strip()
+            if not pid.isdigit() or not active(panel):
+                continue
+            log = cmd("/usr/bin/journalctl", "--user", "-b", "_PID="+pid,
+                      "_SYSTEMD_INVOCATION_ID="+invocation, "-o", "cat", "--no-pager",
+                      "-g", "selecting physical device|opening DRM node|selecting connector")
+            if "selecting connector" not in log:
+                continue
+            gpu = panel.name.split("-")[0]
+            route = log[log.rfind("selecting physical device"):]
+            if (route.startswith("selecting physical device ")
+                    and route.rsplit("opening DRM node ", 1)[-1].startswith("'/dev/dri/"+gpu+"'")
+                    and route.rsplit("selecting connector ", 1)[-1].split()[0] == name
+                    and 0 < route.rfind("opening DRM node") < route.rfind("selecting connector")):
+                break
+            return
+        except subprocess.CalledProcessError:
+            continue
+    else:
+        return
+    lib = ctypes.CDLL("libdrm.so.2")
+    setprop = lib.drmModeConnectorSetProperty
+    setprop.argtypes = [ctypes.c_int, ctypes.c_uint32, ctypes.c_uint32, ctypes.c_uint64]
+    handle = os.pidfd_open(int(pid))
+    watch = select.poll()
+    watch.register(handle, select.POLLIN)
+    stopped = False
+    def stop(*args):
+        nonlocal stopped
+        stopped = True
+    signal.signal(signal.SIGTERM, stop)
+    try:
+        fd = os.open(node, os.O_RDWR | os.O_CLOEXEC)
+        try:
+            if (lib.drmIsMaster(fd) != 1 or stopped or not active(panel) or not active(ext)
+                    or amd_pair() != (panel, rx) or connected() != [ext] or read(ext/"connector_id") != conn
+                    or read(pick) != name or pending.exists() or watch.poll(0)):
+                return
+            if setprop(fd, int(conn), prop_id, 3) != 0:
+                return
+            try:
+                print("Buddy DP: off", ext.name, flush=True)
+                # Clear leftover Gamescope transforms while DP is dark and we still own RX.
+                try:
+                    state = cmd("/usr/bin/modetest", "-M", "amdgpu", "-D", node, "-c", "-e", "-p")
+                    changes = amd_pq_properties(state, conn, port)
+                    if (changes and not stopped and not watch.poll(0) and active(panel) and amd_pair() == (panel, rx)
+                            and not pending.exists() and read(pick) == name and connected() == [ext]
+                            and read(ext/"connector_id") == conn and read(ext/"dpms") == "Off"):
+                        cleared = amd_clear_pq(lib, fd, changes)
+                        print("Buddy DP: AMD PQ reset", ext.name, cleared, flush=True)
+                    else:
+                        print("Buddy DP: AMD PQ reset skipped (state mismatch)", flush=True)
+                except (OSError, subprocess.SubprocessError, AttributeError) as error:
+                    print("Buddy DP: AMD PQ reset skipped", error, flush=True)
+                while not stopped and not watch.poll(400):
+                    if (not active(panel) or pending.exists() or read(ext/"status") != "connected"
+                            or read(ext/"dpms") != "Off" or read(pick) != name):
+                        break
+            finally:
+                if read(ext/"status") == "connected" and read(ext/"connector_id") == conn:
+                    rc = setprop(fd, int(conn), prop_id, 0)
+                    print("Buddy DP: restore", ext.name, rc, flush=True)
+        finally:
+            os.close(fd)
+    finally:
+        os.close(handle)
+
 def amd_panel_session():
     import re, subprocess, time
     from pathlib import Path
     if os.geteuid() == 0:
         raise SystemExit("Run in the unprivileged Gamescope session")
     invocation = os.environ.get("INVOCATION_ID", "")
+    if sys.argv[1:] == ["--amd-external"]:
+        # A transient service gets its own INVOCATION_ID. Match the compositor.
+        source = os.environ.get("EGPU_GAMESCOPE_INVOCATION", "")
+        if not re.fullmatch("[a-f0-9]{32}", invocation) or source == invocation:
+            return
+        invocation = source
     if not re.fullmatch("[a-f0-9]{32}", invocation):
         return
     if not os.environ.get("XDG_RUNTIME_DIR") or not os.access("/usr/bin/modetest", os.X_OK):
@@ -78,6 +265,12 @@ def amd_panel_session():
         return
     panel, dock = pair
     apu = drm / panel.name.split("-")[0]
+    if sys.argv[1:] == ["--amd-external"]:
+        try:
+            amd_external_session(drm, panel, dock, invocation, read, cmd, active)
+        except (OSError, subprocess.SubprocessError, IndexError) as error:
+            print("Buddy DP: skipped", error, flush=True)
+        return
     def disabled():
         return read(panel/"dpms") == "Off" and read(panel/"enabled") == "disabled"
     bdf = (apu/"device").resolve().name
@@ -156,7 +349,7 @@ if sys.argv[1:2] == ["--amd-pair"]:
     panel, dock = pair
     sys.exit(0 if sys.argv[2:] in (["host", panel.name.split("-")[0]], ["dock", dock.name]) else 1)
 
-if sys.argv[1:] == ["--amd-session"]:
+if sys.argv[1:] in (["--amd-session"], ["--amd-external"]):
     amd_panel_session()
     sys.exit(0)
 
